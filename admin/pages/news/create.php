@@ -5,10 +5,10 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/BeritaController.php';
+require_once __DIR__ . '/../../../controllers/NewsController.php';
 
 $page_title = 'Add News Berita';
-$controller = new BeritaController();
+$controller = new NewsController();
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

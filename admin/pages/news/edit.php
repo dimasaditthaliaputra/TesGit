@@ -5,10 +5,10 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/BeritaController.php';
+require_once __DIR__ . '/../../../controllers/NewsController.php';
 
 $page_title = 'Edit News';
-$controller = new BeritaController();
+$controller = new NewsController();
 
 // Get News ID
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
@@ -81,7 +81,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         
                         <?php if ($news->image_name): ?>
                         <div class="mb-2">
-                            <img src="<?php echo UPLOAD_URL . 'news/' . $news->image_name; ?>" 
+                            <img src="<?php echo UPLOAD_URL . 'berita/' . $news->image_name; ?>" 
                                  alt="Current Photo" 
                                  class="img-thumbnail"
                                  style="max-width: 200px;">
