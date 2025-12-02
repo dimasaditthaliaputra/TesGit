@@ -1,5 +1,5 @@
 /* FILE: admin/assets/css/admin.css */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 /* Custom CSS untuk Admin Panel */
 
@@ -13,37 +13,37 @@
 ======================================== */
 :root {
   /* Primary Colors */
-  --primary-color: #031C30;
+  --primary-color: #0046FF;
   --primary-light: #5a7ee0;
   --primary-dark: #2d4aa8;
-  
+
   /* Accent Colors */
   --accent-color: #ff6b35;
   --accent-light: #ff8c5e;
   --accent-dark: #e65529;
-  
+
   /* Text Colors */
   --text-primary: #1a1a1a;
   --text-secondary: #666666;
   --text-light: #f5f7fa;
   --text-muted: #9ca3af;
-  
+
   /* Background Colors */
   --bg-light: #f5f7fa;
   --bg-white: #ffffff;
   --bg-dark: #1a1a1a;
-  
+
   /* Border & Shadow */
-  --border-color: #3967F880;
+  --border-color: #3967f880;
   --border-light: #e5e7eb;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
-  
+
   /* Gradient */
   --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
   --text-gradient: linear-gradient(to bottom, #ffffff 0%, #cfe0ff 55%, #6f8fff 100%);
-  
+
   /* Transitions */
   --transition-base: all 0.3s ease;
   --transition-fast: all 0.15s ease;
@@ -53,12 +53,51 @@
    Global Styles
 ======================================== */
 * {
-  font-family: 'Poppins', sans-serif !important;
+  font-family: "Poppins", sans-serif !important;
 }
 
 body {
   color: var(--text-primary);
   background-color: var(--bg-light);
+}
+
+.sidebar-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-wrapper {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sidebar-header {
+  padding-bottom: 24px !important;
+  position: relative;
+}
+
+.sidebar-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  bottom: 0;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+.sidebar-menu {
+  margin-top: 0;
+}
+
+.sidebar-menu .menu {
+  margin-top: 0;
+  padding-top: 1.5rem;
+}
+
+.sidebar-title:first-child {
+  margin-top: 0 !important;
 }
 
 .sidebar-wrapper {
@@ -70,11 +109,54 @@ body {
   color: var(--text-light) !important;
 }
 
-.sidebar-item > a > i,span {
+.sidebar-item > a > i,
+span {
   color: var(--text-light) !important;
 }
 
-.sidebar-item:hover {
-  background-color: var(--primary-light);
-  color: var(--text-light);
+#sidebar .sidebar-link:hover {
+  background: #001BB7 !important;
+}
+
+#sidebar .sidebar-link:hover span {
+  color: var(--text-light) !important;
+}
+
+#sidebar .sidebar-link:hover i,
+#sidebar .sidebar-link:hover .icon-white {
+  color: var(--text-light) !important;
+}
+
+#sidebar .submenu-link:hover {
+  background-color: #001BB7 !important;
+}
+
+#sidebar .submenu-link:hover span {
+  color: var(--text-light) !important;
+}
+
+#sidebar .submenu-link:hover i,
+#sidebar .submenu-link:hover .icon-white {
+  color: var(--text-light) !important;
+}
+
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link {
+  background-color: #001BB7 !important;
+}
+
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link span {
+  color: var(--text-light) !important;
+}
+
+#sidebar .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link i,
+#sidebar .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link .icon-white {
+  color: var(--text-light) !important;
+}
+
+.sidebar-item.has-sub > .sidebar-link:after {
+    content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9' style='fill:none;stroke:white;stroke-width:1'></polyline></svg>");
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    display: block;
 }
