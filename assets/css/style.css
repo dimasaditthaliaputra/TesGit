@@ -1,0 +1,627 @@
+/* Custom Variables */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+  --primary-color: #3967F8;
+  --primary-light: #5a7ee0;
+  --primary-dark: #2d4aa8;
+  --accent-color: #ff6b35;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-light: #f5f7fa;
+  --text-gradient: linear-gradient(to bottom, #ffffff 0%, #cfe0ff 55%, #6f8fff 100%);
+  --bg-light: #f5f7fa;
+  --border-color: #3967F880;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins";
+  background: var(--bg-light);
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Bootstrap Override */
+.btn-primary {
+  background-color: var(--bg-light);
+  border: 5px solid var(--border-color);
+  color: var(--primary-color);
+  transition: .3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border: 5px solid var(--border-color);
+  transform: translateY(-2px) !important;
+}
+
+.btn-outline-primary {
+  color: var(--text-light);
+  border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+  background-color: transparent;
+  transform: translateY(-2px) !important;
+}
+
+.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.text-light {
+  color: var(--text-light) !important;
+}
+
+.text-gradient{
+  font-weight: 550 !important;
+  background: var(--text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;              /* kunci biar gradientnya kelihatan */
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   DESKTOP (DEFAULT / >= 992px)
+   ========================= */
+
+.my-navbar{
+  position: fixed;
+  top: 30px;
+  left: 160px;
+  right: 160px;
+  z-index: 999;
+
+  background: var(--bg-light) !important;
+  padding: 6px 12px;
+  border-radius: 90px;
+
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 0 10px rgba(0,0,0,.25);
+  transition: all .3s ease;
+}
+
+/* brand */
+.navbar-brand img{
+  width: 150px;
+}
+
+/* contact button */
+.btn-contact-us{
+  background: var(--primary-color);
+  color: var(--text-light);
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: .3s ease;
+  /* outer + inner */
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.15),
+    inset 0 2px 6px rgba(255, 255, 255, 0.25),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.18) !important;
+}
+.btn-contact-us:hover{
+  transform: translateY(-1px);
+  color: var(--text-light) !important;
+}
+
+/* nav links (1x saja, jangan dobel) */
+.navbar-nav .nav-link{
+  position: relative;
+  margin: 0 10px;
+  font-weight: 500;
+
+  color: var(--text-primary) !important;
+  opacity: .9;
+  transition: .3s ease;
+}
+
+.navbar-nav .nav-link:hover{
+  opacity: 1;
+  color: var(--primary-color) !important;
+}
+
+.navbar-nav .nav-link::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 0%;
+  height: 2px;
+  background: var(--primary-color);
+  transition: width .3s ease;
+}
+.navbar-nav .nav-link:hover::after{
+  width: 100%;
+}
+
+/* toggler button + icon */
+.navbar-toggler{
+  border: none;
+  background: transparent;
+  padding: 8px 10px;
+  filter: none !important;
+}
+
+.navbar-toggler-icon{
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(55,103,248,1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+/* hilangkan outline/border saat klik */
+.navbar-toggler:focus,
+.navbar-toggler:active,
+.navbar-toggler:focus-visible{
+  outline: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
+/* hover navbar */
+.my-navbar:hover{
+  filter: brightness(1.03);
+  box-shadow: 0 0 14px rgba(0,0,0,.35);
+}
+
+/* =========================
+   TABLET (<= 1200px)
+   ========================= */
+@media (max-width: 1200px){
+  .my-navbar{
+    top: 24px;
+    left: 60px;
+    right: 60px;
+    border-radius: 70px;
+    padding: 10px 16px;
+  }
+  .navbar-brand img{ width: 130px; }
+}
+
+/* =========================
+   TABLET & MOBILE (<= 992px) - mode collapse
+   ========================= */
+@media (max-width: 992px){
+  .my-navbar{
+    top: 18px;
+    left: 24px;
+    right: 24px;
+    border-radius: 55px;
+    padding: 12px 16px;
+  }
+
+  .navbar-brand img{ width: 115px; }
+
+  /* dropdown/collapse box */
+  .my-navbar .navbar-collapse{
+    margin-top: 10px;
+    background: var(--bg-light);
+    border-radius: 18px;
+    padding: 10px 12px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.12);
+
+    /* biar nav item di kiri (bukan tengah) */
+    justify-content: flex-start !important;
+  }
+
+  .my-navbar .navbar-nav{
+    width: 100%;
+  }
+
+  .my-navbar .navbar-nav .nav-link{
+    margin: 0;
+    padding: 10px 0;
+    text-align: left;
+  }
+
+  /* underline biar aman di list vertical */
+  .navbar-nav .nav-link::after{
+    bottom: 2px;
+  }
+}
+
+/* =========================
+   MOBILE (<= 768px)
+   ========================= */
+@media (max-width: 768px){
+  .my-navbar{
+    top: 12px;
+    left: 14px;
+    right: 14px;
+    border-radius: 40px;
+    padding: 12px 14px;
+  }
+
+  .navbar-brand img{ width: 100px; }
+
+  /* jaga-jaga: hilangkan tombol contact */
+  .btn-contact-us{ display: none; }
+}
+
+/* =========================
+   SMALL MOBILE (<= 480px)
+   ========================= */
+@media (max-width: 480px){
+  .my-navbar{
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    border-radius: 30px;
+    padding: 10px 12px;
+  }
+  .navbar-brand img{ width: 90px; }
+}
+
+
+/* Hero Section */
+.hero-section{
+  position: relative;
+  min-height: 100vh;
+
+  /* ganti padding-top yang fixed jadi adaptif (buat navbar fixed kamu) */
+  padding-top: clamp(110px, 10vw, 160px);
+  padding-bottom: clamp(40px, 6vw, 90px);
+
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--primary-color); /* fallback biar gak putih */
+}
+
+.hero-section::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../logo/heroo.svg"); /* sesuaikan path */
+  background-repeat: no-repeat;
+
+  /* DESKTOP: penuh & rapi */
+  background-size: cover;
+  background-position: center top;
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* pastikan isi hero di atas background */
+.hero-section > .container{
+  position: relative;
+  z-index: 1;
+}
+
+/* TABLET/MOBILE: biar gak “kepotong” parah */
+@media (max-width: 992px){
+  .hero-section{
+    align-items: flex-start; /* biar konten nggak “ketarik” tengah kalau pendek */
+  }
+  .hero-section::before{
+    background-size: contain;
+    background-position: top center;
+  }
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.hero-section .lead {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+.video-wrapper{
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 56.25%;
+  height: 0;
+  border-radius: 10px;
+  background-color: var(--bg-light);
+  border: 10px solid var(--border-color) !important;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-wrapper iframe{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+
+/* Research Section */
+.research-section {
+  padding: 80px 0;
+  min-height: 100vh;
+}
+
+.research-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.research-section .card {
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.research-section .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Pillars Section */
+.pillars-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.pillars-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pilar-card {
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%) !important;
+}
+
+.pilar-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(67, 102, 215, 0.3) !important;
+}
+
+.pilar-card h5 {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Collaboration Section */
+.collaboration-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.collaboration-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.collaboration-card {
+  padding: 2rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%) !important;
+}
+
+.collaboration-card:hover {
+  transform: scale(1.05);
+}
+
+.collaboration-card h6 {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+/* News Section */
+.news-section {
+  padding: 80px 0;
+}
+
+.news-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.news-card {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+.news-card img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.news-card .card-title {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+/* Team Section */
+.team-section {
+  padding: 80px 0;
+  background: white;
+}
+
+.team-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.team-card {
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.team-image-wrapper {
+  width: 180px;
+  height: 180px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  border-radius: 50%;
+  padding: 5px;
+}
+
+.team-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.team-card h5 {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.social-links a {
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: var(--primary-dark) !important;
+  text-decoration: underline !important;
+}
+
+/* Contact Section */
+.contact-section {
+  padding: 80px 0;
+}
+
+.contact-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.contact-form .form-control {
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.contact-form .form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(67, 102, 215, 0.25);
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 60px 0 20px;
+}
+
+.footer a {
+  transition: color 0.3s ease;
+}
+
+.footer a:hover {
+  color: white !important;
+}
+
+.text-white-50 {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-section .lead {
+    font-size: 1.2rem;
+  }
+
+  .pillars-section,
+  .collaboration-section,
+  .team-section {
+    padding: 50px 0;
+  }
+
+  .features-section {
+    padding: 50px 0;
+  }
+
+  .news-card img {
+    height: 200px;
+  }
+
+  .team-image-wrapper {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    min-height: auto;
+    padding-top: 100px !important;
+    padding-bottom: 30px;
+  }
+
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .btn-group-vertical {
+    width: 100%;
+  }
+}
+
+/* Utility Classes */
+.shadow-sm {
+  box-shadow: var(--shadow);
+}
+
+.rounded-lg {
+  border-radius: 10px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
