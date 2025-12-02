@@ -206,12 +206,13 @@
                 $news = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 foreach ($news as $article) {
+                    $iconPath = BASE_URL . 'uploads/news/' . htmlspecialchars($article['image_name']);
                     $date = date('F d, Y', strtotime($article['publish_date']));
                     $excerpt = substr($article['content'], 0, 100) . '...';
 
                     echo '<div class="col-md-4">
                         <div class="card border-0 shadow-sm h-100 news-card">
-                            <img src="/placeholder.svg?height=250&width=350" alt="' . htmlspecialchars($article['title']) . '" class="card-img-top">
+                            <img src="' . $iconPath . '" alt="' . htmlspecialchars($article['image_name']) . '" class="card-img-top">
                             <div class="card-body">
                                 <p class="small text-muted">' . htmlspecialchars($date) . '</p>
                                 <h5 class="card-title fw-bold">' . htmlspecialchars($article['title']) . '</h5>
@@ -251,11 +252,13 @@
                 $stmt->execute();
                 $staffs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+                
                 foreach ($staffs as $staff) {
+                    $iconPath = BASE_URL . 'uploads/staff/' . htmlspecialchars($staff['profile_image']);
                     echo '<div class="col-md-4">
                         <div class="card border-0 text-center h-100 team-card">
                             <div class="team-image-wrapper mx-auto mt-4">
-                                <img src="/placeholder.svg?height=200&width=200" alt="' . htmlspecialchars($staff['name']) . '" class="rounded-circle img-fluid shadow">
+                                <img src="' . $iconPath . '" alt="' . htmlspecialchars($staff['profile_image']) . '" class="team-image">
                             </div>
                             <div class="card-body">
                                 <h5 class="card-title fw-bold mt-4">' . htmlspecialchars($staff['name']) . '</h5>

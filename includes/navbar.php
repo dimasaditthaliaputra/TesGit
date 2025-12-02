@@ -4,7 +4,7 @@
 
         <!-- BRAND -->
         <a class="navbar-brand" href="index.php">
-            <img src="/assets/logo/logo.svg" alt="Logo">
+            <img src="<?php echo BASE_URL; ?>assets/logo/logo.svg" alt="Logo">
         </a>
 
         <!-- TOGGLER -->
