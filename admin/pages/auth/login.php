@@ -7,8 +7,8 @@
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/AuthController.php';
 
-if (isset($_SESSION['users_loggedin']) && $_SESSION['users_loggedin'] === true) {
-    if ($_SESSION['role_name'] === 'admin') {
+if (isset($_SESSION['is_loggedin']) && $_SESSION['is_loggedin'] === true) {
+    if ($_SESSION['role'] === 'admin') {
         header("Location: ../dashboard/dashboard.php");
     } else {
         header("Location: ../../../index.php");

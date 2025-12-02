@@ -14,7 +14,7 @@ if ($id > 0) {
     $controller = new BeritaController();
     $controller->delete($id);
 } else {
-    setFlashMessage('danger', 'ID berita tidak valid!');
-    redirect('admin/pages/berita/index.php');
+    setFlashMessage('danger', 'ID news tidak valid!');
+    redirect('admin/pages/news/index.php');
 }
 ?>

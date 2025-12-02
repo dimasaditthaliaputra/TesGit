@@ -50,7 +50,8 @@ class BeritaController {
             // JANGAN dipakaikan sanitize() atau strip_tags() disini
             $this->berita->content = $_POST['content']; 
             
-            $this->berita->publish_date = sanitize($_POST['publish_date']);
+            // 4. PENTING: Tanggal dibuat otomatis
+            $this->berita->publish_date = date('Y-m-d H:i:s');
             $this->berita->is_publish = isset($_POST['is_publish']) ? 1 : 0;
             
             // 4. Ambil ID Penulis dari SESSION (Bukan dari Form POST)
@@ -72,10 +73,10 @@ class BeritaController {
 
             if ($this->berita->create()) {
                 setFlashMessage('success', 'Berita berhasil ditambahkan!');
-                header("Location: " . ADMIN_URL . "pages/berita/index.php");
+                header("Location: " . ADMIN_URL . "pages/news/index.php");
             } else {
                 setFlashMessage('danger', 'Gagal menyimpan ke database! Cek Model.');
-                header("Location: " . ADMIN_URL . "pages/berita/create.php");
+                header("Location: " . ADMIN_URL . "pages/news/create.php");
             }
             exit;
         }
@@ -92,7 +93,7 @@ class BeritaController {
             
             if (!$this->berita->readOne()) {
                 setFlashMessage('danger', 'Data berita tidak ditemukan!');
-                header("Location: " . ADMIN_URL . "pages/berita/index.php");
+                header("Location: " . ADMIN_URL . "pages/news/index.php");
                 return;
             }
 
@@ -103,8 +104,10 @@ class BeritaController {
             // 5. PENTING: Content Update juga jangan disanitize
             $this->berita->content = $_POST['content'];
             
-            $this->berita->publish_date = sanitize($_POST['publish_date']);
+            $this->berita->publish_date = date('Y-m-d H:i:s');
             $this->berita->is_publish = isset($_POST['is_publish']) ? 1 : 0;
+
+            $this->berita->created_by = $_SESSION['id'];
             
             // Handle file upload
             if (isset($_FILES['image_name']) && $_FILES['image_name']['error'] === 0) {
@@ -114,7 +117,7 @@ class BeritaController {
                     $this->berita->image_name = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    header("Location: " . ADMIN_URL . "pages/berita/edit.php?id=" . $id);
+                    header("Location: " . ADMIN_URL . "pages/news/edit.php?id=" . $id);
                     return;
                 }
             } else {
@@ -127,7 +130,7 @@ class BeritaController {
                 setFlashMessage('danger', 'Gagal mengupdate berita!');
             }
 
-            header("Location: " . ADMIN_URL . "pages/berita/index.php");
+            header("Location: " . ADMIN_URL . "pages/news/index.php");
             exit;
         }
     }
@@ -144,7 +147,7 @@ class BeritaController {
                 setFlashMessage('danger', 'Gagal menghapus berita!');
             }
         }
-        header("Location: " . ADMIN_URL . "pages/berita/index.php");
+        header("Location: " . ADMIN_URL . "pages/news/index.php");
     }
 
     public function getPaginated($page = 1, $limit = 10) {
@@ -157,7 +160,7 @@ class BeritaController {
     public function getById($id) {
         $this->berita->id = $id;
         if ($this->berita->readOne()) {
-             // Return sebagai OBJECT (bukan array) agar sesuai dengan view edit.php Anda
+            // Return sebagai OBJECT (bukan array) agar sesuai dengan view edit.php Anda
             return $this->berita;
         }
         return null;
