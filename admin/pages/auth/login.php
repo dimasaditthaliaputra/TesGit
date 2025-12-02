@@ -1,88 +1,92 @@
 <?php
+
+/**
+ * FILE: admin/login.php
+ * FUNGSI: Halaman Login Admin
+ */
 require_once __DIR__ . '/../../../includes/config.php';
+require_once __DIR__ . '/../../../controllers/AuthController.php';
+
+if (isset($_SESSION['users_loggedin']) && $_SESSION['users_loggedin'] === true) {
+    if ($_SESSION['role_name'] === 'admin') {
+        header("Location: ../dashboard/dashboard.php");
+    } else {
+        header("Location: ../../../index.php");
+    }
+    exit;
+}
+
+
+// Inisialisasi Controller
+$auth = new AuthController();
+
+// Proses Login jika ada POST
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $auth->login();
+}
+
+// Ambil pesan flash (error) jika ada
+require_once __DIR__ . '/../../../helpers/functions.php';
+$flash = getFlashMessage();
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Bro</title>
-
+    <title>Login Admin - InLET</title>
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/app.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/app-light.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/app.css">
-    <style>
-        body {
-            overflow: hidden;
-        }
-    </style>
-
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/auth.css">
 </head>
 <body>
-    <section class="vh-100 d-flex flex-column align-items-center justify-content-center bg-primary">
-        <div class="container-fluid">
-            <div class="row d-flex justify-content-center align-items-center">
-                <div class="col-md-9 col-lg-6 col-xl-5">
+    <div id="auth">
+        <div class="row h-100">
+            <div class="col-lg-5 col-12">
+                <div id="auth-left">
+                    <div class="auth-logo mb-4">
+                        <a href="../login.php"><h3 class="text-primary">Lab InLET</h3></a>
+                    </div>
                     
-                </div>
-                <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1">
-                    <form id="formData">
-                        <div class="mb-3 text-center">
-                            <h2 class="fw-bold fs-1">Sign In</h2>
-                        </div>
-                        <div data-mdb-input-init class="form-outline mb-4">
-                            <input type="text"
-                                id="form3Example3"
-                                class="form-control form-control-lg"
-                                placeholder="Enter Username"
-                                name="username" />
-                        </div>
+                    <h1 class="auth-title">Log in.</h1>
+                    <p class="auth-subtitle mb-4">Masuk dengan data akun Anda.</p>
 
-                        <div data-mdb-input-init class="form-outline mb-3">
-                            <input type="password"
-                                id="form3Example4"
-                                class="form-control form-control-lg"
-                                placeholder="Enter password"
-                                name="password" />
+                    <?php if ($flash): ?>
+                        <div class="alert alert-<?= $flash['type'] ?> alert-dismissible fade show" role="alert">
+                            <?= $flash['message'] ?>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
+                    <?php endif; ?>
 
-                        <div class="d-flex column align-items-start mb-4">
-                            <span class="error-message text-danger small">
-                            </span>
-                        </div>
-
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="form-check mb-0">
-                                <input class="form-check-input me-2"
-                                    type="checkbox"
-                                    value="true"
-                                    id="form2Example3"
-                                    name="remember_me" />
-                                <label class="form-check-label" for="form2Example3">
-                                    Remember me
-                                </label>
+                    <form action="" method="POST">
+                        <div class="form-group position-relative has-icon-left mb-4">
+                            <input type="text" class="form-control form-control-xl" name="username" placeholder="Username" required>
+                            <div class="form-control-icon">
+                                <i class="bi bi-person"></i>
                             </div>
-                            <a href="#!" class="text-body">Forgot password?</a>
                         </div>
-
-                        <div class="text-center text-lg-start mt-4 pt-2">
-                            <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg" id="btnLogin"
-                                style="padding-left: 2.5rem; padding-right: 2.5rem;">
-                                <span class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
-                                Login
-                            </button>
+                        <div class="form-group position-relative has-icon-left mb-4">
+                            <input type="password" class="form-control form-control-xl" name="password" placeholder="Password" required>
+                            <div class="form-control-icon">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
                         </div>
+                        
+                        <button class="btn btn-primary btn-block btn-lg shadow-lg mt-5">Log in</button>
                     </form>
+                    
+                    <div class="text-center mt-5 text-lg fs-4">
+                        <p class="text-gray-600">Kembali ke <a href="index.php" class="font-bold">Halaman Utama</a>.</p>
+                    </div>
                 </div>
             </div>
+            <div class="col-lg-7 d-none d-lg-block">
+                <div id="auth-right">
+                    </div>
+            </div>
         </div>
-    </section>
-    
-    <script src="<?php echo BASE_URL; ?>assets/mazer/compiled/js/app.js"></script>
-    <script src="<?php echo BASE_URL; ?>assets/mazer/static/js/initTheme.js"></script>
-    <script src="<?php echo BASE_URL; ?>assets/mazer/static/js/components/dark.js"></script>
-
-    <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/jquery/jquery.min.js"></script>
+    </div>
+    <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

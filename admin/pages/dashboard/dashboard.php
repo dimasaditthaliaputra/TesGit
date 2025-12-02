@@ -57,7 +57,7 @@ try {
     // Jika error, biarkan array kosong
 }
 
-include __DIR__ . '/../../../includes/admin_navbar.php';
+
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
 

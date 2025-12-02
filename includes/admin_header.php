@@ -40,7 +40,7 @@ $flash = getFlashMessage();
                 <div class="sidebar-header position-relative">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="logo">
-                            <img src="<?php echo BASE_URL; ?>assets/logo/logo.svg" alt="Logo" style="width: 150px; height: auto;">
+                            <img src="<?php echo BASE_URL; ?>assets/logo/logo.svg" alt="Logo" style="width: 184px; height: auto; filter: brightness(0) invert(1);">
                         </div>
                         <div class="sidebar-toggler x">
                             <a href="#" class="sidebar-hide d-xl-none d-block">
@@ -192,7 +192,7 @@ $flash = getFlashMessage();
                             </a>
                         </li>
                         <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'logout') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/auth/login.php" class="sidebar-link" onclick="return confirm('Yakin ingin logout?')">
+                            <a href="<?php echo ADMIN_URL; ?>pages/auth/logout.php" class="sidebar-link" onclick="return confirm('Yakin ingin logout?')">
                                 <i class="bi bi-box-arrow-right"></i>
                                 <span>Logout</span>
                             </a>

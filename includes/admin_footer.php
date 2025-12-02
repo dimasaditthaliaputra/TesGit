@@ -30,9 +30,6 @@
     <script src="<?php echo BASE_URL; ?>assets/mazer/static/js/pages/datatables.js"></script>
 
     <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/sweetalert2/sweetalert2.all.min.js"></script>
-    <!-- jQuery -->
-
-    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
     
     <!-- Custom JS -->
      <script src="<?php echo ADMIN_URL; ?>assets/js/admin.js"></script>

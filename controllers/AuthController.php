@@ -62,7 +62,7 @@ class AuthController {
         }
 
         if ($role_name === 'lab_member') {
-            header("Location: " . BASE_URL . "pages/mahasiswa/dashboard.php");
+            header("Location: " . MEMBER_URL . "pages/dashboard/dashboard.php");
             exit;
         }
 
@@ -73,7 +73,7 @@ class AuthController {
 
     public function logout() {
         session_destroy();
-        header("Location: " . ADMIN_URL . "login.php");
+        header("Location: " . ADMIN_URL . "pages/auth/login.php");
         exit;
     }
 }
