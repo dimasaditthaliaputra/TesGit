@@ -1,9 +1,9 @@
 <?php
 /**
- * FILE: models/Berita.php
+ * FILE: models/News.php
  */
 
-class Berita {
+class News {
     private $conn;
     private $table = 'news';
 

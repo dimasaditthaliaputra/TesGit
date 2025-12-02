@@ -5,13 +5,13 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/BeritaController.php';
+require_once __DIR__ . '/../../../controllers/NewsController.php';
 
 // Get staff ID
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 if ($id > 0) {
-    $controller = new BeritaController();
+    $controller = new NewsController();
     $controller->delete($id);
 } else {
     setFlashMessage('danger', 'ID news tidak valid!');
