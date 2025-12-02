@@ -24,6 +24,10 @@ $flash = getFlashMessage();
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/table-datatable-jquery.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/iconly.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/extensions/sweetalert2/sweetalert2.min.css">
+    <link rel="stylesheet" href="../../../assets/mazer/extensions/summernote/summernote-lite.css">
+    <link rel="stylesheet" crossorigin href="../../../assets/mazer/compiled/css/form-editor-summernote.css">
+    <link rel="stylesheet" crossorigin href="../../../assets/mazer/compiled/css/app.css">
+    <link rel="stylesheet" crossorigin href="../../../assets/mazer/compiled/css/app-dark.css">
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="<?php echo ADMIN_URL; ?>assets/css/admin.css">
@@ -74,14 +78,14 @@ $flash = getFlashMessage();
                             </a>
                         </li>
                         
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'berita') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/berita/index.php" class="submenu-link">
+                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'news') !== false) ? 'active' : ''; ?>">
+                            <a href="<?php echo ADMIN_URL; ?>pages/news/index.php" class="submenu-link">
                                 <span>News</span>
                             </a>
                         </li>
                         
                         <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'hardware') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/hardware/index.php" class="submenu-link">
+                            <a href="<?php echo ADMIN_URL; ?>pages/alat/index.php" class="submenu-link">
                                 <span>Equipment</span>
                             </a>
                         </li>

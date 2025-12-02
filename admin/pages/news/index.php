@@ -1,13 +1,13 @@
 <?php
 /**
- * FILE: admin/pages/berita/index.php
- * FUNGSI: Halaman untuk menampilkan daftar berita
+ * FILE: admin/pages/news/index.php
+ * FUNGSI: Halaman untuk menampilkan daftar news
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/BeritaController.php';
 
-$page_title = 'Data Berita';
+$page_title = 'News Data';
 $controller = new BeritaController();
 
 // Handle pagination
@@ -26,14 +26,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Data Berita</h3>
-                <p class="text-subtitle text-muted">Kelola berita dan pengumuman Lab InLET</p>
+                <h3>News Data</h3>
+                <p class="text-subtitle text-muted">Manage Lab InLET news and announcements</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Berita</li>
+                        <li class="breadcrumb-item active" aria-current="page">News</li>
                     </ol>
                 </nav>
             </div>
@@ -44,8 +44,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="card">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Daftar Berita</h5>
-                    <a href="<?php echo ADMIN_URL; ?>pages/berita/create.php" class="btn btn-primary">
+                    <h5 class="card-title">News List</h5>
+                    <a href="<?php echo ADMIN_URL; ?>pages/news/create.php" class="btn btn-primary">
                         <i class="fas fa-plus"></i> Tambah Berita
                     </a>
                 </div>
@@ -75,7 +75,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                 <td><?php echo $no++; ?></td>
                                 <td>
                                     <?php if ($berita['image_name']): ?>
-                                        <img src="<?php echo UPLOAD_URL . 'berita/' . $berita['image_name']; ?>" 
+                                        <img src="<?php echo UPLOAD_URL . 'news/' . $berita['image_name']; ?>" 
                                              alt="Thumb" 
                                              class="img-thumbnail" 
                                              style="width: 60px; height: 60px; object-fit: cover;">
@@ -103,12 +103,12 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                 </td>
                                 <td>
                                     <div class="btn-group" role="group">
-                                        <a href="<?php echo ADMIN_URL; ?>pages/berita/edit.php?id=<?php echo $berita['id']; ?>" 
+                                        <a href="<?php echo ADMIN_URL; ?>pages/news/edit.php?id=<?php echo $berita['id']; ?>" 
                                            class="btn btn-sm btn-warning" 
                                            title="Edit">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <a href="<?php echo ADMIN_URL; ?>pages/berita/delete.php?id=<?php echo $berita['id']; ?>" 
+                                        <a href="<?php echo ADMIN_URL; ?>pages/news/delete.php?id=<?php echo $berita['id']; ?>" 
                                            class="btn btn-sm btn-danger" 
                                            title="Hapus"
                                            onclick="return confirm('Yakin ingin menghapus berita ini?')">
@@ -121,7 +121,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             
                             <?php if ($total == 0): ?>
                             <tr>
-                                <td colspan="6" class="text-center">Tidak ada data berita</td>
+                                <td colspan="6" class="text-center">No news data</td>
                             </tr>
                             <?php endif; ?>
                         </tbody>

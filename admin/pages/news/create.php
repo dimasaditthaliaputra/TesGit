@@ -1,13 +1,13 @@
 <?php
 /**
- * FILE: admin/pages/berita/create.php
- * FUNGSI: Halaman form untuk menambah berita baru
+ * FILE: admin/pages/news/create.php
+ * FUNGSI: Halaman form untuk menambah news baru
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/BeritaController.php';
 
-$page_title = 'Tambah Berita';
+$page_title = 'Add News Berita';
 $controller = new BeritaController();
 
 // Handle form submission
@@ -17,23 +17,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
-<link rel="stylesheet" href="../../../assets/mazer/extensions/summernote/summernote-lite.css">
-<link rel="stylesheet" crossorigin href="../../../assets/mazer/compiled/css/form-editor-summernote.css">
-<link rel="stylesheet" crossorigin href="../../../assets/mazer/compiled/css/app.css">
-<link rel="stylesheet" crossorigin href="../../../assets/mazer/compiled/css/app-dark.css">
 
 <div class="page-heading">
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Tambah Berita</h3>
+                <h3>Add News</h3>
                 <p class="text-subtitle text-muted">Posting berita atau pengumuman baru</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/berita/index.php">Berita</a></li>
+                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/news/index.php">News</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Tambah</li>
                     </ol>
                 </nav>
@@ -44,14 +40,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <section class="section">
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Form Tambah Berita</h5>
+                <h5 class="card-title">Form Add News</h5>
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
                 <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <div class="mb-3">
-                                <label for="title" class="form-label">Judul Berita <span class="text-danger">*</span></label>
+                                <label for="title" class="form-label">News Title <span class="text-danger">*</span></label>
                                 <input type="text" 
                                        class="form-control" 
                                        id="title" 
@@ -60,19 +56,6 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                        placeholder="Masukkan judul berita">
                             </div>
                         </div>
-
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="publish_date" class="form-label">Publish <span class="text-danger">*</span></label>
-                                <input type="date" 
-                                       class="form-control" 
-                                       id="publish_date" 
-                                       name="publish_date" 
-                                       required
-                                       placeholder="Masukkan tanggal publish">
-                            </div>
-                        </div>
-
                     </div>
 
                     <div class="mb-3">
@@ -99,7 +82,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
 
                     <div class="d-flex justify-content-between">
-                        <a href="<?php echo ADMIN_URL; ?>pages/berita/index.php" class="btn btn-secondary">
+                        <a href="<?php echo ADMIN_URL; ?>pages/news/index.php" class="btn btn-secondary">
                             <i class="fas fa-arrow-left"></i> Kembali
                         </a>
                         <button type="submit" class="btn btn-primary">
