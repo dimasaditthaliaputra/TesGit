@@ -15,11 +15,11 @@
         <!-- NAV CENTER -->
         <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
             <ul class="navbar-nav text-center">
-                <li class="nav-item"><a class="nav-link text-white" href="#home">Profile</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="#pillars">Products & Equipments</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="#news">News</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="#gallery">Gallery</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="#service">Service</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="profile.php">Profile</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="product.php">Products & Equipments</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="news.php">News</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="gallery.php">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="service_main.php">Service</a></li>
             </ul>
         </div>
 
