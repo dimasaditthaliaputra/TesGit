@@ -1,18 +1,12 @@
 <?php
-/**
- * FILE: admin/pages/project/create.php
- * FUNGSI: Halaman form untuk menambah project baru
- */
-
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/ProjectController.php';
 
 $page_title = 'Tambah Project';
 $controller = new ProjectController();
 
-// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $controller->create();
+    $controller->create(); // Handle POST dan redirect
 }
 
 include __DIR__ . '/../../../includes/admin_header.php';
@@ -108,12 +102,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
+// Skrip JS untuk validasi file dan toggle end_date
 $additional_js = '
 <script>
-    // Preview image
+    // Validasi file (ukuran dan tipe)
     document.getElementById("gambar_project").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
+            // Cek ukuran (2MB = 2097152 bytes)
             if (file.size > 2097152) {
                 alert("Ukuran file terlalu besar! Maksimal 2MB");
                 e.target.value = "";

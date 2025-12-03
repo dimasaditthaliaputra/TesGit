@@ -1,14 +1,15 @@
 <?php
-
 /**
- * FILE: admin/pages/staff/create.php
- * FUNGSI: Halaman form untuk menambah staff baru
+ * FILE: admin/pages/ruang/create.php
+ * FUNCTION: Form page to add a new Room/Space (Translated to English)
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/RuanganController.php';
+// Pastikan RuanganController sudah di-rename (atau alias) menjadi RoomController jika Anda ingin konsisten.
+// Untuk saat ini, kita biarkan nama filenya agar tidak merusak yang sudah ada.
+require_once __DIR__ . '/../../../controllers/RuanganController.php'; 
 
-$page_title = 'Tambah Ruang';
+$page_title = 'Add Room';
 $controller = new RuanganController();
 
 // Handle form submission
@@ -23,15 +24,15 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Tambah Ruang</h3>
-                <p class="text-subtitle text-muted">Tambah data ruang baru</p>
+                <h3>Add Room</h3>
+                <p class="text-subtitle text-muted">Add new room data.</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/ruang/index.php">Ruang</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Tambah</li>
+                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/ruang/index.php">Rooms</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Add</li>
                     </ol>
                 </nav>
             </div>
@@ -41,47 +42,47 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <section class="section">
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Form Tambah Ruang</h5>
+                <h5 class="card-title">Room Creation Form</h5>
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="room_name" class="form-label">Nama Ruang <span class="text-danger">*</span></label>
+                                <label for="room_name" class="form-label">Room Name <span class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control"
                                     id="room_name"
                                     name="room_name"
                                     required
-                                    placeholder="Masukkan nama harware">
+                                    placeholder="Enter room name">
                             </div>
 
                             <div class="mb-3">
-                                <label for="location" class="form-label">Lokasi<span class="text-danger">*</span></label>
+                                <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control"
                                     id="location"
                                     name="location"
                                     required
-                                    placeholder="Masukkan Lokasi">
+                                    placeholder="Enter location">
                             </div>
 
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label for="capacity" class="form-label">Kapasitas<span class="text-danger">*</span></label>
+                        <label for="capacity" class="form-label">Capacity <span class="text-danger">*</span></label>
                         <input type="number"
                             class="form-control"
                             id="capacity"
                             name="capacity"
                             required
-                            placeholder="Masukkan Kapasitas">
+                            placeholder="Enter capacity (number of people)">
                     </div>
 
                     <div class="mb-3">
-                        <label for="is_accessible" class="form-label">Status <span class="text-danger">*</span></label>
+                        <label for="is_accessible" class="form-label">Accessibility Status <span class="text-danger">*</span></label>
                         <select class="form-select" id="is_accessible" name="is_accessible" required>
                             <option value="" selected disabled>-- Choose Status --</option>
                             <option value="Available">Available</option>
@@ -90,7 +91,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
 
                     <div class="mb-3">
-                        <label for="image_room" class="form-label">Photo</label>
+                        <label for="image_room" class="form-label">Room Image</label>
                         <input type="file"
                             class="form-control"
                             id="image_room"
@@ -101,10 +102,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="d-flex justify-content-between">
                         <a href="<?php echo ADMIN_URL; ?>pages/ruang/index.php" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left"></i> Kembali
+                            <i class="fas fa-arrow-left"></i> Back
                         </a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save"></i> Simpan Data
+                            <i class="fas fa-save"></i> Save Data
                         </button>
                     </div>
                 </form>
@@ -122,7 +123,7 @@ $additional_js = '
         if (file) {
             // Check file size (2MB)
             if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
+                alert("File size is too large! Maximum 2MB");
                 e.target.value = "";
                 return;
             }
@@ -130,7 +131,7 @@ $additional_js = '
             // Check file type
             const validTypes = ["image/jpeg", "image/jpg", "image/png"];
             if (!validTypes.includes(file.type)) {
-                alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                alert("Invalid file format! Use JPG, JPEG, or PNG");
                 e.target.value = "";
                 return;
             }

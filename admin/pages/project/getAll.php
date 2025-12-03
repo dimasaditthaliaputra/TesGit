@@ -1,16 +1,11 @@
 <?php
-/**
- * FILE: admin/pages/project/getAll.php
- * FUNCTION: Get all project data for DataTables
- */
-
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/ProjectController.php';
 
 $controller = new ProjectController();
+$data = $controller->getAll(); 
 
-$data = $controller->getAll();
-
+// Data sudah dalam bentuk array asosiatif
 $projectList = [];
 foreach ($data as $project) {
     $projectList[] = [
@@ -21,11 +16,13 @@ foreach ($data as $project) {
         'end_date' => $project['end_date'],
         'is_present' => $project['is_present'],
         'short_description' => $project['short_description']
+        // Tidak perlu mengirim gambar_project di sini karena tidak ditampilkan
     ];
 }
 
 header('Content-Type: application/json');
 
+// Format JSON yang diharapkan DataTables
 echo json_encode([
     'data' => $projectList
 ]);
