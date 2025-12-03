@@ -51,7 +51,6 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                 <th width="10%">Image</th>
                                 <th>Name</th>
                                 <th>Description</th>
-                                <th>Release Date</th>
                                 <th>Link</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
@@ -113,11 +112,6 @@ ob_start();
                     searchable: true
                 },
                 {
-                    data: "release_date",
-                    orderable: true,
-                    searchable: true
-                },
-                {
                     data: "link_product",
                     orderable: false,
                     searchable: false,
@@ -127,7 +121,7 @@ ob_start();
                                         <i class="fas fa-external-link-alt"></i> Visit
                                     </a>`;
                         }
-                        return '-';
+                        return ' ';
                     }
                 },
                 {

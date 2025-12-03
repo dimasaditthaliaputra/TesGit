@@ -28,12 +28,7 @@ class Ruangan {
 
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
-        $this->room_name = htmlspecialchars(strip_tags($this->room_name));
-        $this->location = htmlspecialchars(strip_tags($this->location));
-        $this->capacity = htmlspecialchars(strip_tags($this->capacity));
-        $this->image_room = htmlspecialchars(strip_tags($this->image_room));
-        $this->is_accessible = htmlspecialchars(strip_tags($this->is_accessible));
+
 
         // Bind values
         $stmt->bindParam(':room_name', $this->room_name);
@@ -106,30 +101,25 @@ class Ruangan {
     // Update
     public function update() {
         $query = "UPDATE " . $this->table . " 
-                  SET room_name = :room_name,
-                      location = :location,
-                      capacity = :capacity,
-                      image_room = :image_room,
-                      is_accessible = :is_accessible
-                  WHERE id_room = :id_room";
+                SET room_name = :room_name,
+                    location = :location,
+                    capacity = :capacity,
+                    image_room = :image_room,
+                    is_accessible = :is_accessible
+                WHERE id_room = :id_room";
 
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
-        $this->id_room = htmlspecialchars(strip_tags($this->id_room));
-        $this->room_name = htmlspecialchars(strip_tags($this->room_name));
-        $this->location = htmlspecialchars(strip_tags($this->location));
-        $this->capacity = htmlspecialchars(strip_tags($this->capacity));
-        $this->image_room = htmlspecialchars(strip_tags($this->image_room));
-        $this->is_accessible = htmlspecialchars(strip_tags($this->is_accessible));
-
         // Bind values
-        $stmt->bindParam(':id_room', $this->id_room);
         $stmt->bindParam(':room_name', $this->room_name);
         $stmt->bindParam(':location', $this->location);
         $stmt->bindParam(':capacity', $this->capacity);
         $stmt->bindParam(':image_room', $this->image_room);
         $stmt->bindParam(':is_accessible', $this->is_accessible);
+        
+        // --- INI YANG HILANG DAN PERLU DITAMBAHKAN ---
+        // ID harus di-bind karena digunakan di klausa WHERE
+        $stmt->bindParam(':id_room', $this->id_room); 
 
         if ($stmt->execute()) {
             return true;

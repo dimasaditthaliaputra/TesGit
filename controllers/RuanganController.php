@@ -25,7 +25,9 @@ class RuanganController {
             $this->ruang->room_name = sanitize($_POST['room_name']);
             $this->ruang->location = sanitize($_POST['location']);
             $this->ruang->capacity = sanitize($_POST['capacity']);
-            $this->ruang->is_accessible = sanitize($_POST['is_accessible']);
+            $status_string = sanitize($_POST['is_accessible']);
+            // Convert to a value the BOOLEAN column understands (e.g., 'true' or 'false')
+            $this->ruang->is_accessible = ($status_string === 'Available') ? 'Available' : 'Unavailable';
 
             // Handle file upload
             if (isset($_FILES['image_room']) && $_FILES['image_room']['error'] === 0) {
@@ -69,7 +71,9 @@ class RuanganController {
             $this->ruang->room_name = sanitize($_POST['room_name']);
             $this->ruang->location = sanitize($_POST['location']);
             $this->ruang->capacity = sanitize($_POST['capacity']);
-            $this->ruang->is_accessible = sanitize($_POST['is_accessible']);
+            $status_string = sanitize($_POST['is_accessible']);
+            // Convert to a value the BOOLEAN column understands (e.g., 'true' or 'false')
+            $this->ruang->is_accessible = ($status_string === 'Available') ? 'Available' : 'Unavailable';
 
             // Handle file upload
             if (isset($_FILES['image_room']) && $_FILES['image_room']['error'] === 0) {
