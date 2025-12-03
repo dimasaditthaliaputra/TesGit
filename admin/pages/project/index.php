@@ -1,23 +1,15 @@
 <?php
 /**
  * FILE: admin/pages/project/index.php
- * FUNGSI: Halaman untuk menampilkan daftar project
+ * FUNCTION: Page to display list of projects with DataTables
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/ProjectController.php';
 
-$page_title = 'Data Project';
+$page_title = 'Project Data';
+$use_datatables = true;
 $controller = new ProjectController();
-
-// Handle pagination
-$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-$limit = 10;
-
-$result = $controller->getPaginated($page, $limit);
-$projects = $result['data'];
-$pagination = $result['pagination'];
-$total = $result['total'];
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -26,8 +18,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Data Project</h3>
-                <p class="text-subtitle text-muted">Kelola data project / portfolio Lab InLET</p>
+                <h3>Project Data</h3>
+                <p class="text-subtitle text-muted">Manage Lab InLET project / portfolio data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -44,9 +36,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="card">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Daftar Project</h5>
+                    <h5 class="card-title">Project List</h5>
                     <a href="<?php echo ADMIN_URL; ?>pages/project/create.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Tambah Project
+                        <i class="fas fa-plus"></i> Add Project
                     </a>
                 </div>
             </div>
@@ -56,83 +48,136 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
-                                <th>Judul Project</th>
-                                <th>Kategori</th>
-                                <th>Tanggal Mulai</th>
+                                <th>Project Title</th>
+                                <th>Category</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
                                 <th>Status</th>
-                                <th width="15%">Aksi</th>
+                                <th>Short Description</th>
+                                <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php 
-                            $no = ($page - 1) * $limit + 1;
-                            while ($project = $projects->fetch()): 
-                            ?>
-                            <tr>
-                                <td><?php echo $no++; ?></td>
-                                <td><strong><?php echo htmlspecialchars($project['project_title']); ?></strong></td>
-                                <td><?php echo htmlspecialchars($project['category']); ?></td>
-                                <td>
-                                    <?php echo date('d M Y', strtotime($project['start_date'])); ?>
-                                </td>
-                                <td>
-                                    <?php if ($project['is_present'] == 1): ?>
-                                        <span class="badge bg-success">Ongoing</span>
-                                    <?php else: ?>
-                                        <span class="badge bg-secondary">Selesai</span>
-                                    <?php endif; ?>
-                                </td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <a href="<?php echo ADMIN_URL; ?>pages/project/edit.php?id=<?php echo $project['id']; ?>" 
-                                           class="btn btn-sm btn-warning" 
-                                           title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <a href="<?php echo ADMIN_URL; ?>pages/project/delete.php?id=<?php echo $project['id']; ?>" 
-                                           class="btn btn-sm btn-danger" 
-                                           title="Hapus"
-                                           onclick="return confirm('Yakin ingin menghapus data ini?')">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <?php endwhile; ?>
-                            
-                            <?php if ($total == 0): ?>
-                            <tr>
-                                <td colspan="7" class="text-center">Tidak ada data project</td>
-                            </tr>
-                            <?php endif; ?>
                         </tbody>
                     </table>
-                </div>
-
-                <?php if ($pagination['total_pages'] > 1): ?>
-                <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-center">
-                        <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
-                        </li>
-                        <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
-                        <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
-                        </li>
-                        <?php endfor; ?>
-                        <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
-                        </li>
-                    </ul>
-                </nav>
-                <?php endif; ?>
-
-                <div class="text-muted mt-3">
-                    Menampilkan <?php echo min($limit, $total); ?> dari <?php echo $total; ?> data
                 </div>
             </div>
         </div>
     </section>
 </div>
 
-<?php include __DIR__ . '/../../../includes/admin_footer.php'; ?>
+<?php
+ob_start();
+?>
+
+<script>
+    $(document).ready(function() {
+        $("#table-project").DataTable({
+            "processing": true,
+            "serverSide": false,
+            "ajax": "<?php echo ADMIN_URL . 'pages/project/getAll.php'; ?>",
+            "order": [[3, "desc"]], // Sort by start date
+            "columns": [
+                {
+                    data: "id",
+                    orderable: true,
+                    searchable: false,
+                    render: function(data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                {
+                    data: "project_title",
+                    orderable: true,
+                    searchable: true,
+                    render: function(data) {
+                        return `<strong>${data}</strong>`;
+                    }
+                },
+                {
+                    data: "category",
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: "start_date",
+                    orderable: true,
+                    searchable: true,
+                    render: function(data) {
+                        const date = new Date(data);
+                        return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+                    }
+                },
+                {
+                    data: "end_date",
+                    orderable: true,
+                    searchable: true,
+                    render: function(data) {
+                        const date = new Date(data);
+                        return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+                    }
+                },
+                {
+                    data: "is_present",
+                    orderable: true,
+                    searchable: false,
+                    render: function(data) {
+                        if (data == 1) {
+                            return '<span class="badge bg-success">In Progress</span>';
+                        } else {
+                            return '<span class="badge bg-secondary">Finished</span>';
+                        }
+                    }
+                },
+                {
+                    data: "short_description",
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: "text-center",
+                    render: function(data, type, row) {
+                        return `
+                            <div class="btn-group" role="group">
+                                <a href="<?php echo ADMIN_URL; ?>pages/project/edit.php?id=${row.id}" 
+                                   class="btn btn-sm btn-warning" 
+                                   title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="<?php echo ADMIN_URL; ?>pages/project/delete.php?id=${row.id}" 
+                                   class="btn btn-sm btn-danger" 
+                                   title="Delete"
+                                   onclick="return confirm('Are you sure you want to delete this project?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        `;
+                    }
+                }
+            ],
+            "language": {
+                "search": "Search:",
+                "lengthMenu": "Show _MENU_ entries",
+                "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                "infoEmpty": "Showing 0 to 0 of 0 entries",
+                "infoFiltered": "(filtered from _MAX_ total entries)",
+                "zeroRecords": "No project data available",
+                "emptyTable": "No project data available",
+                "paginate": {
+                    "first": "First",
+                    "last": "Last",
+                    "next": "Next",
+                    "previous": "Previous"
+                }
+            }
+        });
+    });
+</script>
+
+<?php
+$additional_js = ob_get_clean();
+include __DIR__ . '/../../../includes/admin_footer.php';
+?>

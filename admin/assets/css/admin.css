@@ -160,3 +160,26 @@ span {
     top: 12px;
     display: block;
 }
+.note-dropdown-menu.note-check.dropdown-fontname .note-dropdown-item, .note-current-fontname,
+.note-current-fontsize, .note-icon-caret, .note-dropdown-menu.note-check.dropdown-fontname .note-dropdown-item span,
+.note-dropdown-menu.note-check.dropdown-fontname .note-dropdown-item i {
+    color: var(--text-primary) !important;
+}
+
+.note-editable {
+    color: var(--text-primary) !important;
+    background-color: var(--bg-white);
+}
+.note-editable p,
+.note-editable div,
+.note-editable span {
+    color: var(--text-primary) !important;
+}
+
+.note-toolbar {
+    background-color: var(--bg-white) !important;
+}
+
+.note-fontname {
+    color: var(--text-primary) !important;
+}

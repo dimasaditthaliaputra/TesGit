@@ -165,5 +165,10 @@ class NewsController {
         }
         return null;
     }
+
+    // Get all news
+    public function getAll() {
+        return $this->news->readAll();
+    }
 }
 ?>

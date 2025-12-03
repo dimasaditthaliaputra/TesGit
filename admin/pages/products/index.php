@@ -1,23 +1,15 @@
 <?php
 /**
  * FILE: admin/pages/products/index.php
- * FUNGSI: Halaman untuk menampilkan daftar products
+ * FUNCTION: Page to display list of products with DataTables
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/ProductsController.php';
 
-$page_title = 'Data Products';
+$page_title = 'Products Data';
+$use_datatables = true;
 $controller = new ProductsController();
-
-// Handle pagination
-$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-$limit = 10;
-
-$result = $controller->getPaginated($page, $limit);
-$productss = $result['data'];
-$pagination = $result['pagination'];
-$total = $result['total'];
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -26,8 +18,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Data Products</h3>
-                <p class="text-subtitle text-muted">Kelola data products Lab InLET</p>
+                <h3>Products Data</h3>
+                <p class="text-subtitle text-muted">Manage Lab InLET products data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -44,9 +36,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="card">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Daftar Products</h5>
+                    <h5 class="card-title">Products List</h5>
                     <a href="<?php echo ADMIN_URL; ?>pages/products/create.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Tambah Products
+                        <i class="fas fa-plus"></i> Add Product
                     </a>
                 </div>
             </div>
@@ -55,97 +47,133 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <table class="table table-striped" id="table-products">
                         <thead>
                             <tr>
-                                <th>No</th>
-                                <th>Gambar</th>
-                                <th>Nama</th>
-                                <th>Deskripsi</th>
-                                <th>Tanggal</th>
+                                <th width="5%">No</th>
+                                <th width="10%">Image</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Release Date</th>
                                 <th>Link</th>
-                                <th>Aksi</th>
+                                <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php 
-                            $no = ($page - 1) * $limit + 1;
-                            while ($products = $productss->fetch()): 
-                            ?>
-                            <tr>
-                                <td><?php echo $no++; ?></td>
-                                <td>
-                                    <?php if ($products['image_name']): ?>
-                                        <img src="<?php echo UPLOAD_URL . 'products/' . $products['image_name']; ?>" 
-                                             alt="<?php echo htmlspecialchars($products['product_name']); ?>" 
-                                             class="img-thumbnail" 
-                                             style="width: 60px; height: 60px; object-fit: cover;">
-                                    <?php else: ?>
-                                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" 
-                                             style="width: 60px; height: 60px; border-radius: 4px;">
-                                            <i class="fas fa-user fa-2x"></i>
-                                        </div>
-                                    <?php endif; ?>
-                                </td>
-                                <td><strong><?php echo htmlspecialchars($products['product_name']); ?></strong></td>
-                                <td><?php echo substr(htmlspecialchars($products['description']), 0, 100) . '...'; ?></td>
-                                <td><?php echo htmlspecialchars($products['release_date']); ?></td>
-                                <td>
-                                        <a href="<?php echo htmlspecialchars($product['link_product']); ?>" target="_blank" rel="noopener">
-                                            Kunjungi Link
-                                        </a>
-                                    </td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <a href="<?php echo ADMIN_URL; ?>pages/products/edit.php?id=<?php echo $products['id']; ?>" 
-                                           class="btn btn-sm btn-warning" 
-                                           title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <a href="<?php echo ADMIN_URL; ?>pages/products/delete.php?id=<?php echo $products['id']; ?>" 
-                                           class="btn btn-sm btn-danger" 
-                                           title="Hapus"
-                                           onclick="return confirm('Yakin ingin menghapus data ini?')">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <?php endwhile; ?>
-                            
-                            <?php if ($total == 0): ?>
-                            <tr>
-                                <td colspan="6" class="text-center">Tidak ada data products</td>
-                            </tr>
-                            <?php endif; ?>
                         </tbody>
                     </table>
-                </div>
-
-                <!-- Pagination -->
-                <?php if ($pagination['total_pages'] > 1): ?>
-                <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-center">
-                        <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
-                        </li>
-                        
-                        <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
-                        <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
-                        </li>
-                        <?php endfor; ?>
-                        
-                        <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
-                        </li>
-                    </ul>
-                </nav>
-                <?php endif; ?>
-
-                <div class="text-muted mt-3">
-                    Menampilkan <?php echo min($limit, $total); ?> dari <?php echo $total; ?> data
                 </div>
             </div>
         </div>
     </section>
 </div>
 
-<?php include __DIR__ . '/../../../includes/admin_footer.php'; ?>
+<?php
+ob_start();
+?>
+
+<script>
+    $(document).ready(function() {
+        $("#table-products").DataTable({
+            "processing": true,
+            "serverSide": false,
+            "ajax": "<?php echo ADMIN_URL . 'pages/products/getAll.php'; ?>",
+            "order": [[4, "desc"]], // Sort by release date
+            "columns": [
+                {
+                    data: "id",
+                    orderable: true,
+                    searchable: false,
+                    render: function(data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                {
+                    data: "image_name",
+                    orderable: false,
+                    searchable: false,
+                    render: function(data, type, row) {
+                        if (data) {
+                            return `<img src="${data}" alt="${row.product_name}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
+                        } else {
+                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
+                                        <i class="fas fa-box fa-2x"></i>
+                                    </div>`;
+                        }
+                    }
+                },
+                {
+                    data: "product_name",
+                    orderable: true,
+                    searchable: true,
+                    render: function(data) {
+                        return `<strong>${data}</strong>`;
+                    }
+                },
+                {
+                    data: "description",
+                    orderable: false,
+                    searchable: true
+                },
+                {
+                    data: "release_date",
+                    orderable: true,
+                    searchable: true
+                },
+                {
+                    data: "link_product",
+                    orderable: false,
+                    searchable: false,
+                    render: function(data) {
+                        if (data) {
+                            return `<a href="${data}" target="_blank" class="text-primary">
+                                        <i class="fas fa-external-link-alt"></i> Visit
+                                    </a>`;
+                        }
+                        return '-';
+                    }
+                },
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    className: "text-center",
+                    render: function(data, type, row) {
+                        return `
+                            <div class="btn-group" role="group">
+                                <a href="<?php echo ADMIN_URL; ?>pages/products/edit.php?id=${row.id}" 
+                                   class="btn btn-sm btn-warning" 
+                                   title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="<?php echo ADMIN_URL; ?>pages/products/delete.php?id=${row.id}" 
+                                   class="btn btn-sm btn-danger" 
+                                   title="Delete"
+                                   onclick="return confirm('Are you sure you want to delete this product?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        `;
+                    }
+                }
+            ],
+            "language": {
+                "search": "Search:",
+                "lengthMenu": "Show _MENU_ entries",
+                "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                "infoEmpty": "Showing 0 to 0 of 0 entries",
+                "infoFiltered": "(filtered from _MAX_ total entries)",
+                "zeroRecords": "No products data available",
+                "emptyTable": "No products data available",
+                "paginate": {
+                    "first": "First",
+                    "last": "Last",
+                    "next": "Next",
+                    "previous": "Previous"
+                }
+            }
+        });
+    });
+</script>
+
+<?php
+$additional_js = ob_get_clean();
+include __DIR__ . '/../../../includes/admin_footer.php';
+?>

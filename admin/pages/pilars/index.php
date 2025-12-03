@@ -1,23 +1,15 @@
 <?php
 /**
  * FILE: admin/pages/pilars/index.php
- * FUNGSI: Halaman untuk menampilkan daftar pillars
+ * FUNCTION: Page to display list of pillars with DataTables
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/pillarsController.php';
 
-$page_title = 'Data Pillars';
+$page_title = 'Pillars Data';
+$use_datatables = true; // Flag to load DataTables
 $controller = new PillarsController();
-
-// Handle pagination
-$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-$limit = 10;
-
-$result = $controller->getPaginated($page, $limit);
-$pillarss = $result['data'];
-$pagination = $result['pagination'];
-$total = $result['total'];
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -26,8 +18,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Data Pillars</h3>
-                <p class="text-subtitle text-muted">Kelola data pillars Lab InLET</p>
+                <h3>Pillars Data</h3>
+                <p class="text-subtitle text-muted">Manage Lab InLET pillars data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -44,9 +36,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="card">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Daftar Pillars</h5>
+                    <h5 class="card-title">Pillars List</h5>
                     <a href="<?php echo ADMIN_URL; ?>pages/pilars/create.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Tambah Pillars
+                        <i class="fas fa-plus"></i> Add Pillars
                     </a>
                 </div>
             </div>
@@ -56,88 +48,118 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
-                                <th width="10%">Gambar</th>
+                                <th width="10%">Image</th>
                                 <th>Title</th>
-                                <th>Deskripsi</th>
-                                <th width="15%">Aksi</th>
+                                <th>Description</th>
+                                <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php 
-                            $no = ($page - 1) * $limit + 1;
-                            while ($pillars = $pillarss->fetch()): 
-                            ?>
-                            <tr>
-                                <td><?php echo $no++; ?></td>
-                                <td>
-                                    <?php if ($pillars['icon_image']): ?>
-                                        <img src="<?php echo UPLOAD_URL . 'pillars/' . $pillars['icon_image']; ?>" 
-                                             alt="<?php echo htmlspecialchars($pillars['title']); ?>" 
-                                             class="img-thumbnail" 
-                                             style="width: 60px; height: 60px; object-fit: cover;">
-                                    <?php else: ?>
-                                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" 
-                                             style="width: 60px; height: 60px; border-radius: 4px;">
-                                            <i class="fas fa-user fa-2x"></i>
-                                        </div>
-                                    <?php endif; ?>
-                                </td>
-                                <td><strong><?php echo htmlspecialchars($pillars['title']); ?></strong></td>
-                                <td><?php echo substr(htmlspecialchars($pillars['description']), 0, 100) . '...'; ?></td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <a href="<?php echo ADMIN_URL; ?>pages/pilars/edit.php?id=<?php echo $pillars['id']; ?>" 
-                                           class="btn btn-sm btn-warning" 
-                                           title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <a href="<?php echo ADMIN_URL; ?>pages/pilars/delete.php?id=<?php echo $pillars['id']; ?>" 
-                                           class="btn btn-sm btn-danger" 
-                                           title="Hapus"
-                                           onclick="return confirm('Yakin ingin menghapus data ini?')">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            <?php endwhile; ?>
-                            
-                            <?php if ($total == 0): ?>
-                            <tr>
-                                <td colspan="6" class="text-center">Tidak ada data pillars</td>
-                            </tr>
-                            <?php endif; ?>
                         </tbody>
                     </table>
-                </div>
-
-                <!-- Pagination -->
-                <?php if ($pagination['total_pages'] > 1): ?>
-                <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-center">
-                        <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
-                        </li>
-                        
-                        <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
-                        <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
-                        </li>
-                        <?php endfor; ?>
-                        
-                        <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
-                        </li>
-                    </ul>
-                </nav>
-                <?php endif; ?>
-
-                <div class="text-muted mt-3">
-                    Menampilkan <?php echo min($limit, $total); ?> dari <?php echo $total; ?> data
                 </div>
             </div>
         </div>
     </section>
 </div>
 
-<?php include __DIR__ . '/../../../includes/admin_footer.php'; ?>
+<?php
+ob_start();
+?>
+
+<script>
+    $(document).ready(function() {
+        $("#table-pillars").DataTable({
+            "processing": true,
+            "serverSide": false,
+            "ajax": "<?php echo ADMIN_URL . 'pages/pilars/getAll.php'; ?>",
+            "order": [[2, "asc"]], // Sort by title ascending
+            "columns": [
+                {
+                    data: null,
+                    name: "order",
+                    orderable: false,
+                    searchable: false,
+                    render: function(data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                {
+                    data: "icon_image",
+                    name: "icon_image",
+                    orderable: false,
+                    searchable: false,
+                    render: function(data, type, row) {
+                        if (data) {
+                            return `<img src="${data}" alt="${row.title}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
+                        } else {
+                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
+                                        <i class="fas fa-columns fa-2x"></i>
+                                    </div>`;
+                        }
+                    }
+                },
+                {
+                    data: "title",
+                    name: "title",
+                    orderable: true,
+                    searchable: true,
+                    render: function(data, type, row) {
+                        return `<strong>${data}</strong>`;
+                    }
+                },
+                {
+                    data: "description",
+                    name: "description",
+                    orderable: false,
+                    searchable: true
+                },
+                {
+                    data: null,
+                    name: "action",
+                    orderable: false,
+                    searchable: false,
+                    className: "text-center",
+                    render: function(data, type, row) {
+                        return `
+                            <div class="btn-group" role="group">
+                                <a href="<?php echo ADMIN_URL; ?>pages/pilars/edit.php?id=${row.id}" 
+                                   class="btn btn-sm btn-warning" 
+                                   title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="<?php echo ADMIN_URL; ?>pages/pilars/delete.php?id=${row.id}" 
+                                   class="btn btn-sm btn-danger" 
+                                   title="Delete"
+                                   onclick="return confirm('Are you sure you want to delete this pillar?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        `;
+                    }
+                }
+            ],
+            "language": {
+                "search": "Search:",
+                "lengthMenu": "Show _MENU_ entries",
+                "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                "infoEmpty": "Showing 0 to 0 of 0 entries",
+                "infoFiltered": "(filtered from _MAX_ total entries)",
+                "zeroRecords": "No pillars data available",
+                "emptyTable": "No pillars data available",
+                "paginate": {
+                    "first": "First",
+                    "last": "Last",
+                    "next": "Next",
+                    "previous": "Previous"
+                }
+            }
+        });
+    });
+</script>
+
+<?php
+$additional_js = ob_get_clean();
+
+include __DIR__ . '/../../../includes/admin_footer.php';
+?>

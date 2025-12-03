@@ -125,5 +125,15 @@ class Project {
         $stmt->execute();
         return $stmt;
     }
+
+    // Function readAll()
+
+    public function readAll() {
+        $query = "SELECT * FROM " . $this->table_name . " ORDER BY id DESC";
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute();
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        return $result;
+    }
 }
 ?>

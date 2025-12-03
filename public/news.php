@@ -165,7 +165,7 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     // Cek Gambar
                                     if (!empty($news['image_name'])) {
                                         // Asumsi folder gambar berita ada di assets/images/news/
-                                        $img_src = BASE_URL . 'assets/images/news/' . $news['image_name'];
+                                        $img_src = BASE_URL . 'uploads/news/' . $news['image_name'];
                                     } else {
                                         // Placeholder jika tidak ada gambar
                                         $img_src = 'https://placehold.co/600x400?text=No+Image';

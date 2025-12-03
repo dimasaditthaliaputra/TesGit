@@ -1,13 +1,13 @@
 <?php
 /**
  * FILE: admin/pages/content/index.php
- * FUNGSI: Halaman untuk menampilkan daftar content
+ * FUNCTION: Page to display list of contents
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/ContentController.php';
 
-$page_title = 'Data Content';
+$page_title = 'Content Data';
 $controller = new ContentController();
 
 // Handle pagination
@@ -26,8 +26,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Data Content</h3>
-                <p class="text-subtitle text-muted">Kelola data content Lab InLET</p>
+                <h3>Content Data</h3>
+                <p class="text-subtitle text-muted">Manage Lab InLET content data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -44,9 +44,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="card">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Daftar Content</h5>
+                    <h5 class="card-title">Content List</h5>
                     <a href="<?php echo ADMIN_URL; ?>pages/content/create.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Tambah Content
+                        <i class="fas fa-plus"></i> Add Content
                     </a>
                 </div>
             </div>
@@ -56,11 +56,11 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <thead>
                             <tr>
                                 <th>No</th>
-                                <th>Judul</th>
-                                <th>Tema</th>
-                                <th>Deskripsi</th>
-                                <th>Tanggal</th>
-                                <th>Aksi</th>
+                                <th>Title</th>
+                                <th>Theme</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -83,8 +83,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                         </a>
                                         <a href="<?php echo ADMIN_URL; ?>pages/content/delete.php?id=<?php echo $content['id_content']; ?>" 
                                            class="btn btn-sm btn-danger" 
-                                           title="Hapus"
-                                           onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                           title="Delete"
+                                           onclick="return confirm('Are you sure you want to delete this data?')">
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     </div>
@@ -94,7 +94,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             
                             <?php if ($total == 0): ?>
                             <tr>
-                                <td colspan="6" class="text-center">Tidak ada data content</td>
+                                <td colspan="6" class="text-center">No content data available</td>
                             </tr>
                             <?php endif; ?>
                         </tbody>
@@ -123,7 +123,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 <?php endif; ?>
 
                 <div class="text-muted mt-3">
-                    Menampilkan <?php echo min($limit, $total); ?> dari <?php echo $total; ?> data
+                    Showing <?php echo min($limit, $total); ?> of <?php echo $total; ?> data
                 </div>
             </div>
         </div>

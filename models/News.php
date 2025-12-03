@@ -144,5 +144,29 @@ class News {
         if ($stmt->execute()) return true;
         return false;
     }
+
+    // Read All
+    public function readAll() {
+        // 1. Define the Users table name. Assuming it's 'users'.
+        $user_table = "users";
+
+        // 2. Correct the query to include a JOIN and alias the columns correctly.
+        $query = "SELECT n.*, u.username as created_by_name 
+                  FROM " . $this->table . " n
+                  LEFT JOIN " . $user_table . " u ON n.created_by = u.id";
+
+        // 3. Prepare and Execute the statement
+        $stmt = $this->conn->prepare($query);
+        
+        // In a real system, you would check if execution succeeded:
+        if ($stmt->execute()) {
+            // 4. Fetch all results
+            $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $result;
+        }
+        
+        // Handle error if execute fails
+        return []; 
+    }
 }
 ?>
