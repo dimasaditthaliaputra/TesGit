@@ -19,16 +19,17 @@
         </div> <!-- End main -->
     </div> <!-- End app -->
 
+    <!-- Mazer app.js - SKIP di halaman Summernote karena conflict -->
+    <?php if (!isset($use_summernote) || !$use_summernote): ?>
+    <script src="<?php echo BASE_URL; ?>assets/mazer/compiled/js/app.js"></script>
+    <?php else: ?>
+        
     <!-- jQuery HARUS PERTAMA -->
     <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/jquery/jquery.min.js"></script>
     
     <!-- Bootstrap JS -->
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Mazer app.js - SKIP di halaman Summernote karena conflict -->
-    <?php if (!isset($use_summernote) || !$use_summernote): ?>
-    <script src="<?php echo BASE_URL; ?>assets/mazer/compiled/js/app.js"></script>
-    <?php else: ?>
     <!-- Manual sidebar script untuk halaman Summernote -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
