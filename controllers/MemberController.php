@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: controllers/StaffController.php
- * FUNGSI: Controller untuk menangani operasi CRUD member
+ * FILE: controllers/MemberController.php
+ * FUNGSI: Controller untuk menangani operasi CRUD member (DIREVISI)
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -25,10 +25,11 @@ class MemberController {
             $this->member->name = sanitize($_POST['name']);
             $this->member->email = sanitize($_POST['email']);
             $this->member->phone = sanitize($_POST['phone']);
-            $this->member->profile_image = sanitize($_POST['profile_image']);
+            // Menggunakan Null Coalescing Operator untuk field yang mungkin tidak ada
+            $this->member->profile_image = sanitize($_POST['profile_image'] ?? ''); 
             $this->member->join_date = sanitize($_POST['join_date']);
             $this->member->status = sanitize($_POST['status']);
-            $this->member->user_id = sanitize($_POST['user_id']);
+            $this->member->user_id = sanitize($_POST['user_id'] ?? '');
 
             // Handle file upload
             if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === 0) {
@@ -58,7 +59,8 @@ class MemberController {
     // Handle Update
     public function update($id) {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->member->id = $id;
+            // ID sudah disanitasi di edit.php, tapi pastikan juga
+            $this->member->id = (int)$id; 
             
             // Get old data
             if (!$this->member->readOne()) {
@@ -72,10 +74,17 @@ class MemberController {
             $this->member->name = sanitize($_POST['name']);
             $this->member->email = sanitize($_POST['email']);
             $this->member->phone = sanitize($_POST['phone']);
-            $this->member->profile_image = sanitize($_POST['profile_image']);
+            
+            // Perbaikan: Gunakan Null Coalescing Operator untuk mencegah Undefined array key
+            // Jika field inputan file 'profile_image' tidak ada, ambil dari POST field (jika ada) atau string kosong
+            // Catatan: Biasanya profile_image tidak ada di $_POST jika menggunakan $_FILES
+            $this->member->profile_image = sanitize($_POST['profile_image'] ?? '');
+            
             $this->member->join_date = sanitize($_POST['join_date']);
             $this->member->status = sanitize($_POST['status']);
-            $this->member->user_id = sanitize($_POST['user_id']);
+            
+            // Perbaikan: Gunakan Null Coalescing Operator untuk mencegah Undefined array key
+            $this->member->user_id = sanitize($_POST['user_id'] ?? '');
 
             // Handle file upload
             if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === 0) {
@@ -93,7 +102,7 @@ class MemberController {
                     return;
                 }
             } else {
-                // Keep old foto
+                // Keep old foto (gunakan $old_foto yang sudah diambil)
                 $this->member->profile_image = $old_foto;
             }
 
@@ -109,7 +118,7 @@ class MemberController {
 
     // Handle Delete
     public function delete($id) {
-        $this->member->id = $id;
+        $this->member->id = (int)$id; // Ensure ID is cast to integer for security
         
         // Get data first to delete file
         if ($this->member->readOne()) {

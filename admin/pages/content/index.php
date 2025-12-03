@@ -79,13 +79,13 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                         <a href="<?php echo ADMIN_URL; ?>pages/content/edit.php?id=<?php echo $content['id_content']; ?>" 
                                            class="btn btn-sm btn-warning" 
                                            title="Edit">
-                                            <i class="fas fa-edit"></i>
+                                            <i class="bi bi-pencil-square"></i>
                                         </a>
                                         <a href="<?php echo ADMIN_URL; ?>pages/content/delete.php?id=<?php echo $content['id_content']; ?>" 
                                            class="btn btn-sm btn-danger" 
                                            title="Delete"
                                            onclick="return confirm('Are you sure you want to delete this data?')">
-                                            <i class="fas fa-trash"></i>
+                                            <i class="bi bi-trash"></i>
                                         </a>
                                     </div>
                                 </td>
