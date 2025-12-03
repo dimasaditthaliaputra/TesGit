@@ -9,6 +9,7 @@ require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/PartnerController.php';
 
 $page_title = 'Data Partner';
+$use_datatables = true;
 $controller = new PartnerController();
 
 // Handle pagination
@@ -86,7 +87,7 @@ ob_start();
             "columns": [{
                     data: "null",
                     name: "order",
-                    orderable: false,
+                    orderable: true,
                     searchable: false,
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
@@ -121,12 +122,19 @@ ob_start();
                     className: "text-center",
                     render: function(data, type, row) {
                         return `
-                    <a href="<?php echo ADMIN_URL . 'pages/partner/edit.php?id=' . $row['id'] ?>" class="btn btn-primary btn-sm">
-                        <i class="fas fa-edit"></i> Edit
-                    </a>
-                    <a href="<?php echo ADMIN_URL . 'pages/partner/delete.php?id=' . $row['id'] ?>" class="btn btn-danger btn-sm">
-                        <i class="fas fa-trash"></i> Hapus
-                    </a>
+                            <div class="btn-group" role="group">
+                                <a href="<?php echo ADMIN_URL; ?>pages/partner/edit.php?id=${row.id}" 
+                                   class="btn btn-sm btn-warning" 
+                                   title="Edit">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a href="<?php echo ADMIN_URL; ?>pages/partner/delete.php?id=${row.id}" 
+                                   class="btn btn-sm btn-danger" 
+                                   title="Delete"
+                                   onclick="return confirm('Are you sure you want to delete this partner?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
                 `;
                     }
                 },

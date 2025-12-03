@@ -16,6 +16,11 @@ $flash = getFlashMessage();
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/logo/logo.svg">
     <title><?php echo isset($page_title) ? $page_title . ' - ' : ''; ?>Admin Lab InLET</title>
     
+    <!-- Font Google - HARUS DI ATAS SEBELUM CSS LAIN -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Poppins:wght@400;700&family=Montserrat:wght@400;700&family=Lato:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/app.css">
@@ -34,6 +39,34 @@ $flash = getFlashMessage();
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS untuk memastikan font tersedia di Summernote -->
+    <style>
+        /* Pastikan font Google tersedia untuk Summernote */
+        .note-editor .note-editable {
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        /* Definisikan semua font yang akan digunakan */
+        .note-editor .note-editable[style*="font-family: 'Roboto'"] {
+            font-family: 'Roboto', sans-serif !important;
+        }
+        .note-editor .note-editable[style*="font-family: 'Open Sans'"] {
+            font-family: 'Open Sans', sans-serif !important;
+        }
+        .note-editor .note-editable[style*="font-family: 'Poppins'"] {
+            font-family: 'Poppins', sans-serif !important;
+        }
+        .note-editor .note-editable[style*="font-family: 'Montserrat'"] {
+            font-family: 'Montserrat', sans-serif !important;
+        }
+        .note-editor .note-editable[style*="font-family: 'Lato'"] {
+            font-family: 'Lato', sans-serif !important;
+        }
+        .note-editor .note-editable[style*="font-family: 'Inter'"] {
+            font-family: 'Inter', sans-serif !important;
+        }
+    </style>
     
     <?php if (isset($additional_css)) echo $additional_css; ?>
 </head>
@@ -68,7 +101,7 @@ $flash = getFlashMessage();
                     <li class="sidebar-item has-sub">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi-database"></i>
-                                    <span>Data Master</span>
+                                    <span>Content Management</span>
                             </a>
                         <ul class="submenu">
 
@@ -138,56 +171,42 @@ $flash = getFlashMessage();
                             </a>
                         </li>
 
-                        </ul>
-                    </li>
-                        <li class="sidebar-item has-sub">
-                            <a href="#" class='sidebar-link'>
-                                <i class="bi bi-building"></i>
-                                    <span>Fasilitas</span>
-                            </a>
-                        <ul class="submenu">
-
                         <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'ruangan') !== false) ? 'active' : ''; ?>">
                             <a href="<?php echo ADMIN_URL; ?>pages/ruang/index.php" class="submenu-link">
                                 <span>Room</span>
                             </a>
                         </li>
-                        
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'alat') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/alat/index.php" class="submenu-link">
-                                <span>Equipments</span>
+                        </ul>
+                    </li>
+                        <li class="sidebar-item has-sub">
+                            <a href="#" class='sidebar-link'>
+                                <i class="bi bi-building"></i>
+                                    <span>Transactional Data</span>
                             </a>
-                        </li>
-                        
+                        <ul class="submenu">
+                       
                         <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'contact') !== false) ? 'active' : ''; ?>">
                             <a href="<?php echo ADMIN_URL; ?>pages/contact/index.php" class="submenu-link">
                                 <span>Guest Book</span>
                             </a>
                         </li>
-                        </ul>
-                        </li>
-
-                        <li class="sidebar-item has-sub">
-                            <a href="#" class='sidebar-link'>
-                                <i class="bi-hand-thumbs-up"></i>
-                                    <span>Booking</span>
-                            </a>
-                        <ul class="submenu">
 
                         <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
                             <a href="<?php echo ADMIN_URL; ?>pages/booking/manage.php" class="submenu-link">
                                 <span>Room Bookings</span>
                             </a>
                         </li>
+
                         <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
                             <a href="<?php echo ADMIN_URL; ?>pages/booking/status.php" class="submenu-link">
                                 <span>Status Status</span>
                             </a>
                         </li>
+
                         </ul>
                         </li>
 
-                        <li class="sidebar-title">Lainnya</li>
+                        <li class="sidebar-title">Others</li>
                         
                         <li class="sidebar-item">
                             <a href="<?php echo BASE_URL; ?>" class="sidebar-link" target="_blank">

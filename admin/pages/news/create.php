@@ -1,13 +1,14 @@
 <?php
 /**
  * FILE: admin/pages/news/create.php
- * FUNGSI: Halaman form untuk menambah news baru
+ * FUNCTION: Form page to add new news
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/NewsController.php';
 
-$page_title = 'Add News Berita';
+$page_title = 'Add News';
+$use_summernote = true; // IMPORTANT: Flag to disable app.js
 $controller = new NewsController();
 
 // Handle form submission
@@ -23,14 +24,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Add News</h3>
-                <p class="text-subtitle text-muted">Posting berita atau pengumuman baru</p>
+                <p class="text-subtitle text-muted">Post new news or announcements</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/news/index.php">News</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Tambah</li>
+                        <li class="breadcrumb-item active" aria-current="page">Add</li>
                     </ol>
                 </nav>
             </div>
@@ -40,11 +41,11 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <section class="section">
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Form Add News</h5>
+                <h5 class="card-title">Add News Form</h5>
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
-                <div class="row">
+                    <div class="row">
                         <div class="col-md-12">
                             <div class="mb-3">
                                 <label for="title" class="form-label">News Title <span class="text-danger">*</span></label>
@@ -53,7 +54,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                        id="title" 
                                        name="title" 
                                        required
-                                       placeholder="Masukkan judul berita">
+                                       placeholder="Enter news title">
                             </div>
                         </div>
                     </div>
@@ -61,18 +62,18 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <div class="mb-3">
                         <div class="form-check form-switch">
                             <input class="form-check-input" type="checkbox" id="is_publish" name="is_publish" value="1" checked>
-                            <label class="form-check-label" for="is_publish">Publikasikan Berita Ini?</label>
-                            <div class="form-text">Jika dimatikan, berita akan tersimpan sebagai Draft.</div>
+                            <label class="form-check-label" for="is_publish">Publish This News?</label>
+                            <div class="form-text">If disabled, the news will be saved as Draft.</div>
                         </div>
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="content" class="form-label">Isi Berita</label>
+                        <label for="content" class="form-label">News Content</label>
                         <textarea class="form-control" id="content" name="content" rows="3"></textarea>
                     </div>
 
                     <div class="mb-3">
-                        <label for="image_name" class="form-label">Gambar Utama</label>
+                        <label for="image_name" class="form-label">Main Image</label>
                         <input type="file" 
                                class="form-control"
                                id="image_name" 
@@ -83,10 +84,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="d-flex justify-content-between">
                         <a href="<?php echo ADMIN_URL; ?>pages/news/index.php" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left"></i> Kembali
+                            <i class="fas fa-arrow-left"></i> Back
                         </a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save"></i> Posting Berita
+                            <i class="fas fa-save"></i> Post News
                         </button>
                     </div>
                 </form>
@@ -97,46 +98,84 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
 <?php
 $additional_js = '
-<script src="../../../assets/mazer/extensions/jquery/jquery.min.js"></script>
 <script src="../../../assets/mazer/extensions/summernote/summernote-lite.min.js"></script>
-<script src="../../../assets/mazer/static/js/pages/summernote.js"></script>
 
 <script>
-    // Inisialisasi Summernote Theme Mazer
-    $(document).ready(function() {
+console.log("=== SUMMERNOTE DEBUG START ===");
+console.log("jQuery loaded:", typeof $ !== "undefined");
+console.log("jQuery version:", typeof $.fn !== "undefined" ? $.fn.jquery : "N/A");
+console.log("Summernote available:", typeof $.fn.summernote !== "undefined");
+
+$(document).ready(function() {
+    console.log("Document ready, initializing Summernote...");
+    
+    // Check if textarea exists
+    console.log("Textarea #content found:", $("#content").length);
+    
+    // Initialize Summernote with minimal configuration
+    try {
         $("#content").summernote({
-            tabsize: 2,
             height: 300,
+            placeholder: "Type something here...",
+            tabsize: 2,
             
-            // Konfigurasi Toolbar Standar Mazer
             toolbar: [
                 ["style", ["style"]],
-                ["font", ["bold", "underline", "clear"]],
+                ["font", ["bold", "italic", "underline", "clear"]],
+                ["fontsize", ["fontsize"]],
                 ["color", ["color"]],
                 ["para", ["ul", "ol", "paragraph"]],
                 ["table", ["table"]],
                 ["insert", ["link", "picture"]],
                 ["view", ["fullscreen", "codeview", "help"]]
-            ]
+            ],
+            
+            fontSizes: ["8", "9", "10", "11", "12", "14", "16", "18", "20", "24", "28", "36", "48"],
+            
+            callbacks: {
+                onInit: function() {
+                    console.log("✅ Summernote initialized successfully!");
+                    
+                    // Check editor elements after init
+                    setTimeout(function() {
+                        console.log("Editor container found:", $(".note-editor").length);
+                        console.log("Editable area found:", $(".note-editable").length);
+                        console.log("Font dropdown found:", $(".dropdown-fontname").length);
+                        console.log("Font dropdown items:", $(".dropdown-fontname .dropdown-item").length);
+                    }, 500);
+                },
+                onChange: function(contents, $editable) {
+                    console.log("Content changed");
+                }
+            }
         });
-    });
-    // Preview image before upload
-    document.getElementById("image_name").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
-                e.target.value = "";
-                return;
-            }
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
-                e.target.value = "";
-                return;
-            }
+        
+        console.log("Summernote initialization complete");
+        
+    } catch(err) {
+        console.error("❌ Error initializing Summernote:", err);
+    }
+});
+
+// Image preview before upload
+document.getElementById("image_name").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        if (file.size > 2097152) {
+            alert("File size too large! Maximum 2MB");
+            e.target.value = "";
+            return;
         }
-    });
+        const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+        if (!validTypes.includes(file.type)) {
+            alert("Invalid file format! Use JPG, JPEG, or PNG");
+            e.target.value = "";
+            return;
+        }
+    }
+});
+
+console.log("=== SUMMERNOTE DEBUG END ===");
 </script>
 ';
 
