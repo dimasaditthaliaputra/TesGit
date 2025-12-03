@@ -1,16 +1,16 @@
 <?php
 /**
  * FILE: admin/pages/products/edit.php
- * FUNGSI: Halaman form untuk mengedit products
+ * FUNCTION: Form page to edit product data (Translated to English)
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/ProductsController.php';
 
-$page_title = 'Edit Products';
+$page_title = 'Edit Product';
 $controller = new ProductsController();
 
-// Get products ID
+// Get product ID
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 // Handle form submission
@@ -18,11 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $controller->update($id);
 }
 
-// Get products data
+// Get product data
 $products = $controller->getById($id);
 
 if (!$products) {
-    setFlashMessage('danger', 'Data products tidak ditemukan!');
+    // Factual correction: Be blunt and direct.
+    setFlashMessage('danger', 'Product data not found!');
     redirect('admin/pages/products/index.php');
 }
 
@@ -33,8 +34,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Edit Produk</h3>
-                <p class="text-subtitle text-muted">Edit data products</p>
+                <h3>Edit Product</h3>
+                <p class="text-subtitle text-muted">Update existing product data.</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -51,79 +52,80 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <section class="section">
         <div class="card">
             <div class="card-header">
-                <h5 class="card-title">Form Edit Products</h5>
+                <h5 class="card-title">Edit Product Form</h5>
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="product_name" class="form-label">Nama Products <span class="text-danger">*</span></label>
+                                <label for="product_name" class="form-label">Product Name <span class="text-danger">*</span></label>
                                 <input type="text" 
-                                       class="form-control" 
-                                       id="product_name" 
-                                       name="product_name" 
-                                       value="<?php echo htmlspecialchars($products['product_name']); ?>"
-                                       required
-                                       placeholder="Masukkan nama products">
+                                        class="form-control" 
+                                        id="product_name" 
+                                        name="product_name" 
+                                        value="<?php echo htmlspecialchars($products['product_name']); ?>"
+                                        required
+                                        placeholder="Enter product name">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="release_date" class="form-label">Tanggal Rilis <span class="text-danger">*</span></label>
+                                <label for="release_date" class="form-label">Release Date <span class="text-danger">*</span></label>
                                 <input type="date" 
-                                       class="form-control" 
-                                       id="release_date" 
-                                       name="release_date" 
-                                       value="<?php echo htmlspecialchars($products['release_date']); ?>"
-                                       required
-                                       placeholder="Masukkan tanggal Rilis products">
+                                        class="form-control" 
+                                        id="release_date" 
+                                        name="release_date" 
+                                        value="<?php echo htmlspecialchars($products['release_date']); ?>"
+                                        required
+                                        placeholder="Enter release date">
                             </div>
                         </div>
 
                     </div>
 
                     <div class="mb-3">
-                        <label for="image_name" class="form-label">Gambar Product</label>
+                        <label for="image_name" class="form-label">Product Image</label>
                         
                         <?php if ($products['image_name']): ?>
                         <div class="mb-2">
                             <img src="<?php echo UPLOAD_URL . 'products/' . $products['image_name']; ?>" 
-                                 alt="Current Photo" 
-                                 class="img-thumbnail"
-                                 style="max-width: 200px;">
-                            <p class="text-muted small mt-1">Gambar saat ini</p>
+                                    alt="Current Image" 
+                                    class="img-thumbnail"
+                                    style="max-width: 200px;">
+                            <p class="text-muted small mt-1">Current Image</p>
                         </div>
                         <?php endif; ?>
                         
                         <input type="file" 
-                               class="form-control" 
-                               id="image_name" 
-                               name="image_name" 
-                               accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah foto.</small>
+                                class="form-control" 
+                                id="image_name" 
+                                name="image_name" 
+                                accept="image/jpeg,image/png,image/jpg">
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Leave blank to keep current image.</small>
                     </div>
 
                     <div class="mb-3">
-                        <label for="product_link" class="form-label">Link Eksternal (URL)</label>
+                        <label for="product_link" class="form-label">External Link (URL)</label>
                         <input type="url" class="form-control" id="product_link" name="product_link" 
-                            placeholder="https://contoh.com/produk">
+                            value="<?php echo htmlspecialchars($products['product_link']); ?>"
+                            placeholder="https://example.com/product">
                     </div>
 
                     <div class="mb-3">
-                    <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
+                    <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
                     <textarea class="form-control" 
                                 id="description" 
                                 name="description" 
                                 rows="5" 
                                 required
-                                placeholder="Tuliskan description singkat product"></textarea>
+                                placeholder="Write a brief product description"><?php echo htmlspecialchars($products['description']); ?></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">
                         <a href="<?php echo ADMIN_URL; ?>pages/products/index.php" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left"></i> Kembali
+                            <i class="fas fa-arrow-left"></i> Back
                         </a>
                         <button type="submit" class="btn btn-primary">
                             <i class="fas fa-save"></i> Update Data
@@ -138,13 +140,13 @@ include __DIR__ . '/../../../includes/admin_header.php';
 <?php
 $additional_js = '
 <script>
-    // Preview image before upload
+    // Preview image before upload (Client-side validation)
     document.getElementById("image_name").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
             // Check file size (2MB)
             if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
+                alert("File size is too large! Maximum 2MB");
                 e.target.value = "";
                 return;
             }
@@ -152,7 +154,7 @@ $additional_js = '
             // Check file type
             const validTypes = ["image/jpeg", "image/jpg", "image/png"];
             if (!validTypes.includes(file.type)) {
-                alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                alert("Invalid file format! Use JPG, JPEG, or PNG");
                 e.target.value = "";
                 return;
             }

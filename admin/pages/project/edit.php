@@ -15,7 +15,7 @@ $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $controller->update($id);
+    $controller->update($id); // Ini akan mengarahkan (redirect) ke index.php setelah selesai
 }
 
 // Get data
@@ -58,27 +58,27 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 <h5 class="card-title">Form Edit Project</h5>
             </div>
             <div class="card-body">
-                <form action="" method="POST" enctype="multipart/form-data">
+                <form action="" method="POST" enctype="multipart/form-data"> 
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="project_title" class="form-label">Judul Project <span class="text-danger">*</span></label>
                                 <input type="text" 
-                                       class="form-control" 
-                                       id="project_title" 
-                                       name="project_title" 
-                                       value="<?php echo htmlspecialchars($project['project_title']); ?>"
-                                       required>
+                                             class="form-control" 
+                                             id="project_title" 
+                                             name="project_title" 
+                                             value="<?php echo htmlspecialchars($project['project_title']); ?>"
+                                             required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="category" class="form-label">Kategori</label>
                                 <input type="text" 
-                                       class="form-control" 
-                                       id="category" 
-                                       name="category" 
-                                       value="<?php echo htmlspecialchars($project['category']); ?>">
+                                             class="form-control" 
+                                             id="category" 
+                                             name="category" 
+                                             value="<?php echo htmlspecialchars($project['category']); ?>">
                             </div>
                         </div>
                     </div>
@@ -126,10 +126,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <div class="mb-3">
                         <label for="short_description" class="form-label">Deskripsi Singkat <span class="text-danger">*</span></label>
                         <textarea class="form-control" 
-                                  id="short_description" 
-                                  name="short_description" 
-                                  rows="5" 
-                                  required><?php echo htmlspecialchars($project['short_description']); ?></textarea>
+                                     id="short_description" 
+                                     name="short_description" 
+                                     rows="5" 
+                                     required><?php echo htmlspecialchars($project['short_description']); ?></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -147,12 +147,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
+// Skrip JS untuk validasi file dan toggle end_date
 $additional_js = '
 <script>
-    // Preview image
+    // Preview image / Validasi file
     document.getElementById("gambar_project").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
+             // Cek ukuran (2MB = 2097152 bytes)
             if (file.size > 2097152) {
                 alert("Ukuran file terlalu besar! Maksimal 2MB");
                 e.target.value = "";
@@ -177,6 +179,7 @@ $additional_js = '
             endDateInput.disabled = true;
         } else {
             endDateInput.disabled = false;
+            // Restore original value on uncheck if needed, but keeping it empty is safer for user input flow
         }
     });
 </script>

@@ -1,20 +1,23 @@
 <?php
 /**
  * FILE: admin/pages/project/delete.php
- * FUNGSI: Menghapus data project
+ * FUNGSI: Menangani proses penghapusan data project
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/ProjectController.php';
 
-// Get ID
+$controller = new ProjectController();
+
+// Pastikan request ID
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 if ($id > 0) {
-    $controller = new ProjectController();
+    // Panggil fungsi delete di Controller
     $controller->delete($id);
 } else {
-    setFlashMessage('danger', 'ID Project tidak valid!');
+    // Jika ID tidak valid, set flash message
+    setFlashMessage('danger', 'ID project tidak valid!');
     redirect('admin/pages/project/index.php');
 }
 ?>

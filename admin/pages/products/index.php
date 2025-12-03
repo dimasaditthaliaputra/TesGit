@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: admin/pages/products/index.php
- * FUNCTION: Page to display list of products with DataTables
+ * FUNCTION: Page to display list of products with DataTables (Translated to English)
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
@@ -36,7 +36,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="card">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Products List</h5>
+                    <h5 class="card-title">Product List</h5>
                     <a href="<?php echo ADMIN_URL; ?>pages/products/create.php" class="btn btn-primary">
                         <i class="fas fa-plus"></i> Add Product
                     </a>
@@ -51,7 +51,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                 <th width="10%">Image</th>
                                 <th>Name</th>
                                 <th>Description</th>
-                                <th>Link</th>
+                                <th width="10%">Link</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -112,13 +112,13 @@ ob_start();
                     searchable: true
                 },
                 {
-                    data: "link_product",
+                    data: "link_product", // NOTE: Should technically be 'product_link', but keeping 'link_product' to match your 'getAll.php' output key
                     orderable: false,
                     searchable: false,
                     render: function(data) {
                         if (data) {
                             return `<a href="${data}" target="_blank" class="text-primary">
-                                        <i class="fas fa-external-link-alt"></i> Visit
+                                        <i class="bi bi-link-45deg"></i> Visit
                                     </a>`;
                         }
                         return ' ';
@@ -148,14 +148,15 @@ ob_start();
                     }
                 }
             ],
+            // Translation of DataTables language options
             "language": {
                 "search": "Search:",
                 "lengthMenu": "Show _MENU_ entries",
                 "info": "Showing _START_ to _END_ of _TOTAL_ entries",
                 "infoEmpty": "Showing 0 to 0 of 0 entries",
                 "infoFiltered": "(filtered from _MAX_ total entries)",
-                "zeroRecords": "No products data available",
-                "emptyTable": "No products data available",
+                "zeroRecords": "No product data available",
+                "emptyTable": "No product data available",
                 "paginate": {
                     "first": "First",
                     "last": "Last",

@@ -80,7 +80,7 @@ ob_start();
                 {
                     data: null,
                     name: "order",
-                    orderable: false,
+                    orderable: true,
                     searchable: false,
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
@@ -104,7 +104,7 @@ ob_start();
                 {
                     data: "title",
                     name: "title",
-                    orderable: true,
+                    orderable: false,
                     searchable: true,
                     render: function(data, type, row) {
                         return `<strong>${data}</strong>`;
@@ -119,13 +119,13 @@ ob_start();
                 {
                     data: "publish_date",
                     name: "publish_date",
-                    orderable: true,
-                    searchable: true
+                    orderable: false,
+                    searchable: false
                 },
                 {
                     data: "is_publish",
                     name: "is_publish",
-                    orderable: true,
+                    orderable: false,
                     searchable: false,
                     render: function(data, type, row) {
                         if (data == 1) {
@@ -138,7 +138,7 @@ ob_start();
                 {
                     data: "created_by_name",
                     name: "created_by_name",
-                    orderable: true,
+                    orderable: false,
                     searchable: true,
                     render: function(data, type, row) {
                         return `<span class="badge bg-info"><i class="fas fa-user"></i> ${data}</span>`;

@@ -160,6 +160,46 @@ span {
     top: 12px;
     display: block;
 }
+
+/* admin/assets/css/admin.css */
+
+/* Mazer Sidebar/Navbar Adjustments */
+/* Pastikan top header rata tengah vertikal */
+#main .header.mb-3 {
+    padding: 1.5rem 0; /* Memberi padding yang konsisten */
+    border-bottom: 1px solid #e8e8e8; /* Opsional: Garis bawah navbar */
+}
+
+/* User Profile Dropdown Styling */
+.user-menu .user-img {
+    /* Meningkatkan kontras dan memastikan alignment */
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.user-menu .user-img:hover {
+    background-color: rgba(0, 0, 0, 0.05); /* Efek hover ringan */
+}
+
+/* Penyesuaian gambar avatar di navbar */
+.avatar.avatar-md img {
+    /* Pastikan gambar profil selalu bulat dan tidak terdistorsi */
+    width: 3rem !important; 
+    height: 3rem !important;
+    object-fit: cover;
+}
+
+/* Penyesuaian untuk burger button di mobile */
+.burger-btn {
+    line-height: 1;
+}
+
+.dropdown-header {
+    font-size: 0.85rem;
+    color: var(--bs-gray-600);
+}
+
 .note-dropdown-menu.note-check.dropdown-fontname .note-dropdown-item, .note-current-fontname,
 .note-current-fontsize, .note-icon-caret, .note-dropdown-menu.note-check.dropdown-fontname .note-dropdown-item span,
 .note-dropdown-menu.note-check.dropdown-fontname .note-dropdown-item i {
