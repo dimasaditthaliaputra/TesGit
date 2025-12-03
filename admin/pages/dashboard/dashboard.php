@@ -16,7 +16,7 @@ $database = new Database();
 $db = $database->getConnection();
 $total_projects = $total_equipments = $total_news = $total_products = 0;
 $total_pilar = $total_lab_members = $total_visits = $total_staff = 0;
-$chart_data = array_fill(0, 12, 0); // Siapkan array 0-11 (Jan-Des)
+$chart_data = array_fill(0, 12, 0);
 $country_stats = [];
 
 try {
