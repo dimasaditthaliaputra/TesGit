@@ -80,13 +80,13 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                         <a href="<?php echo ADMIN_URL; ?>pages/contact/view.php?id=<?php echo $message['id']; ?>" 
                                            class="btn btn-sm btn-info" 
                                            title="Lihat Pesan">
-                                            <i class="fas fa-eye"></i>
+                                            <i class="bi bi-eye"></i>
                                         </a>
                                         <a href="<?php echo ADMIN_URL; ?>pages/contact/delete.php?id=<?php echo $message['id']; ?>" 
                                            class="btn btn-sm btn-danger" 
                                            title="Hapus"
                                            onclick="return confirm('Yakin ingin menghapus pesan ini?')">
-                                            <i class="fas fa-trash"></i>
+                                            <i class="bi bi-trash"></i>
                                         </a>
                                     </div>
                                 </td>

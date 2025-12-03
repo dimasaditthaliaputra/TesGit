@@ -97,13 +97,13 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                         <a href="<?php echo ADMIN_URL; ?>pages/staff/edit.php?id=<?php echo $staff['id']; ?>" 
                                            class="btn btn-sm btn-warning" 
                                            title="Edit">
-                                            <i class="fas fa-edit"></i>
+                                            <i class="bi bi-pencil-square"></i>
                                         </a>
                                         <a href="<?php echo ADMIN_URL; ?>pages/staff/delete.php?id=<?php echo $staff['id']; ?>" 
                                            class="btn btn-sm btn-danger" 
                                            title="Hapus"
                                            onclick="return confirm('Yakin ingin menghapus data ini?')">
-                                            <i class="fas fa-trash"></i>
+                                            <i class="bi bi-pencil-square"></i>
                                         </a>
                                     </div>
                                 </td>

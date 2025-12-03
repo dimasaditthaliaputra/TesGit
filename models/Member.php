@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: models/Staff.php
- * FUNGSI: Model untuk mengelola data staff
+ * FILE: models/Member.php
+ * FUNGSI: Model untuk mengelola data member (DIREVISI TOTAL)
  */
 
 class Member {
@@ -30,14 +30,8 @@ class Member {
 
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
-        $this->name = htmlspecialchars(strip_tags($this->name));
-        $this->email = htmlspecialchars(strip_tags($this->email));
-        $this->phone = htmlspecialchars(strip_tags($this->phone));
-        $this->profile_image = htmlspecialchars(strip_tags($this->profile_image));
-        $this->join_date = htmlspecialchars(strip_tags($this->join_date));
-        $this->status = htmlspecialchars(strip_tags($this->status));
-        $this->user_id = htmlspecialchars(strip_tags($this->user_id));
+        // Konversi string kosong ke NULL untuk kolom integer (user_id)
+        $user_id_value = empty($this->user_id) ? null : $this->user_id;
 
         // Bind values
         $stmt->bindParam(':name', $this->name);
@@ -46,7 +40,9 @@ class Member {
         $stmt->bindParam(':profile_image', $this->profile_image);
         $stmt->bindParam(':join_date', $this->join_date);
         $stmt->bindParam(':status', $this->status);
-        $stmt->bindParam(':user_id', $this->user_id);
+        
+        // Binding user_id dengan nilai yang sudah dikonversi ke NULL, wajib PARAM_INT
+        $stmt->bindParam(':user_id', $user_id_value, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             $row = $stmt->fetch();
@@ -57,7 +53,7 @@ class Member {
         return false;
     }
 
-    // Read all
+    // Read all (TIDAK ADA PERUBAHAN)
     public function readAll() {
         $query = "SELECT * FROM " . $this->table . " ORDER BY id DESC";
         $stmt = $this->conn->prepare($query);
@@ -65,7 +61,7 @@ class Member {
         return $stmt;
     }
 
-    // Read all with pagination
+    // Read all with pagination (TIDAK ADA PERUBAHAN)
     public function readPaginated($limit, $offset) {
         $query = "SELECT * FROM " . $this->table . " 
                   ORDER BY id DESC 
@@ -79,7 +75,7 @@ class Member {
         return $stmt;
     }
 
-    // Count all
+    // Count all (TIDAK ADA PERUBAHAN)
     public function countAll() {
         $query = "SELECT COUNT(*) as total FROM " . $this->table;
         $stmt = $this->conn->prepare($query);
@@ -88,7 +84,7 @@ class Member {
         return $row['total'];
     }
 
-    // Read one
+    // Read one (TIDAK ADA PERUBAHAN)
     public function readOne() {
         $query = "SELECT * FROM " . $this->table . " WHERE id = :id LIMIT 1";
         $stmt = $this->conn->prepare($query);
@@ -125,25 +121,22 @@ class Member {
 
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
-        $this->id = htmlspecialchars(strip_tags($this->id));
-        $this->name = htmlspecialchars(strip_tags($this->name));
-        $this->email = htmlspecialchars(strip_tags($this->email));
-        $this->phone = htmlspecialchars(strip_tags($this->phone));
-        $this->profile_image = htmlspecialchars(strip_tags($this->profile_image));
-        $this->join_date = htmlspecialchars(strip_tags($this->join_date));
-        $this->status = htmlspecialchars(strip_tags($this->status));
-        $this->user_id = htmlspecialchars(strip_tags($this->user_id));
-
+        // Konversi string kosong ke NULL untuk kolom integer (user_id)
+        $user_id_value = empty($this->user_id) ? null : $this->user_id;
+        
         // Bind values
-        $stmt->bindParam(':id', $this->id);
         $stmt->bindParam(':name', $this->name);
         $stmt->bindParam(':email', $this->email);
         $stmt->bindParam(':phone', $this->phone);
         $stmt->bindParam(':profile_image', $this->profile_image);
         $stmt->bindParam(':join_date', $this->join_date);
         $stmt->bindParam(':status', $this->status);
-        $stmt->bindParam(':user_id', $this->user_id);
+
+        // Binding ID sebagai INT
+        $stmt->bindParam(':id', $this->id, PDO::PARAM_INT);
+
+        // Binding user_id dengan nilai yang sudah dikonversi ke NULL, wajib PARAM_INT
+        $stmt->bindParam(':user_id', $user_id_value, PDO::PARAM_INT); 
 
         if ($stmt->execute()) {
             return true;
@@ -157,8 +150,8 @@ class Member {
         $query = "DELETE FROM " . $this->table . " WHERE id = :id";
         $stmt = $this->conn->prepare($query);
 
-        $this->id = htmlspecialchars(strip_tags($this->id));
-        $stmt->bindParam(':id', $this->id);
+        // Note: Sanitasi data TIDAK DILAKUKAN DI SINI, karena ID sudah disanitasi oleh Controller
+        $stmt->bindParam(':id', $this->id, PDO::PARAM_INT); // Tambahkan PARAM_INT
 
         if ($stmt->execute()) {
             return true;
@@ -167,12 +160,12 @@ class Member {
         return false;
     }
 
-    // Search
+    // Search (TIDAK ADA PERUBAHAN)
     public function search($keyword) {
         $query = "SELECT * FROM " . $this->table . " 
                   WHERE name ILIKE :keyword 
-                     OR email ILIKE :keyword 
-                     OR join_date ILIKE :keyword
+                       OR email ILIKE :keyword 
+                       OR join_date ILIKE :keyword
                   ORDER BY id DESC";
         
         $stmt = $this->conn->prepare($query);
