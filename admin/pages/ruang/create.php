@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/create.php
  * FUNGSI: Halaman form untuk menambah staff baru
@@ -48,59 +49,58 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="room_name" class="form-label">Nama Ruang <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="room_name" 
-                                       name="room_name" 
-                                       required
-                                       placeholder="Masukkan nama harware">
+                                <input type="text"
+                                    class="form-control"
+                                    id="room_name"
+                                    name="room_name"
+                                    required
+                                    placeholder="Masukkan nama harware">
                             </div>
 
                             <div class="mb-3">
                                 <label for="location" class="form-label">Lokasi<span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="location" 
-                                       name="location" 
-                                       required
-                                       placeholder="Masukkan Lokasi">
+                                <input type="text"
+                                    class="form-control"
+                                    id="location"
+                                    name="location"
+                                    required
+                                    placeholder="Masukkan Lokasi">
                             </div>
 
                         </div>
                     </div>
 
                     <div class="mb-3">
-                                <label for="capacity" class="form-label">Kapasitas<span class="text-danger">*</span></label>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="capacity" 
-                                       name="capacity" 
-                                       required
-                                       placeholder="Masukkan Kapasitas">
-                            </div>
-
-                            <div class="mb-3">
-                                <label for="is_accessible" class="form-label">Status <span class="text-danger">*</span></label>
-                                <select class="form-select" id="is_accessible" name="is_accessible" required>
-                                    <option value="" selected disabled>-- Pilih Status --</option>
-                                    <option value="Tersedia">Tersedia</option>
-                                    <option value="Perbaikan">Perbaikan</option>
-                                    <option value="Tidak Tersedia">Tidak Tersedia</option>
-                                </select>
-                            </div>
+                        <label for="capacity" class="form-label">Kapasitas<span class="text-danger">*</span></label>
+                        <input type="number"
+                            class="form-control"
+                            id="capacity"
+                            name="capacity"
+                            required
+                            placeholder="Masukkan Kapasitas">
+                    </div>
 
                     <div class="mb-3">
-                        <label for="image_room" class="form-label">Gambar Hardware</label>
-                        <input type="file" 
-                               class="form-control" 
-                               id="image_room" 
-                               name="image_room" 
-                               accept="image/jpeg,image/png,image/jpg">
+                        <label for="is_accessible" class="form-label">Status <span class="text-danger">*</span></label>
+                        <select class="form-select" id="is_accessible" name="is_accessible" required>
+                            <option value="" selected disabled>-- Choose Status --</option>
+                            <option value="Available">Available</option>
+                            <option value="Unavailable">Unavailable</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image_room" class="form-label">Photo</label>
+                        <input type="file"
+                            class="form-control"
+                            id="image_room"
+                            name="image_room"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
                     </div>
 
                     <div class="d-flex justify-content-between">
-                        <a href="<?php echo ADMIN_URL; ?>pages/hardware/index.php" class="btn btn-secondary">
+                        <a href="<?php echo ADMIN_URL; ?>pages/ruang/index.php" class="btn btn-secondary">
                             <i class="fas fa-arrow-left"></i> Kembali
                         </a>
                         <button type="submit" class="btn btn-primary">

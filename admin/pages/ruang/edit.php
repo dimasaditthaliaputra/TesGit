@@ -95,14 +95,11 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             <div class="mb-3">
                                 <label for="is_accessible" class="form-label">Status <span class="text-danger">*</span></label>
                                 <select class="form-select" id="is_accessible" name="is_accessible" required>
-                                    <option value="Tersedia" <?php echo ($ruang['is_accessible'] == 'Tersedia') ? 'selected' : ''; ?>>
-                                        Tersedia
+                                    <option value="Available" <?php echo ($ruang['is_accessible'] == 'Available') ? 'selected' : ''; ?>>
+                                        Available
                                     </option>
-                                    <option value="Perbaikan" <?php echo ($ruang['is_accessible'] == 'Perbaikan') ? 'selected' : ''; ?>>
-                                        Perbaikan
-                                    </option>
-                                    <option value="Tidak Tersedia" <?php echo ($ruang['is_accessible'] == 'Tidak Tersedia') ? 'selected' : ''; ?>>
-                                        Tidak Tersedia
+                                    <option value="Unavailable" <?php echo ($ruang['is_accessible'] == 'Unavailable') ? 'selected' : ''; ?>>
+                                        Unavailable
                                     </option>
                                 </select>
                             </div>
