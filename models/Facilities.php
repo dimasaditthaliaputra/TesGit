@@ -50,7 +50,7 @@ class Facilities {
 
     // Read all
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY id_facility DESC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY facility_name ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;

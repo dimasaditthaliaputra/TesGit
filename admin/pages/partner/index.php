@@ -2,24 +2,13 @@
 
 /**
  * FILE: admin/pages/partner/index.php
- * FUNGSI: Halaman untuk menampilkan daftar partner
+ * FUNCTION: Display partner data
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/PartnerController.php';
 
-$page_title = 'Data Partner';
+$page_title = 'Partner Data';
 $use_datatables = true;
-$controller = new PartnerController();
-
-// Handle pagination
-$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
-$limit = 10;
-
-$result = $controller->getPaginated($page, $limit);
-$partners = $result['data'];
-$pagination = $result['pagination'];
-$total = $result['total'];
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -28,8 +17,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Data Partner</h3>
-                <p class="text-subtitle text-muted">Kelola data partner Lab InLET</p>
+                <h3>Partner Data</h3>
+                <p class="text-subtitle text-muted">Display partner data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -46,22 +35,22 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="card">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Daftar Partner</h5>
+                    <h5 class="card-title">Partner List</h5>
                     <a href="<?php echo ADMIN_URL; ?>pages/partner/create.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Tambah Partner
+                        <i class="fas fa-plus"></i> Add Partner
                     </a>
                 </div>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-partner">
+                    <table class="table table-striped table-bordered" id="table-partner">
                         <thead>
                             <tr>
-                                <th width="5%">No</th>
-                                <th>Nama</th>
-                                <th width="10%">Logo</th>
-                                <th>URL</th>
-                                <th width="15%" class="text-center">Aksi</th>
+                                <th width="5%" class="text-center">No</th>
+                                <th>Name</th>
+                                <th width="15%" class="text-center">Logo</th>
+                                <th class="text-center">URL</th>
+                                <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -89,6 +78,7 @@ ob_start();
                     name: "order",
                     orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
@@ -104,15 +94,22 @@ ob_start();
                     name: "partner_logo",
                     orderable: false,
                     searchable: false,
-                    render: function(data, type, row) {
-                        return `<img src="${data}" alt="${row.partner_name}" style="width: 50px;">`;
-                    }
+                    className: "text-center",
                 },
                 {
                     data: "url",
                     name: "url",
                     orderable: false,
                     searchable: false,
+                    className: "text-center",
+                    render: function(data) {
+                        if (data) {
+                            return `<a href="${data}" target="_blank" class="text-primary">
+                                        <i class="bi bi-link-45deg"></i> Visit
+                                    </a>`;
+                        }
+                        return ' ';
+                    }
                 },
                 {
                     data: "null",
@@ -135,7 +132,7 @@ ob_start();
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
-                `;
+                        `;
                     }
                 },
             ]

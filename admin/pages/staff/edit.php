@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/edit.php
  * FUNGSI: Halaman form untuk mengedit staff
@@ -80,7 +81,7 @@ $courses = $data['courses'];
 $educations = $data['educations'];
 $publications = $data['publications'];
 $social_medias = $data['social_medias'];
-$all_pilars = $data['all_pilars']; 
+$all_pilars = $data['all_pilars'];
 $my_pilars = $data['my_pilars'];
 
 include __DIR__ . '/../../../includes/admin_header.php';
@@ -125,10 +126,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
             <li class="nav-item">
                 <button class="nav-link" id="pilar-tab" data-bs-toggle="tab" data-bs-target="#pilar" type="button">Pilar Keilmuan</button>
             </li>
-            </ul>
+        </ul>
 
         <div class="tab-content mt-3" id="staffTabContent">
-            
+
             <div class="tab-pane fade show active" id="profile" role="tabpanel">
                 <div class="card">
                     <div class="card-body">
@@ -154,26 +155,26 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                         <input type="number" class="form-control" name="nidn" value="<?= htmlspecialchars($staff['nidn']) ?>">
                                     </div>
                                 </div>
-                                    <div class="mb-3">
-                                        <label>Email</label>
-                                        <input type="text" class="form-control" name="email" value="<?= htmlspecialchars($staff['email']) ?>">
-                                    </div>
-                                    <div class="mb-3"> 
-                                        <label for="bio" class="form-label">Bio <span class="text-danger">*</span></label>
-                                        <textarea class="form-control" id="bio" name="bio" rows="5"></textarea>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="profile_image" class="form-label">Profile Staff</label><?php if ($staff['profile_image']): ?>
+                                <div class="mb-3">
+                                    <label>Email</label>
+                                    <input type="text" class="form-control" name="email" value="<?= htmlspecialchars($staff['email']) ?>">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="bio" class="form-label">Bio <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="bio" name="bio" rows="5"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="profile_image" class="form-label">Profile Staff</label><?php if ($staff['profile_image']): ?>
                                         <div class="mb-2"><img src="<?php echo UPLOAD_URL . 'staff/' . $staff['profile_image']; ?>" alt="Current Photo" class="img-thumbnail" style="max-width: 200px;">
-                                        <p class="text-muted small mt-1">Gambar saat ini</p>
-                                    </div>
+                                            <p class="text-muted small mt-1">Gambar saat ini</p>
+                                        </div>
                                     <?php endif; ?>
-                        
-                                    <input type="file"class="form-control" id="profile_image" name="profile_image"accept="image/jpeg,image/png,image/jpg">
+
+                                    <input type="file" class="form-control" id="profile_image" name="profile_image" accept="image/jpeg,image/png,image/jpg">
                                     <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah foto.</small>
-                                    </div>
-                             </div>
-                             <button type="submit" class="btn btn-primary mt-3">Update Profil</button>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-3">Update Profil</button>
                         </form>
                     </div>
                 </div>
@@ -189,7 +190,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped">
+                            <table class="table table-striped table-bordered">
                                 <thead>
                                     <tr>
                                         <th>Nama Sertifikat</th>
@@ -199,22 +200,24 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php while($row = $certifications->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['certificate_name']) ?></td>
-                                        <td><?= htmlspecialchars($row['issuer']) ?></td>
-                                        <td><?= htmlspecialchars($row['year']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_cert&cert_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus sertifikat ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
+                                    <?php while ($row = $certifications->fetch(PDO::FETCH_ASSOC)): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($row['certificate_name']) ?></td>
+                                            <td><?= htmlspecialchars($row['issuer']) ?></td>
+                                            <td><?= htmlspecialchars($row['year']) ?></td>
+                                            <td>
+                                                <a href="?id=<?= $staff['id'] ?>&action=delete_cert&cert_id=<?= $row['id'] ?>"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Hapus sertifikat ini?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
                                     <?php endwhile; ?>
-                                    <?php if($certifications->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data sertifikasi.</td></tr>
+                                    <?php if ($certifications->rowCount() == 0): ?>
+                                        <tr>
+                                            <td colspan="4" class="text-center">Belum ada data sertifikasi.</td>
+                                        </tr>
                                     <?php endif; ?>
                                 </tbody>
                             </table>
@@ -233,7 +236,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped">
+                            <table class="table table-striped table-bordered">
                                 <thead>
                                     <tr>
                                         <th>Nama Pembelaran</th>
@@ -241,21 +244,23 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                         <th>Aksi</th>
                                 </thead>
                                 <tbody>
-                                    <?php while($row = $courses->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['course_name']) ?></td>
-                                        <td><?= htmlspecialchars($row['semester']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_course&course_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus mata kuliah ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
+                                    <?php while ($row = $courses->fetch(PDO::FETCH_ASSOC)): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($row['course_name']) ?></td>
+                                            <td><?= htmlspecialchars($row['semester']) ?></td>
+                                            <td>
+                                                <a href="?id=<?= $staff['id'] ?>&action=delete_course&course_id=<?= $row['id'] ?>"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Hapus mata kuliah ini?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
                                     <?php endwhile; ?>
-                                    <?php if($courses->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data mata kuliah.</td></tr>
+                                    <?php if ($courses->rowCount() == 0): ?>
+                                        <tr>
+                                            <td colspan="4" class="text-center">Belum ada data mata kuliah.</td>
+                                        </tr>
                                     <?php endif; ?>
                                 </tbody>
                             </table>
@@ -274,7 +279,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped">
+                            <table class="table table-striped table-bordered">
                                 <thead>
                                     <tr>
                                         <th>Degre</th>
@@ -284,24 +289,26 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                         <th>Year End</th>
                                 </thead>
                                 <tbody>
-                                    <?php while($row = $educations->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['degree']) ?></td>
-                                        <td><?= htmlspecialchars($row['major']) ?></td>
-                                        <td><?= htmlspecialchars($row['institution']) ?></td>
-                                        <td><?= htmlspecialchars($row['year_start']) ?></td>
-                                        <td><?= htmlspecialchars($row['year_end']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_education&education_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus pendidikan ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
+                                    <?php while ($row = $educations->fetch(PDO::FETCH_ASSOC)): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($row['degree']) ?></td>
+                                            <td><?= htmlspecialchars($row['major']) ?></td>
+                                            <td><?= htmlspecialchars($row['institution']) ?></td>
+                                            <td><?= htmlspecialchars($row['year_start']) ?></td>
+                                            <td><?= htmlspecialchars($row['year_end']) ?></td>
+                                            <td>
+                                                <a href="?id=<?= $staff['id'] ?>&action=delete_education&education_id=<?= $row['id'] ?>"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Hapus pendidikan ini?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
                                     <?php endwhile; ?>
-                                    <?php if($educations->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data pendidikan.</td></tr>
+                                    <?php if ($educations->rowCount() == 0): ?>
+                                        <tr>
+                                            <td colspan="4" class="text-center">Belum ada data pendidikan.</td>
+                                        </tr>
                                     <?php endif; ?>
                                 </tbody>
                             </table>
@@ -320,7 +327,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped">
+                            <table class="table table-striped table-bordered">
                                 <thead>
                                     <tr>
                                         <th>Judul</th>
@@ -329,23 +336,25 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                         <th>Url</th>
                                 </thead>
                                 <tbody>
-                                    <?php while($row = $publications->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['title']) ?></td>
-                                        <td><?= htmlspecialchars($row['year']) ?></td>
-                                        <td><?= htmlspecialchars($row['citations']) ?></td>
-                                        <td><?= htmlspecialchars($row['url']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_publication&publication_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus publikasi ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
+                                    <?php while ($row = $publications->fetch(PDO::FETCH_ASSOC)): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($row['title']) ?></td>
+                                            <td><?= htmlspecialchars($row['year']) ?></td>
+                                            <td><?= htmlspecialchars($row['citations']) ?></td>
+                                            <td><?= htmlspecialchars($row['url']) ?></td>
+                                            <td>
+                                                <a href="?id=<?= $staff['id'] ?>&action=delete_publication&publication_id=<?= $row['id'] ?>"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Hapus publikasi ini?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
                                     <?php endwhile; ?>
-                                    <?php if($publications->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data publikasi.</td></tr>
+                                    <?php if ($publications->rowCount() == 0): ?>
+                                        <tr>
+                                            <td colspan="4" class="text-center">Belum ada data publikasi.</td>
+                                        </tr>
                                     <?php endif; ?>
                                 </tbody>
                             </table>
@@ -364,28 +373,30 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <table class="table table-striped">
+                            <table class="table table-striped table-bordered">
                                 <thead>
                                     <tr>
                                         <th>Platform</th>
                                         <th>Url</th>
                                 </thead>
                                 <tbody>
-                                    <?php while($row = $social_medias->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['platform']) ?></td>
-                                        <td><?= htmlspecialchars($row['url']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_sosmed&sosmed_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus sodial media ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
+                                    <?php while ($row = $social_medias->fetch(PDO::FETCH_ASSOC)): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($row['platform']) ?></td>
+                                            <td><?= htmlspecialchars($row['url']) ?></td>
+                                            <td>
+                                                <a href="?id=<?= $staff['id'] ?>&action=delete_sosmed&sosmed_id=<?= $row['id'] ?>"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('Hapus sodial media ini?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
                                     <?php endwhile; ?>
-                                    <?php if($social_medias->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data sosial media.</td></tr>
+                                    <?php if ($social_medias->rowCount() == 0): ?>
+                                        <tr>
+                                            <td colspan="4" class="text-center">Belum ada data sosial media.</td>
+                                        </tr>
                                     <?php endif; ?>
                                 </tbody>
                             </table>
@@ -395,42 +406,42 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
 
             <div class="tab-pane fade" id="pilar" role="tabpanel">
-    <div class="card">
-        <div class="card-header">
-            <h5 class="card-title mb-0">Pilar Keilmuan Staff</h5>
-        </div>
-        <div class="card-body">
-            <form action="?action=save_pilar" method="POST">
-                <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                
-                <div class="row">
-                    <?php foreach ($all_pilars as $pilar): ?>
-                        <?php 
-                            // Cek apakah ID pilar ini ada di array milik staff
-                            $checked = in_array($pilar['id'], $my_pilars) ? 'checked' : ''; 
-                        ?>
-                        <div class="col-md-6 mb-2">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" 
-                                       name="pilar_ids[]" 
-                                       value="<?= $pilar['id'] ?>" 
-                                       id="pilar_<?= $pilar['id'] ?>" 
-                                       <?= $checked ?>>
-                                <label class="form-check-label" for="pilar_<?= $pilar['id'] ?>">
-                                    <?= htmlspecialchars($pilar['title']) ?> </label>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Pilar Keilmuan Staff</h5>
+                    </div>
+                    <div class="card-body">
+                        <form action="?action=save_pilar" method="POST">
+                            <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
 
-                <div class="mt-3">
-                    <button type="submit" class="btn btn-primary">Simpan Perubahan Pilar</button>
+                            <div class="row">
+                                <?php foreach ($all_pilars as $pilar): ?>
+                                    <?php
+                                    // Cek apakah ID pilar ini ada di array milik staff
+                                    $checked = in_array($pilar['id'], $my_pilars) ? 'checked' : '';
+                                    ?>
+                                    <div class="col-md-6 mb-2">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox"
+                                                name="pilar_ids[]"
+                                                value="<?= $pilar['id'] ?>"
+                                                id="pilar_<?= $pilar['id'] ?>"
+                                                <?= $checked ?>>
+                                            <label class="form-check-label" for="pilar_<?= $pilar['id'] ?>">
+                                                <?= htmlspecialchars($pilar['title']) ?> </label>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-primary">Simpan Perubahan Pilar</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-            </form>
-        </div>
-    </div>
-</div>
-            
+            </div>
+
 
         </div>
     </section>
@@ -446,7 +457,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
+
                     <div class="mb-3">
                         <label class="form-label">Nama Sertifikat</label>
                         <input type="text" class="form-control" name="certificate_name" required>
@@ -479,7 +490,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
+
                     <div class="mb-3">
                         <label class="form-label">Nama Mata Kuliah</label>
                         <input type="text" class="form-control" name="course_name" required placeholder="Contoh: Pemrograman Web">
@@ -508,7 +519,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
+
                     <div class="mb-3">
                         <label class="form-label">Jenjang</label>
                         <input type="text" class="form-control" name="degree" required placeholder="Contoh: Pemrograman Web">
@@ -549,7 +560,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
+
                     <div class="mb-3">
                         <label class="form-label">Judul</label>
                         <input type="text" class="form-control" name="title" required placeholder="Contoh: Pemrograman Web">
@@ -586,7 +597,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
+
                     <div class="mb-3">
                         <label class="form-label">Platform</label>
                         <input type="text" class="form-control" name="platform" required placeholder="Contoh: Pemrograman Web">

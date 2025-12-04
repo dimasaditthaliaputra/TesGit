@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/pilars/index.php
  * FUNCTION: Page to display list of pillars with DataTables
@@ -8,7 +9,7 @@ require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/pillarsController.php';
 
 $page_title = 'Pillars Data';
-$use_datatables = true; // Flag to load DataTables
+$use_datatables = true;
 $controller = new PillarsController();
 
 include __DIR__ . '/../../../includes/admin_header.php';
@@ -19,7 +20,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Pillars Data</h3>
-                <p class="text-subtitle text-muted">Manage Lab InLET pillars data</p>
+                <p class="text-subtitle text-muted">Manage Lab pillars data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -44,11 +45,11 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-pillars">
+                    <table class="table table-striped table-bordered" id="table-pillars">
                         <thead>
                             <tr>
-                                <th width="5%">No</th>
-                                <th width="10%">Image</th>
+                                <th width="5%" class="text-center">No</th>
+                                <th width="10%" class="text-center">Image</th>
                                 <th>Title</th>
                                 <th>Description</th>
                                 <th width="15%" class="text-center">Action</th>
@@ -73,13 +74,12 @@ ob_start();
             "processing": true,
             "serverSide": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/pilars/getAll.php'; ?>",
-            "order": [[2, "asc"]], // Sort by title ascending
-            "columns": [
-                {
+            "columns": [{
                     data: null,
                     name: "order",
                     orderable: false,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
@@ -89,15 +89,7 @@ ob_start();
                     name: "icon_image",
                     orderable: false,
                     searchable: false,
-                    render: function(data, type, row) {
-                        if (data) {
-                            return `<img src="${data}" alt="${row.title}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
-                        } else {
-                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
-                                        <i class="fas fa-columns fa-2x"></i>
-                                    </div>`;
-                        }
-                    }
+                    className: "text-center"
                 },
                 {
                     data: "title",

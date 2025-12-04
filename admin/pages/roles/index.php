@@ -44,7 +44,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-roles">
+                    <table class="table table-striped table-bordered" id="table-roles">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
@@ -54,35 +54,36 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         </thead>
 
                         <tbody>
-                        <?php if (!empty($roles)): ?>
-                            <?php $no = 1; foreach ($roles as $r): ?>
+                            <?php if (!empty($roles)): ?>
+                                <?php $no = 1;
+                                foreach ($roles as $r): ?>
+                                    <tr>
+                                        <td><?php echo $no++; ?></td>
+                                        <td><strong><?php echo htmlspecialchars($r['role_name']); ?></strong></td>
+                                        <td>
+                                            <div class="btn-group">
+
+                                                <a href="<?php echo ADMIN_URL; ?>pages/roles/edit.php?id=<?php echo $r['id']; ?>"
+                                                    class="btn btn-sm btn-warning">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+
+                                                <a href="<?php echo ADMIN_URL; ?>pages/roles/delete.php?id=<?php echo $r['id']; ?>"
+                                                    class="btn btn-sm btn-danger"
+                                                    onclick="return confirm('Hapus role ini?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </a>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+
+                            <?php else: ?>
                                 <tr>
-                                    <td><?php echo $no++; ?></td>
-                                    <td><strong><?php echo htmlspecialchars($r['role_name']); ?></strong></td>
-                                    <td>
-                                        <div class="btn-group">
-
-                                            <a href="<?php echo ADMIN_URL; ?>pages/roles/edit.php?id=<?php echo $r['id']; ?>"
-                                               class="btn btn-sm btn-warning">
-                                                <i class="fas fa-edit"></i>
-                                            </a>
-
-                                            <a href="<?php echo ADMIN_URL; ?>pages/roles/delete.php?id=<?php echo $r['id']; ?>"
-                                               class="btn btn-sm btn-danger"
-                                               onclick="return confirm('Hapus role ini?')">
-                                                <i class="fas fa-trash"></i>
-                                            </a>
-
-                                        </div>
-                                    </td>
+                                    <td colspan="3" class="text-center">Tidak ada data role</td>
                                 </tr>
-                            <?php endforeach; ?>
-
-                        <?php else: ?>
-                            <tr>
-                                <td colspan="3" class="text-center">Tidak ada data role</td>
-                            </tr>
-                        <?php endif; ?>
+                            <?php endif; ?>
                         </tbody>
 
                     </table>

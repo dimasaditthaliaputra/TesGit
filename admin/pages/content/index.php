@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/content/index.php
  * FUNCTION: Page to display list of contents
@@ -52,7 +53,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-content">
+                    <table class="table table-striped table-bordered" id="table-content">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -64,38 +65,38 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             </tr>
                         </thead>
                         <tbody>
-                            <?php 
+                            <?php
                             $no = ($page - 1) * $limit + 1;
-                            while ($content = $contents->fetch()): 
+                            while ($content = $contents->fetch()):
                             ?>
-                            <tr>
-                                <td><?php echo $no++; ?></td>
-                                <td><strong><?php echo htmlspecialchars($content['content_title']); ?></strong></td>
-                                <td><strong><?php echo htmlspecialchars($content['content_key']); ?></strong></td>
-                                <td><?php echo substr(htmlspecialchars($content['content_description']), 0, 100) . '...'; ?></td>
-                                <td><?php echo htmlspecialchars($content['last_updated']); ?></td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <a href="<?php echo ADMIN_URL; ?>pages/content/edit.php?id=<?php echo $content['id_content']; ?>" 
-                                           class="btn btn-sm btn-warning" 
-                                           title="Edit">
-                                            <i class="bi bi-pencil-square"></i>
-                                        </a>
-                                        <a href="<?php echo ADMIN_URL; ?>pages/content/delete.php?id=<?php echo $content['id_content']; ?>" 
-                                           class="btn btn-sm btn-danger" 
-                                           title="Delete"
-                                           onclick="return confirm('Are you sure you want to delete this data?')">
-                                            <i class="bi bi-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
+                                <tr>
+                                    <td><?php echo $no++; ?></td>
+                                    <td><strong><?php echo htmlspecialchars($content['content_title']); ?></strong></td>
+                                    <td><strong><?php echo htmlspecialchars($content['content_key']); ?></strong></td>
+                                    <td><?php echo substr(htmlspecialchars($content['content_description']), 0, 100) . '...'; ?></td>
+                                    <td><?php echo htmlspecialchars($content['last_updated']); ?></td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="<?php echo ADMIN_URL; ?>pages/content/edit.php?id=<?php echo $content['id_content']; ?>"
+                                                class="btn btn-sm btn-warning"
+                                                title="Edit">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                            <a href="<?php echo ADMIN_URL; ?>pages/content/delete.php?id=<?php echo $content['id_content']; ?>"
+                                                class="btn btn-sm btn-danger"
+                                                title="Delete"
+                                                onclick="return confirm('Are you sure you want to delete this data?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
                             <?php endwhile; ?>
-                            
+
                             <?php if ($total == 0): ?>
-                            <tr>
-                                <td colspan="6" class="text-center">No content data available</td>
-                            </tr>
+                                <tr>
+                                    <td colspan="6" class="text-center">No content data available</td>
+                                </tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
@@ -103,23 +104,23 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                 <!-- Pagination -->
                 <?php if ($pagination['total_pages'] > 1): ?>
-                <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-center">
-                        <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
-                        </li>
-                        
-                        <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
-                        <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
-                        </li>
-                        <?php endfor; ?>
-                        
-                        <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
-                        </li>
-                    </ul>
-                </nav>
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
+                            </li>
+
+                            <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
+                                <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
+                                    <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
+                                </li>
+                            <?php endfor; ?>
+
+                            <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
                 <?php endif; ?>
 
                 <div class="text-muted mt-3">

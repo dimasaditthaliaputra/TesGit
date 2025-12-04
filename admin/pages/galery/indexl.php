@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/galery/index.php
  * FUNGSI: Halaman untuk menampilkan daftar galery
@@ -52,7 +53,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-galery">
+                    <table class="table table-striped table-bordered" id="table-galery">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -65,51 +66,51 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             </tr>
                         </thead>
                         <tbody>
-                            <?php 
+                            <?php
                             $no = ($page - 1) * $limit + 1;
-                            while ($galery = $galerys->fetch()): 
+                            while ($galery = $galerys->fetch()):
                             ?>
-                            <tr>
-                                <td><?php echo $no++; ?></td>
-                                <td>
-                                    <?php if ($galery['media_type']): ?>
-                                        <img src="<?php echo UPLOAD_URL . 'galery/' . $galery['media_type']; ?>" 
-                                             alt="<?php echo htmlspecialchars($galery['title']); ?>" 
-                                             class="img-thumbnail" 
-                                             style="width: 60px; height: 60px; object-fit: cover;">
-                                    <?php else: ?>
-                                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" 
-                                             style="width: 60px; height: 60px; border-radius: 4px;">
-                                            <i class="fas fa-user fa-2x"></i>
+                                <tr>
+                                    <td><?php echo $no++; ?></td>
+                                    <td>
+                                        <?php if ($galery['media_type']): ?>
+                                            <img src="<?php echo UPLOAD_URL . 'galery/' . $galery['media_type']; ?>"
+                                                alt="<?php echo htmlspecialchars($galery['title']); ?>"
+                                                class="img-thumbnail"
+                                                style="width: 60px; height: 60px; object-fit: cover;">
+                                        <?php else: ?>
+                                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                                                style="width: 60px; height: 60px; border-radius: 4px;">
+                                                <i class="fas fa-user fa-2x"></i>
+                                            </div>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td><strong><?php echo htmlspecialchars($galery['title']); ?></strong></td>
+                                    <td><?php echo htmlspecialchars($galery['media_name']); ?></td>
+                                    <td><?php echo substr(htmlspecialchars($galery['description']), 0, 100) . '...'; ?></td>
+                                    <td><?php echo htmlspecialchars($galery['upload_date']); ?></td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="<?php echo ADMIN_URL; ?>pages/galery/edit.php?id=<?php echo $galery['id']; ?>"
+                                                class="btn btn-sm btn-warning"
+                                                title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="<?php echo ADMIN_URL; ?>pages/galery/delete.php?id=<?php echo $galery['id']; ?>"
+                                                class="btn btn-sm btn-danger"
+                                                title="Hapus"
+                                                onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
                                         </div>
-                                    <?php endif; ?>
-                                </td>
-                                <td><strong><?php echo htmlspecialchars($galery['title']); ?></strong></td>
-                                <td><?php echo htmlspecialchars($galery['media_name']); ?></td>
-                                <td><?php echo substr(htmlspecialchars($galery['description']), 0, 100) . '...'; ?></td>
-                                <td><?php echo htmlspecialchars($galery['upload_date']); ?></td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <a href="<?php echo ADMIN_URL; ?>pages/galery/edit.php?id=<?php echo $galery['id']; ?>" 
-                                           class="btn btn-sm btn-warning" 
-                                           title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <a href="<?php echo ADMIN_URL; ?>pages/galery/delete.php?id=<?php echo $galery['id']; ?>" 
-                                           class="btn btn-sm btn-danger" 
-                                           title="Hapus"
-                                           onclick="return confirm('Yakin ingin menghapus data ini?')">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
+                                    </td>
+                                </tr>
                             <?php endwhile; ?>
-                            
+
                             <?php if ($total == 0): ?>
-                            <tr>
-                                <td colspan="6" class="text-center">Tidak ada data galery</td>
-                            </tr>
+                                <tr>
+                                    <td colspan="6" class="text-center">Tidak ada data galery</td>
+                                </tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
@@ -117,23 +118,23 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                 <!-- Pagination -->
                 <?php if ($pagination['total_pages'] > 1): ?>
-                <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-center">
-                        <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
-                        </li>
-                        
-                        <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
-                        <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
-                        </li>
-                        <?php endfor; ?>
-                        
-                        <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
-                        </li>
-                    </ul>
-                </nav>
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
+                            </li>
+
+                            <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
+                                <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
+                                    <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
+                                </li>
+                            <?php endfor; ?>
+
+                            <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
                 <?php endif; ?>
 
                 <div class="text-muted mt-3">

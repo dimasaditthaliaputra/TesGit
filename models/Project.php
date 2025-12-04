@@ -108,7 +108,7 @@ class Project {
 
     // 5. READ ALL (Untuk DataTables)
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table_name . " ORDER BY start_date DESC";
+        $query = "SELECT * FROM " . $this->table_name . " ORDER BY project_title ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt; 

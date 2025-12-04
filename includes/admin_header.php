@@ -1,5 +1,8 @@
 <?php
-
+if (!isset($_SESSION['is_loggedin']) || $_SESSION['is_loggedin'] !== true) {
+    header('Location: ' . ADMIN_URL . 'pages/auth/login.php');
+    exit;
+}
 /**
  * FILE: includes/admin_header.php
  * FUNGSI: Header template untuk halaman admin dengan Mazer template
@@ -99,12 +102,6 @@ $flash = getFlashMessage();
                             <ul class="submenu">
 
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'staff') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/roles/index.php" class="submenu-link">
-                                        <span>Roles</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'staff') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/staff/index.php" class="submenu-link">
                                         <span>Staff</span>
                                     </a>
@@ -117,7 +114,7 @@ $flash = getFlashMessage();
                                 </li>
 
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'hardware') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/alat/index.php" class="submenu-link">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/equipment/index.php" class="submenu-link">
                                         <span>Equipment</span>
                                     </a>
                                 </li>
@@ -202,6 +199,23 @@ $flash = getFlashMessage();
                                     </a>
                                 </li>
 
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-title">Configuration</li>
+
+                        <li class="sidebar-item has-sub">
+                            <a href="#" class='sidebar-link'>
+                                <i class="bi bi-gear"></i>
+                                <span>User Management</span>
+                            </a>
+                            <ul class="submenu">
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'staff') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/roles/index.php" class="submenu-link">
+                                        <span>Roles</span>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
 

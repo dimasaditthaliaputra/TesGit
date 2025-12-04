@@ -53,7 +53,7 @@ class Galery {
 
     // Read all
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY id DESC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY upload_date DESC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;

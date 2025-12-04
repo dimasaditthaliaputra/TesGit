@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/ruang/index.php
  * FUNCTION: Page to display list of rooms with DataTables
@@ -44,7 +45,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-ruang">
+                    <table class="table table-striped table-bordered" id="table-ruang">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
@@ -75,10 +76,9 @@ ob_start();
             "processing": true,
             "serverSide": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/ruang/getAll.php'; ?>",
-            "order": [[2, "asc"]], // Sort by name
-            "columns": [
-                {
-                    data: "id_room",
+            "columns": [{
+                    data: null,
+                    name: "order",
                     orderable: true,
                     searchable: false,
                     render: function(data, type, row, meta) {
@@ -123,16 +123,13 @@ ob_start();
                     searchable: false,
                     render: function(data) {
                         let badgeClass = 'bg-secondary';
-                        let text = data;
-                        
-                        if (data === 'Available') {
+                        let text = 'Unavailable';
+
+                        if (data) {
                             badgeClass = 'bg-success';
                             text = 'Available';
-                        } else if (data === 'Unavailable') {
-                            badgeClass = 'bg-danger';
-                            text = 'Unavailable';
                         }
-                        
+
                         return `<span class="badge ${badgeClass}">${text}</span>`;
                     }
                 },
