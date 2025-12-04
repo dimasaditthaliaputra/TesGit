@@ -28,9 +28,6 @@ $flash = getFlashMessage();
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/select2/dist/css/select2-bootstrap-5-theme.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/@fortawesome/fontawesome-free/css/all.min.css">
 
-    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/summernote/summernote-lite.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/compiled/css/form-editor-summernote.css">
-
     <link rel="stylesheet" href="<?= ADMIN_URL ?>assets/css/admin.css">
 
     <style>
@@ -64,7 +61,6 @@ $flash = getFlashMessage();
     </style>
 
     <?php if (isset($additional_css)) echo $additional_css; ?>
-    <?php if (isset($pageStyle)) echo $pageStyle; ?>
 </head>
 
 <body>
