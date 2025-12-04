@@ -20,7 +20,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Member Data</h3>
-                <p class="text-subtitle text-muted">Manage Lab InLET member data</p>
+                <p class="text-subtitle text-muted">Manage Lab member data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -51,7 +51,6 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                 <th width="5%">No</th>
                                 <th width="10%">Photo</th>
                                 <th>Name</th>
-                                <th>Email</th>
                                 <th>Phone</th>
                                 <th>Status</th>
                                 <th>Join Date</th>
@@ -91,16 +90,7 @@ ob_start();
                 {
                     data: "profile_image",
                     orderable: false,
-                    searchable: false,
-                    render: function(data, type, row) {
-                        if (data) {
-                            return `<img src="${data}" alt="${row.name}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
-                        } else {
-                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
-                                        <i class="fas fa-user fa-2x"></i>
-                                    </div>`;
-                        }
-                    }
+                    searchable: false
                 },
                 {
                     data: "name",
@@ -109,11 +99,6 @@ ob_start();
                     render: function(data) {
                         return `<strong>${data}</strong>`;
                     }
-                },
-                {
-                    data: "email",
-                    orderable: true,
-                    searchable: true
                 },
                 {
                     data: "phone",

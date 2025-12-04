@@ -66,80 +66,13 @@ class RolesController {
 
     public function getUserById($id) {
         $stmt = $this->db->prepare(
-            "SELECT u.id_users, u.username, u.role_id, r.role_name 
+            "SELECT u.id_users, u.username, u.id_roles, r.role_name 
              FROM users u 
-             LEFT JOIN roles r ON u.role_id = r.id 
+             LEFT JOIN roles r ON u.id_roles = r.id 
              WHERE u.id_users = ?"
         );
         $stmt->execute([$id]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
-    }
-
-    // Tambah user
-    public function storeUser() {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') return;
-
-        $username = sanitize($_POST['username']);
-        $role_id  = sanitize($_POST['role_id']);
-        $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
-
-        if (!$this->roleModel->validateRole($role_id)) {
-            setFlashMessage('danger', 'Role tidak valid!');
-            redirect('admin/pages/users/index.php');
-            exit;
-        }
-
-        $stmt = $this->db->prepare(
-            "INSERT INTO users (username, password, role_id) VALUES (?, ?, ?)"
-        );
-
-        $stmt->execute([$username, $password, $role_id])
-            ? setFlashMessage('success', 'User berhasil ditambahkan!')
-            : setFlashMessage('danger', 'Gagal menambah user!');
-
-        redirect('admin/pages/users/index.php');
-    }
-
-    // Update user
-    public function updateUser($id) {
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') return;
-
-        $username = sanitize($_POST['username']);
-        $role_id  = sanitize($_POST['role_id']);
-
-        if (!$this->roleModel->validateRole($role_id)) {
-            setFlashMessage('danger', 'Role tidak valid!');
-            redirect('admin/pages/users/index.php');
-            exit;
-        }
-
-        if (!empty($_POST['password'])) {
-            $password = password_hash($_POST['password'], PASSWORD_BCRYPT);
-            $query = "UPDATE users SET username=?, password=?, role_id=? WHERE id_users=?";
-            $params = [$username, $password, $role_id, $id];
-        } else {
-            $query = "UPDATE users SET username=?, role_id=? WHERE id_users=?";
-            $params = [$username, $role_id, $id];
-        }
-
-        $stmt = $this->db->prepare($query);
-
-        $stmt->execute($params)
-            ? setFlashMessage('success', 'User berhasil diupdate!')
-            : setFlashMessage('danger', 'Gagal update user!');
-
-        redirect('admin/pages/users/index.php');
-    }
-
-    // Hapus user
-    public function deleteUser($id) {
-        $stmt = $this->db->prepare("DELETE FROM users WHERE id_users=?");
-
-        $stmt->execute([$id])
-            ? setFlashMessage('success', 'User berhasil dihapus!')
-            : setFlashMessage('danger', 'Gagal menghapus user!');
-
-        redirect('admin/pages/users/index.php');
     }
     // Hapus role
     public function delete($id){
