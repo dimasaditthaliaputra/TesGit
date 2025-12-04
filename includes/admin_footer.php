@@ -26,9 +26,6 @@
     <?php if (!isset($use_summernote) || !$use_summernote): ?>
         <script src="<?php echo BASE_URL; ?>assets/mazer/compiled/js/app.js"></script>
     <?php else: ?>
-            
-    <!-- Bootstrap JS -->
-    <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
     <!-- Manual sidebar script untuk halaman Summernote -->
     <script>
