@@ -21,46 +21,7 @@
         
     <!-- jQuery HARUS PERTAMA -->
     <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/jquery/jquery.min.js"></script>
-    
-    <!-- Mazer app.js - SKIP di halaman Summernote karena conflict -->
-    <?php if (!isset($use_summernote) || !$use_summernote): ?>
-        <script src="<?php echo BASE_URL; ?>assets/mazer/compiled/js/app.js"></script>
-    <?php else: ?>
-
-    <!-- Manual sidebar script untuk halaman Summernote -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Toggle sidebar mobile
-            const sidebarToggle = document.querySelector('.burger-btn');
-            const sidebar = document.getElementById('sidebar');
-            
-            if (sidebarToggle && sidebar) {
-                sidebarToggle.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    sidebar.classList.toggle('active');
-                });
-            }
-            
-            // Sidebar hide button
-            const sidebarHide = document.querySelector('.sidebar-hide');
-            if (sidebarHide && sidebar) {
-                sidebarHide.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    sidebar.classList.remove('active');
-                });
-            }
-            
-            // Submenu toggle
-            document.querySelectorAll('.sidebar-item.has-sub > a').forEach(function(el) {
-                el.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const parent = this.parentElement;
-                    parent.classList.toggle('active');
-                });
-            });
-        });
-    </script>
-    <?php endif; ?>
+    <script src="<?php echo BASE_URL; ?>assets/mazer/compiled/js/app.js"></script>
 
     <!-- DataTables - hanya load jika dibutuhkan -->
     <?php if (isset($use_datatables) && $use_datatables): ?>
