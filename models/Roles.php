@@ -55,4 +55,14 @@ class Roles {
         $stmt->execute([$role_id]);
         return $stmt->fetchColumn() > 0;
     }
+
+    // Read One
+    public function readOne() {
+        $query = "SELECT * FROM " . $this->table_name . " WHERE id = :id LIMIT 1";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':id', $this->id);
+        $stmt->execute();
+        $row = $stmt->fetch();
+        $this->role_name = $row['role_name'];
+    }
 }
