@@ -99,6 +99,12 @@ $flash = getFlashMessage();
                             <ul class="submenu">
 
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'staff') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/roles/index.php" class="submenu-link">
+                                        <span>Roles</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'staff') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/staff/index.php" class="submenu-link">
                                         <span>Staff</span>
                                     </a>
