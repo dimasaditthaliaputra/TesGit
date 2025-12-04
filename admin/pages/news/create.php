@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/news/create.php
  * FUNCTION: Form page to add new news
@@ -8,13 +9,23 @@ require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/NewsController.php';
 
 $page_title = 'Add News';
-$use_summernote = true; // IMPORTANT: Flag to disable app.js
 $controller = new NewsController();
 
-// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $controller->create();
 }
+
+// --- PERBAIKAN DIMULAI DARI SINI ---
+
+// 1. Definisikan CSS Tambahan DULU sebelum Header dipanggil
+ob_start();
+?>
+
+<link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/summernote/summernote-lite.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/compiled/css/form-editor-summernote.css">
+
+<?php
+$additional_css = ob_get_clean();
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -49,12 +60,12 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-12">
                             <div class="mb-3">
                                 <label for="title" class="form-label">News Title <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="title" 
-                                       name="title" 
-                                       required
-                                       placeholder="Enter news title">
+                                <input type="text"
+                                    class="form-control"
+                                    id="title"
+                                    name="title"
+                                    required
+                                    placeholder="Enter news title">
                             </div>
                         </div>
                     </div>
@@ -74,11 +85,11 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="mb-3">
                         <label for="image_name" class="form-label">Main Image</label>
-                        <input type="file" 
-                               class="form-control"
-                               id="image_name" 
-                               name="image_name" 
-                               accept="image/jpeg,image/png,image/jpg">
+                        <input type="file"
+                            class="form-control"
+                            id="image_name"
+                            name="image_name"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
                     </div>
 
@@ -97,87 +108,83 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
-$additional_js = '
-<script src="../../../assets/mazer/extensions/summernote/summernote-lite.min.js"></script>
+ob_start();
+?>
+<script src="<?= BASE_URL ?>assets/mazer/extensions/summernote/summernote-lite.min.js"></script>
 
 <script>
-console.log("=== SUMMERNOTE DEBUG START ===");
-console.log("jQuery loaded:", typeof $ !== "undefined");
-console.log("jQuery version:", typeof $.fn !== "undefined" ? $.fn.jquery : "N/A");
-console.log("Summernote available:", typeof $.fn.summernote !== "undefined");
+    $(document).ready(function() {
+        console.log("Document ready, initializing Summernote...");
 
-$(document).ready(function() {
-    console.log("Document ready, initializing Summernote...");
-    
-    // Check if textarea exists
-    console.log("Textarea #content found:", $("#content").length);
-    
-    // Initialize Summernote with minimal configuration
-    try {
-        $("#content").summernote({
-            height: 300,
-            placeholder: "Type something here...",
-            tabsize: 2,
-            
-            toolbar: [
-                ["style", ["style"]],
-                ["font", ["bold", "italic", "underline", "clear"]],
-                ["fontsize", ["fontsize"]],
-                ["color", ["color"]],
-                ["para", ["ul", "ol", "paragraph"]],
-                ["table", ["table"]],
-                ["insert", ["link", "picture"]],
-                ["view", ["fullscreen", "codeview", "help"]]
-            ],
-            
-            fontSizes: ["8", "9", "10", "11", "12", "14", "16", "18", "20", "24", "28", "36", "48"],
-            
-            callbacks: {
-                onInit: function() {
-                    console.log("✅ Summernote initialized successfully!");
-                    
-                    // Check editor elements after init
-                    setTimeout(function() {
-                        console.log("Editor container found:", $(".note-editor").length);
-                        console.log("Editable area found:", $(".note-editable").length);
-                        console.log("Font dropdown found:", $(".dropdown-fontname").length);
-                        console.log("Font dropdown items:", $(".dropdown-fontname .dropdown-item").length);
-                    }, 500);
-                },
-                onChange: function(contents, $editable) {
-                    console.log("Content changed");
+        // Check if textarea exists
+        console.log("Textarea #content found:", $("#content").length);
+
+        // Initialize Summernote with minimal configuration
+        try {
+            $("#content").summernote({
+                height: 300,
+                placeholder: "Type something here...",
+                tabsize: 2,
+
+                toolbar: [
+                    ["style", ["style"]],
+                    ["font", ["bold", "italic", "underline", "clear"]],
+                    ["fontname", ["fontname"]],
+                    ["fontsize", ["fontsize"]],
+                    ["color", ["color"]],
+                    ["para", ["ul", "ol", "paragraph"]],
+                    ["table", ["table"]],
+                    ["insert", ["link", "picture"]],
+                    ["view", ["fullscreen", "codeview", "help"]]
+                ],
+
+                fontSizes: ["8", "9", "10", "11", "12", "14", "16", "18", "20", "24", "28", "36", "48"],
+
+                callbacks: {
+                    onInit: function() {
+                        console.log("✅ Summernote initialized successfully!");
+
+                        // Check editor elements after init
+                        setTimeout(function() {
+                            console.log("Editor container found:", $(".note-editor").length);
+                            console.log("Editable area found:", $(".note-editable").length);
+                            console.log("Font dropdown found:", $(".dropdown-fontname").length);
+                            console.log("Font dropdown items:", $(".dropdown-fontname .dropdown-item").length);
+                        }, 500);
+                    },
+                    onChange: function(contents, $editable) {
+                        console.log("Content changed");
+                    }
                 }
+            });
+
+            console.log("Summernote initialization complete");
+
+        } catch (err) {
+            console.error("❌ Error initializing Summernote:", err);
+        }
+    });
+
+    // Image preview before upload
+    document.getElementById("image_name").addEventListener("change", function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            if (file.size > 2097152) {
+                alert("File size too large! Maximum 2MB");
+                e.target.value = "";
+                return;
             }
-        });
-        
-        console.log("Summernote initialization complete");
-        
-    } catch(err) {
-        console.error("❌ Error initializing Summernote:", err);
-    }
-});
-
-// Image preview before upload
-document.getElementById("image_name").addEventListener("change", function(e) {
-    const file = e.target.files[0];
-    if (file) {
-        if (file.size > 2097152) {
-            alert("File size too large! Maximum 2MB");
-            e.target.value = "";
-            return;
+            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+            if (!validTypes.includes(file.type)) {
+                alert("Invalid file format! Use JPG, JPEG, or PNG");
+                e.target.value = "";
+                return;
+            }
         }
-        const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-        if (!validTypes.includes(file.type)) {
-            alert("Invalid file format! Use JPG, JPEG, or PNG");
-            e.target.value = "";
-            return;
-        }
-    }
-});
-
-console.log("=== SUMMERNOTE DEBUG END ===");
+    });
 </script>
-';
 
+<?php
+$additional_js = ob_get_clean();
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

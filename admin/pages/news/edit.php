@@ -8,7 +8,6 @@ require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/NewsController.php';
 
 $page_title = 'Edit News';
-$use_summernote = true; // IMPORTANT: Flag to disable app.js
 $controller = new NewsController();
 
 // Get News ID
@@ -27,6 +26,16 @@ if (!$news) {
     redirect('admin/pages/news/index.php');
 }
 
+// --- PERBAIKAN 1: DEFINISI CSS SEBELUM HEADER ---
+ob_start();
+?>
+<link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/summernote/summernote-lite.css">
+<link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/compiled/css/form-editor-summernote.css">
+
+<?php
+$additional_css = ob_get_clean();
+
+// Panggil header setelah variabel CSS siap
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
 
@@ -71,6 +80,25 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         </div>
                     </div>
 
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <?php 
+                            $isChecked = '';
+                            
+                            if (isset($news->is_publish) && $news->is_publish == 1) {
+                                $isChecked = 'checked';
+                            } 
+                            
+                            elseif (isset($news->status) && ($news->status == 'Published' || $news->status == 1)) {
+                                $isChecked = 'checked';
+                            }
+                            ?>
+                            
+                            <input class="form-check-input" type="checkbox" id="is_publish" name="is_publish" value="1" <?php echo $isChecked; ?>>
+                            <label class="form-check-label" for="is_publish">Publish This News?</label>
+                        </div>
+                    </div>
+
                     <div class="form-group mb-3">
                         <label for="content" class="form-label">News Content</label>
                         <textarea class="form-control" id="content" name="content" rows="3"><?php echo htmlspecialchars($news->content);?></textarea>
@@ -112,87 +140,70 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
-$additional_js = '
-<script src="../../../assets/mazer/extensions/summernote/summernote-lite.min.js"></script>
+// --- PERBAIKAN 2: GUNAKAN OB_START UNTUK JS AGAR KONSISTEN ---
+ob_start();
+?>
+<script src="<?= BASE_URL ?>assets/mazer/extensions/summernote/summernote-lite.min.js"></script>
 
 <script>
-console.log("=== SUMMERNOTE DEBUG START ===");
-console.log("jQuery loaded:", typeof $ !== "undefined");
-console.log("jQuery version:", typeof $.fn !== "undefined" ? $.fn.jquery : "N/A");
-console.log("Summernote available:", typeof $.fn.summernote !== "undefined");
+    $(document).ready(function() {
+        console.log("Document ready, initializing Summernote...");
+        
+        // Initialize Summernote
+        try {
+            $("#content").summernote({
+                height: 300,
+                placeholder: "Type something here...",
+                tabsize: 2,
+                
+                toolbar: [
+                    ["style", ["style"]],
+                    ["font", ["bold", "italic", "underline", "clear"]],
+                    ["fontsize", ["fontsize"]],
+                    ["color", ["color"]],
+                    ["para", ["ul", "ol", "paragraph"]],
+                    ["table", ["table"]],
+                    ["insert", ["link", "picture"]],
+                    ["view", ["fullscreen", "codeview", "help"]]
+                ],
+                
+                fontSizes: ["8", "9", "10", "11", "12", "14", "16", "18", "20", "24", "28", "36", "48"],
+                
+                callbacks: {
+                    onInit: function() {
+                        console.log("✅ Summernote initialized successfully!");
+                    }
+                }
+            });
+            
+        } catch(err) {
+            console.error("❌ Error initializing Summernote:", err);
+        }
+    });
 
-$(document).ready(function() {
-    console.log("Document ready, initializing Summernote...");
-    
-    // Check if textarea exists
-    console.log("Textarea #content found:", $("#content").length);
-    
-    // Initialize Summernote with minimal configuration
-    try {
-        $("#content").summernote({
-            height: 300,
-            placeholder: "Type something here...",
-            tabsize: 2,
-            
-            toolbar: [
-                ["style", ["style"]],
-                ["font", ["bold", "italic", "underline", "clear"]],
-                ["fontname", ["fontname"]],
-                ["fontsize", ["fontsize"]],
-                ["color", ["color"]],
-                ["para", ["ul", "ol", "paragraph"]],
-                ["table", ["table"]],
-                ["insert", ["link", "picture"]],
-                ["view", ["fullscreen", "codeview", "help"]]
-            ],
-            fontSizes: ["8", "9", "10", "11", "12", "14", "16", "18", "20", "24", "28", "36", "48"],
-            
-            callbacks: {
-                onInit: function() {
-                    console.log("✅ Summernote initialized successfully!");
-                    
-                    // Check editor elements after init
-                    setTimeout(function() {
-                        console.log("Editor container found:", $(".note-editor").length);
-                        console.log("Editable area found:", $(".note-editable").length);
-                        console.log("Font dropdown found:", $(".dropdown-fontname").length);
-                        console.log("Font dropdown items:", $(".dropdown-fontname .dropdown-item").length);
-                    }, 500);
-                },
-                onChange: function(contents, $editable) {
-                    console.log("Content changed");
+    // Image preview validation
+    const imageInput = document.getElementById("image_name");
+    if(imageInput){
+        imageInput.addEventListener("change", function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                if (file.size > 2097152) {
+                    alert("File size too large! Maximum 2MB");
+                    e.target.value = "";
+                    return;
+                }
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Invalid file format! Use JPG, JPEG, or PNG");
+                    e.target.value = "";
+                    return;
                 }
             }
         });
-        
-        console.log("Summernote initialization complete");
-        
-    } catch(err) {
-        console.error("❌ Error initializing Summernote:", err);
     }
-});
-
-// Image preview before upload
-document.getElementById("image_name").addEventListener("change", function(e) {
-    const file = e.target.files[0];
-    if (file) {
-        if (file.size > 2097152) {
-            alert("File size too large! Maximum 2MB");
-            e.target.value = "";
-            return;
-        }
-        const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-        if (!validTypes.includes(file.type)) {
-            alert("Invalid file format! Use JPG, JPEG, or PNG");
-            e.target.value = "";
-            return;
-        }
-    }
-});
-
-console.log("=== SUMMERNOTE DEBUG END ===");
 </script>
-';
 
+<?php
+$additional_js = ob_get_clean();
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>
