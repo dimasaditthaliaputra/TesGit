@@ -18,7 +18,7 @@ foreach ($data as $gallery) {
         'title' => $gallery['title'],
         'media_name' => $gallery['media_name'],
         'description' => substr(strip_tags($gallery['description']), 0, 100) . '...',
-        'upload_date' => $gallery['upload_date'],
+        'upload_date' => date('d F Y H:i', strtotime($gallery['upload_date'])),
         'media_type' => $gallery['media_type'] ? UPLOAD_URL . 'galery/' . $gallery['media_type'] : null
     ];
 }

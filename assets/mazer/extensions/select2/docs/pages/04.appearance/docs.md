@@ -1,9 +1,9 @@
 ---
 title: Appearance
 taxonomy:
-    category: docs
+  category: docs
 process:
-    twig: true
+  twig: true
 never_cache_twig: true
 ---
 
@@ -118,7 +118,7 @@ You can, and should, use a `<label>` with Select2, just like any other `<select>
 
 Select2 will try to match the width of the original element as closely as possible. Sometimes this isn't perfect, in which case you may manually set the `width` [configuration option](/configuration):
 
-<table class="table table-striped table-bordered">
+<table class="table table-striped table-bordered table-bordered">
   <thead>
     <tr>
       <th>Value</th>
@@ -181,7 +181,7 @@ $(".js-example-responsive").select2({
 
 </script>
 
->>>> Select2 will do its best to resolve the percent width specified via a CSS class, but it is not always possible. The best way to ensure that Select2 is using a percent based width is to inline the `style` declaration into the tag.
+> > > > Select2 will do its best to resolve the percent width specified via a CSS class, but it is not always possible. The best way to ensure that Select2 is using a percent based width is to inline the `style` declaration into the tag.
 
 ## Themes
 
@@ -213,4 +213,4 @@ $(".js-example-theme-multiple").select2({
 
 </script>
 
-Various display options of the Select2 component can be changed.  You can access the `<option>` element (or `<optgroup>`) and any attributes on those elements using `.element`.
+Various display options of the Select2 component can be changed. You can access the `<option>` element (or `<optgroup>`) and any attributes on those elements using `.element`.

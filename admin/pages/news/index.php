@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/news/index.php
  * FUNCTION: Page to display list of news with DataTables
@@ -43,16 +44,16 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-news">
+                    <table class="table table-striped table-bordered" id="table-news">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
-                                <th width="10%">Image</th>
+                                <th width="10%" class="text-center">Image</th>
                                 <th>Title</th>
                                 <th>Content</th>
                                 <th>Publish Date</th>
-                                <th>Status</th>
-                                <th>Author</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Author</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -75,13 +76,12 @@ ob_start();
             "processing": true,
             "serverSide": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/news/getAll.php'; ?>",
-            "order": [[4, "desc"]], // Sort by publish date descending
-            "columns": [
-                {
+            "columns": [{
                     data: null,
                     name: "order",
                     orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
@@ -91,15 +91,7 @@ ob_start();
                     name: "image_name",
                     orderable: false,
                     searchable: false,
-                    render: function(data, type, row) {
-                        if (data) {
-                            return `<img src="${data}" alt="Thumb" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
-                        } else {
-                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
-                                        <i class="fas fa-image fa-2x"></i>
-                                    </div>`;
-                        }
-                    }
+                    className: "text-center",
                 },
                 {
                     data: "title",
@@ -127,6 +119,7 @@ ob_start();
                     name: "is_publish",
                     orderable: false,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row) {
                         if (data == 1) {
                             return '<span class="badge bg-success">Published</span>';
@@ -140,6 +133,7 @@ ob_start();
                     name: "created_by_name",
                     orderable: false,
                     searchable: true,
+                    className: "text-center",
                     render: function(data, type, row) {
                         return `<span class="badge bg-info"><i class="fas fa-user"></i> ${data}</span>`;
                     }

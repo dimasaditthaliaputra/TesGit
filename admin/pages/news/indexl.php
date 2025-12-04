@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/news/index.php
  * FUNCTION: Page to display list of news
@@ -52,7 +53,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-berita">
+                    <table class="table table-striped table-bordered" id="table-berita">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
@@ -66,84 +67,84 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             </tr>
                         </thead>
                         <tbody>
-                            <?php 
+                            <?php
                             $no = ($page - 1) * $limit + 1;
                             while ($berita = $beritaList->fetch()):
-                                $penulis = isset($berita['created_by_name']) ? $berita['created_by_name'] : 'Unknown'; 
+                                $penulis = isset($berita['created_by_name']) ? $berita['created_by_name'] : 'Unknown';
                             ?>
-                            <tr>
-                                <td><?php echo $no++; ?></td>
-                                <td>
-                                    <?php if ($berita['image_name']): ?>
-                                        <img src="<?php echo UPLOAD_URL . 'news/' . $berita['image_name']; ?>" 
-                                             alt="Thumb" 
-                                             class="img-thumbnail" 
-                                             style="width: 60px; height: 60px; object-fit: cover;">
-                                    <?php else: ?>
-                                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" 
-                                             style="width: 60px; height: 60px; border-radius: 4px;">
-                                            <i class="fas fa-image fa-2x"></i>
+                                <tr>
+                                    <td><?php echo $no++; ?></td>
+                                    <td>
+                                        <?php if ($berita['image_name']): ?>
+                                            <img src="<?php echo UPLOAD_URL . 'news/' . $berita['image_name']; ?>"
+                                                alt="Thumb"
+                                                class="img-thumbnail"
+                                                style="width: 60px; height: 60px; object-fit: cover;">
+                                        <?php else: ?>
+                                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center"
+                                                style="width: 60px; height: 60px; border-radius: 4px;">
+                                                <i class="fas fa-image fa-2x"></i>
+                                            </div>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td><strong><?php echo htmlspecialchars($berita['title']); ?></strong></td>
+                                    <td><?php echo htmlspecialchars(substr(strip_tags($berita['content']), 0, 50)) . '...'; ?></td>
+                                    <td><?php echo htmlspecialchars($berita['publish_date']); ?></td>
+                                    <td>
+                                        <?php if ($berita['is_publish'] == 1): ?>
+                                            <span class="badge bg-success">Published</span>
+                                        <?php else: ?>
+                                            <span class="badge bg-warning text-dark">Draft</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">
+                                            <i class="fas fa-user"></i> <?php echo htmlspecialchars($penulis); ?>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="<?php echo ADMIN_URL; ?>pages/news/edit.php?id=<?php echo $berita['id']; ?>"
+                                                class="btn btn-sm btn-warning"
+                                                title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="<?php echo ADMIN_URL; ?>pages/news/delete.php?id=<?php echo $berita['id']; ?>"
+                                                class="btn btn-sm btn-danger"
+                                                title="Delete"
+                                                onclick="return confirm('Are you sure you want to delete this news?')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
                                         </div>
-                                    <?php endif; ?>
-                                </td>
-                                <td><strong><?php echo htmlspecialchars($berita['title']); ?></strong></td>
-                                <td><?php echo htmlspecialchars(substr(strip_tags($berita['content']), 0, 50)) . '...'; ?></td>
-                                <td><?php echo htmlspecialchars($berita['publish_date']); ?></td>
-                                <td>
-                                    <?php if ($berita['is_publish'] == 1): ?>
-                                    <span class="badge bg-success">Published</span>
-                                    <?php else: ?>
-                                    <span class="badge bg-warning text-dark">Draft</span>
-                                    <?php endif; ?>
-                                </td>
-                                <td>
-                                    <span class="badge bg-info">
-                                    <i class="fas fa-user"></i> <?php echo htmlspecialchars($penulis); ?>
-                                    </span>
-                                </td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <a href="<?php echo ADMIN_URL; ?>pages/news/edit.php?id=<?php echo $berita['id']; ?>" 
-                                           class="btn btn-sm btn-warning" 
-                                           title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <a href="<?php echo ADMIN_URL; ?>pages/news/delete.php?id=<?php echo $berita['id']; ?>" 
-                                           class="btn btn-sm btn-danger" 
-                                           title="Delete"
-                                           onclick="return confirm('Are you sure you want to delete this news?')">
-                                            <i class="fas fa-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
+                                    </td>
+                                </tr>
                             <?php endwhile; ?>
-                            
+
                             <?php if ($total == 0): ?>
-                            <tr>
-                                <td colspan="8" class="text-center">No news data available</td>
-                            </tr>
+                                <tr>
+                                    <td colspan="8" class="text-center">No news data available</td>
+                                </tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
                 </div>
 
                 <?php if ($pagination['total_pages'] > 1): ?>
-                <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-center">
-                        <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
-                        </li>
-                        <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
-                        <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
-                        </li>
-                        <?php endfor; ?>
-                        <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
-                        </li>
-                    </ul>
-                </nav>
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
+                            </li>
+                            <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
+                                <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
+                                    <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
+                                </li>
+                            <?php endfor; ?>
+                            <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
                 <?php endif; ?>
 
                 <div class="text-muted mt-3">

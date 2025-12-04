@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/products/index.php
  * FUNCTION: Page to display list of products with DataTables (Translated to English)
@@ -44,14 +45,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-products">
+                    <table class="table table-striped table-bordered" id="table-products">
                         <thead>
                             <tr>
-                                <th width="5%">No</th>
+                                <th width="5%" class="text-center">No</th>
                                 <th width="10%">Image</th>
                                 <th>Name</th>
                                 <th>Description</th>
-                                <th width="10%">Link</th>
+                                <th width="10%" class="text-center">Link</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -74,12 +75,11 @@ ob_start();
             "processing": true,
             "serverSide": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/products/getAll.php'; ?>",
-            "order": [[4, "desc"]], // Sort by release date
-            "columns": [
-                {
+            "columns": [{
                     data: "id",
                     orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
@@ -87,16 +87,8 @@ ob_start();
                 {
                     data: "image_name",
                     orderable: false,
-                    searchable: false,
-                    render: function(data, type, row) {
-                        if (data) {
-                            return `<img src="${data}" alt="${row.product_name}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
-                        } else {
-                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
-                                        <i class="fas fa-box fa-2x"></i>
-                                    </div>`;
-                        }
-                    }
+                    searchable: false,   
+                    className: "text-center"              
                 },
                 {
                     data: "product_name",
@@ -109,12 +101,13 @@ ob_start();
                 {
                     data: "description",
                     orderable: false,
-                    searchable: true
+                    searchable: false
                 },
                 {
-                    data: "link_product", // NOTE: Should technically be 'product_link', but keeping 'link_product' to match your 'getAll.php' output key
+                    data: "product_link",
                     orderable: false,
                     searchable: false,
+                    className: "text-center",
                     render: function(data) {
                         if (data) {
                             return `<a href="${data}" target="_blank" class="text-primary">

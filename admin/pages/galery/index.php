@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/galery/index.php
  * FUNCTION: Page to display list of gallery with DataTables
@@ -44,7 +45,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-galery">
+                    <table class="table table-striped table-bordered" id="table-galery">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
@@ -75,9 +76,7 @@ ob_start();
             "processing": true,
             "serverSide": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/galery/getAll.php'; ?>",
-            "order": [[5, "desc"]], // Sort by upload date
-            "columns": [
-                {
+            "columns": [{
                     data: "id",
                     orderable: true,
                     searchable: false,

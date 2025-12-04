@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/contact/index.php
  * FUNGSI: Halaman untuk menampilkan daftar pesan kontak
@@ -49,7 +50,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-contact">
+                    <table class="table table-striped table-bordered" id="table-contact">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
@@ -63,40 +64,40 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             </tr>
                         </thead>
                         <tbody>
-                            <?php 
+                            <?php
                             $no = ($page - 1) * $limit + 1;
-                            while ($message = $messages->fetch()): 
+                            while ($message = $messages->fetch()):
                             ?>
-                            <tr>
-                                <td><?php echo $no++; ?></td>
-                                <td><strong><?php echo htmlspecialchars($message['name']); ?></strong></td>
-                                <td><?php echo htmlspecialchars($message['email']); ?></td>
-                                <td><?php echo htmlspecialchars($message['institution']); ?></td>
-                                <td><?php echo substr(htmlspecialchars($message['message']), 0, 100) . '...'; ?></td>
-                                <td><?php echo htmlspecialchars($message['phone_number']); ?></td>
-                                <td><?php echo date('d M Y', strtotime($message['submit_date'])); ?></td>
-                                <td>
-                                    <div class="btn-group" role="group">
-                                        <a href="<?php echo ADMIN_URL; ?>pages/contact/view.php?id=<?php echo $message['id']; ?>" 
-                                           class="btn btn-sm btn-info" 
-                                           title="Lihat Pesan">
-                                            <i class="bi bi-eye"></i>
-                                        </a>
-                                        <a href="<?php echo ADMIN_URL; ?>pages/contact/delete.php?id=<?php echo $message['id']; ?>" 
-                                           class="btn btn-sm btn-danger" 
-                                           title="Hapus"
-                                           onclick="return confirm('Yakin ingin menghapus pesan ini?')">
-                                            <i class="bi bi-trash"></i>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
+                                <tr>
+                                    <td><?php echo $no++; ?></td>
+                                    <td><strong><?php echo htmlspecialchars($message['name']); ?></strong></td>
+                                    <td><?php echo htmlspecialchars($message['email']); ?></td>
+                                    <td><?php echo htmlspecialchars($message['institution']); ?></td>
+                                    <td><?php echo substr(htmlspecialchars($message['message']), 0, 100) . '...'; ?></td>
+                                    <td><?php echo htmlspecialchars($message['phone_number']); ?></td>
+                                    <td><?php echo date('d M Y', strtotime($message['submit_date'])); ?></td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a href="<?php echo ADMIN_URL; ?>pages/contact/view.php?id=<?php echo $message['id']; ?>"
+                                                class="btn btn-sm btn-info"
+                                                title="Lihat Pesan">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a href="<?php echo ADMIN_URL; ?>pages/contact/delete.php?id=<?php echo $message['id']; ?>"
+                                                class="btn btn-sm btn-danger"
+                                                title="Hapus"
+                                                onclick="return confirm('Yakin ingin menghapus pesan ini?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
                             <?php endwhile; ?>
-                            
+
                             <?php if ($total == 0): ?>
-                            <tr>
-                                <td colspan="8" class="text-center">Tidak ada pesan yang masuk</td>
-                            </tr>
+                                <tr>
+                                    <td colspan="8" class="text-center">Tidak ada pesan yang masuk</td>
+                                </tr>
                             <?php endif; ?>
                         </tbody>
                     </table>
@@ -104,23 +105,23 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                 <!-- Pagination -->
                 <?php if ($pagination['total_pages'] > 1): ?>
-                <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-center">
-                        <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
-                        </li>
-                        
-                        <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
-                        <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
-                        </li>
-                        <?php endfor; ?>
-                        
-                        <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
-                            <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
-                        </li>
-                    </ul>
-                </nav>
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item <?php echo ($page <= 1) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page - 1; ?>">Previous</a>
+                            </li>
+
+                            <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
+                                <li class="page-item <?php echo ($page == $i) ? 'active' : ''; ?>">
+                                    <a class="page-link" href="?page=<?php echo $i; ?>"><?php echo $i; ?></a>
+                                </li>
+                            <?php endfor; ?>
+
+                            <li class="page-item <?php echo ($page >= $pagination['total_pages']) ? 'disabled' : ''; ?>">
+                                <a class="page-link" href="?page=<?php echo $page + 1; ?>">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
                 <?php endif; ?>
 
                 <div class="text-muted mt-3">

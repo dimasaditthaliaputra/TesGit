@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/facilities/index.php
  * FUNCTION: Page to display list of facilities with DataTables
@@ -44,7 +45,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-facility">
+                    <table class="table table-striped table-bordered" id="table-facility">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
@@ -74,10 +75,9 @@ ob_start();
             "processing": true,
             "serverSide": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/facilities/getAll.php'; ?>",
-            "order": [[2, "asc"]], // Sort by name
-            "columns": [
-                {
-                    data: "id_facility",
+            "columns": [{
+                    data: null,
+                    name: "order",
                     orderable: true,
                     searchable: false,
                     render: function(data, type, row, meta) {

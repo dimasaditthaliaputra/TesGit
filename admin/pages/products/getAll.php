@@ -14,13 +14,28 @@ $productsList = [];
 foreach ($data as $product) {
     $link = isset($product['product_link']) ? $product['product_link'] : null;
 
+    if ($product['image_name'] && file_exists(UPLOAD_DIR . 'product/' . $product    ['image_name'])) {
+        $photo = '<img src="' . UPLOAD_URL . 'product/' . $product  ['image_name'] . '" 
+             alt="' . htmlspecialchars($product ['product_name']) . '" 
+             class="img-thumbnail"
+             style="width:60px;height:60px;object-fit:cover;">
+    ';
+    } else {
+        $photo = '
+        <div class="bg-secondary text-white d-flex align-items-center justify-content-center mx-auto" 
+             style="width:60px;height:60px;border-radius:4px;">
+            <i class="fas fa-user fa-2x"></i>
+        </div>
+    ';
+    }
+
     $productsList[] = [
         'id' => $product['id'],
         'product_name' => $product['product_name'],
         'description' => substr(strip_tags($product['description']), 0, 100) . '...',
-        'image_name' => $product['image_name'] ? UPLOAD_URL . 'products/' . $product['image_name'] : null,
+        'image_name' => $photo,
         'release_date' => $product['release_date'],
-        'link_product' => $link 
+        'product_link' => $link 
     ];
 }
 

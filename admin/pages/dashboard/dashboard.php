@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/dashboard/dashboard.php
  * FUNGSI: Halaman dashboard admin dengan statistik dan grafik
@@ -37,7 +38,7 @@ try {
 
     // Ambil Data Chart
     $stmt_chart = $db->query("SELECT month, total_visits FROM mv_visitor_chart");
-    while($row = $stmt_chart->fetch(PDO::FETCH_ASSOC)) {
+    while ($row = $stmt_chart->fetch(PDO::FETCH_ASSOC)) {
         $chart_data[$row['month'] - 1] = $row['total_visits'];
     }
 
@@ -46,8 +47,7 @@ try {
     $stmt_country = $db->prepare($query_country);
     $stmt_country->execute();
     $country_stats = $stmt_country->fetchAll(PDO::FETCH_ASSOC);
-
-} catch(PDOException $e) {
+} catch (PDOException $e) {
     // Di lingkungan produksi, log error ini, jangan tampilkan ke user.
     // Error dataabase: $e->getMessage()
 }
@@ -83,7 +83,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
 <div class="page-content">
     <section class="row">
         <div class="col-12 col-lg-12">
-            
+
             <div class="row">
                 <div class="col-6 col-lg-3 col-md-6">
                     <div class="card">
@@ -157,7 +157,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
                 </div>
             </div>
-            
+
             <div class="row">
                 <div class="col-6 col-lg-3 col-md-6">
                     <div class="card">
@@ -190,7 +190,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-6 col-lg-3 col-md-6">
                     <div class="card">
                         <div class="card-body px-4 py-4-5">
@@ -206,7 +206,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-6 col-lg-3 col-md-6">
                     <div class="card">
                         <div class="card-body px-4 py-4-5">
@@ -258,7 +258,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         </div>
                         <div class="card-body p-0">
                             <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
-                                <table class="table table-striped mb-0">
+                                <table class="table table-striped table-bordered mb-0">
                                     <thead>
                                         <tr>
                                             <th class="ps-4">Negara</th>
@@ -267,22 +267,24 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     </thead>
                                     <tbody>
                                         <?php if (empty($country_stats)): ?>
-                                            <tr><td colspan="2" class="text-center py-3 text-muted">Belum ada data.</td></tr>
+                                            <tr>
+                                                <td colspan="2" class="text-center py-3 text-muted">Belum ada data.</td>
+                                            </tr>
                                         <?php else: ?>
                                             <?php foreach ($country_stats as $row): ?>
-                                            <tr>
-                                                <td class="ps-4">
-                                                    <div class="d-flex align-items-center">
-                                                        <i class="fas fa-globe me-2 text-secondary"></i>
-                                                        <span class="text-truncate" style="max-width: 150px;">
-                                                            <?php echo htmlspecialchars($row['country']); ?>
-                                                        </span>
-                                                    </div>
-                                                </td>
-                                                <td class="text-end pe-4 fw-bold">
-                                                    <?php echo number_format($row['total']); ?>
-                                                </td>
-                                            </tr>
+                                                <tr>
+                                                    <td class="ps-4">
+                                                        <div class="d-flex align-items-center">
+                                                            <i class="fas fa-globe me-2 text-secondary"></i>
+                                                            <span class="text-truncate" style="max-width: 150px;">
+                                                                <?php echo htmlspecialchars($row['country']); ?>
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-end pe-4 fw-bold">
+                                                        <?php echo number_format($row['total']); ?>
+                                                    </td>
+                                                </tr>
                                             <?php endforeach; ?>
                                         <?php endif; ?>
                                     </tbody>
@@ -292,7 +294,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
                 </div>
             </div>
-            
+
         </div>
     </section>
 </div>
@@ -303,10 +305,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
 // -----------------------------------------------------------------
 // $additional_js didefinisikan di sini. Semua tag <script> harus ada di sini.
 $additional_js = "
-    <script src=\"". BASE_URL ."assets/mazer/extensions/apexcharts/apexcharts.min.js\"></script>
+    <script src=\"" . BASE_URL . "assets/mazer/extensions/apexcharts/apexcharts.min.js\"></script>
     <script>
         // Data dari PHP
-        var chartData = ". json_encode(array_values($chart_data)) .";
+        var chartData = " . json_encode(array_values($chart_data)) . ";
         
         var optionsProfileVisit = {
             annotations: {
