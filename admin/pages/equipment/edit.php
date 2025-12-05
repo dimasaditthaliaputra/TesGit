@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/edit.php
  * FUNGSI: Halaman form untuk mengedit staff
@@ -49,7 +50,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Edit Hardware</h5>
             </div>
@@ -59,13 +60,13 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="equipment_name" class="form-label">Nama Hardware <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="equipment_name" 
-                                       name="equipment_name" 
-                                       value="<?php echo htmlspecialchars($hardware['equipment_name']); ?>"
-                                       required
-                                       placeholder="Masukkan nama hardware">
+                                <input type="text"
+                                    class="form-control"
+                                    id="equipment_name"
+                                    name="equipment_name"
+                                    value="<?php echo htmlspecialchars($hardware['equipment_name']); ?>"
+                                    required
+                                    placeholder="Masukkan nama hardware">
                             </div>
                             <div class="mb-3">
                                 <label for="manufacture_year" class="form-label">Tahun Pembuatan</label>
@@ -75,47 +76,47 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
 
                     <div class="mb-3">
-                            <label for="condition" class="form-label">Kondisi</label>
-                            <select class="form-select" id="condition" name="condition">
-                                <?php 
-                                $conditions = ['Baik', 'Rusak Ringan', 'Rusak Berat', 'Dalam Perbaikan'];
-                                foreach($conditions as $cond) {
-                                    $selected = ($hardware['condition'] == $cond) ? 'selected' : '';
-                                    echo "<option value='$cond' $selected>$cond</option>";
-                                }
-                                ?>
-                            </select>
-                        </div>
+                        <label for="condition" class="form-label">Kondisi</label>
+                        <select class="form-select" id="condition" name="condition">
+                            <?php
+                            $conditions = ['Baik', 'Rusak Ringan', 'Rusak Berat', 'Dalam Perbaikan'];
+                            foreach ($conditions as $cond) {
+                                $selected = ($hardware['condition'] == $cond) ? 'selected' : '';
+                                echo "<option value='$cond' $selected>$cond</option>";
+                            }
+                            ?>
+                        </select>
+                    </div>
 
                     <div class="mb-3">
                         <label for="image_name" class="form-label">Gambar Hardware</label>
-                        
+
                         <?php if ($hardware['image_name']): ?>
-                        <div class="mb-2">
-                            <img src="<?php echo UPLOAD_URL . 'hardware/' . $hardware['image_name']; ?>" 
-                                 alt="Current Photo" 
-                                 class="img-thumbnail"
-                                 style="max-width: 200px;">
-                            <p class="text-muted small mt-1">Gambar saat ini</p>
-                        </div>
+                            <div class="mb-2">
+                                <img src="<?php echo UPLOAD_URL . 'hardware/' . $hardware['image_name']; ?>"
+                                    alt="Current Photo"
+                                    class="img-thumbnail"
+                                    style="max-width: 200px;">
+                                <p class="text-muted small mt-1">Gambar saat ini</p>
+                            </div>
                         <?php endif; ?>
-                        
-                        <input type="file" 
-                               class="form-control" 
-                               id="image_name" 
-                               name="image_name" 
-                               accept="image/jpeg,image/png,image/jpg">
+
+                        <input type="file"
+                            class="form-control"
+                            id="image_name"
+                            name="image_name"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah gambar.</small>
                     </div>
 
                     <div class="mb-3">
                         <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
-                        <textarea class="form-control" 
-                                  id="description" 
-                                  name="description" 
-                                  rows="5" 
-                                  required
-                                  placeholder="Tuliskan description singkat shardware"><?php echo htmlspecialchars($hardware['description']); ?></textarea>
+                        <textarea class="form-control"
+                            id="description"
+                            name="description"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan description singkat shardware"><?php echo htmlspecialchars($hardware['description']); ?></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">

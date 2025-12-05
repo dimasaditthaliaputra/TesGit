@@ -131,7 +131,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="tab-content mt-3" id="staffTabContent">
 
             <div class="tab-pane fade show active" id="profile" role="tabpanel">
-                <div class="card">
+                <div class="card border">
                     <div class="card-body">
                         <form action="" method="POST" enctype="multipart/form-data">
                             <div class="row">
@@ -181,7 +181,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
 
             <div class="tab-pane fade" id="cert" role="tabpanel">
-                <div class="card">
+                <div class="card border">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="card-title mb-0">Daftar Sertifikasi</h5>
                         <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addCertModal">
@@ -196,7 +196,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                         <th>Nama Sertifikat</th>
                                         <th>Penerbit (Issuer)</th>
                                         <th>Tahun</th>
-                                        <th>Aksi</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -227,7 +227,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
 
             <div class="tab-pane fade" id="course" role="tabpanel">
-                <div class="card">
+                <div class="card border">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="card-title mb-0">Daftar Course</h5>
                         <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addCourseModal">
@@ -241,7 +241,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     <tr>
                                         <th>Nama Pembelaran</th>
                                         <th>Semester</th>
-                                        <th>Aksi</th>
+                                        <th>Action</th>
                                 </thead>
                                 <tbody>
                                     <?php while ($row = $courses->fetch(PDO::FETCH_ASSOC)): ?>
@@ -270,7 +270,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
 
             <div class="tab-pane fade" id="education" role="tabpanel">
-                <div class="card">
+                <div class="card border">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="card-title mb-0">Daftar Pendidikan</h5>
                         <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addEducationModal">
@@ -318,7 +318,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
 
             <div class="tab-pane fade" id="publication" role="tabpanel">
-                <div class="card">
+                <div class="card border">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="card-title mb-0">Daftar Publikasi</h5>
                         <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addPublicationModal">
@@ -364,7 +364,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
 
             <div class="tab-pane fade" id="sosmed" role="tabpanel">
-                <div class="card">
+                <div class="card border">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h5 class="card-title mb-0">Daftar Sosial Media</h5>
                         <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addSosmedModal">
@@ -406,7 +406,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
 
             <div class="tab-pane fade" id="pilar" role="tabpanel">
-                <div class="card">
+                <div class="card border">
                     <div class="card-header">
                         <h5 class="card-title mb-0">Pilar Keilmuan Staff</h5>
                     </div>

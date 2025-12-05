@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/create.php
  * FUNGSI: Halaman form untuk menambah staff baru
@@ -38,7 +39,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Tambah Staff</h5>
             </div>
@@ -48,24 +49,24 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="name" class="form-label">Nama Staff <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="name" 
-                                       name="name" 
-                                       required
-                                       placeholder="Masukkan nama staff">
+                                <input type="text"
+                                    class="form-control"
+                                    id="name"
+                                    name="name"
+                                    required
+                                    placeholder="Masukkan nama staff">
                             </div>
                         </div>
-                        
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="position" class="form-label">Jabatan <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="position" 
-                                       name="position" 
-                                       required
-                                       placeholder="Contoh: Kepala Lab, Dosen, Peneliti">
+                                <input type="text"
+                                    class="form-control"
+                                    id="position"
+                                    name="position"
+                                    required
+                                    placeholder="Contoh: Kepala Lab, Dosen, Peneliti">
                             </div>
                         </div>
                     </div>
@@ -74,56 +75,56 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="nip" class="form-label">NIP <span class="text-danger">*</span></label>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="nip" 
-                                       name="name" 
-                                       required
-                                       placeholder="Masukkan NIP staff">
+                                <input type="number"
+                                    class="form-control"
+                                    id="nip"
+                                    name="name"
+                                    required
+                                    placeholder="Masukkan NIP staff">
                             </div>
                         </div>
-                        
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="nidn" class="form-label">NIDN <span class="text-danger">*</span></label>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="nidn" 
-                                       name="nidn" 
-                                       required
-                                       placeholder="Masukkan NIDN staff">
+                                <input type="number"
+                                    class="form-control"
+                                    id="nidn"
+                                    name="nidn"
+                                    required
+                                    placeholder="Masukkan NIDN staff">
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="email" 
-                                       name="email" 
-                                       required
-                                       placeholder="Masukkan Email staff">
-                            </div>
+                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                        <input type="text"
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            required
+                            placeholder="Masukkan Email staff">
+                    </div>
 
                     <div class="mb-3">
                         <label for="profile_image" class="form-label">Foto Staff</label>
-                        <input type="file" 
-                               class="form-control" 
-                               id="profile_image" 
-                               name="profile_image" 
-                               accept="image/jpeg,image/png,image/jpg">
+                        <input type="file"
+                            class="form-control"
+                            id="profile_image"
+                            name="profile_image"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
                     </div>
 
                     <div class="mb-3">
                         <label for="bio" class="form-label">Bio <span class="text-danger">*</span></label>
-                        <textarea class="form-control" 
-                                  id="bio" 
-                                  name="bio" 
-                                  rows="5" 
-                                  required
-                                  placeholder="Tuliskan bio singkat staff"></textarea>
+                        <textarea class="form-control"
+                            id="bio"
+                            name="bio"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan bio singkat staff"></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">

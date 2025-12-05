@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/news/edit.php
  * FUNCTION: Form page to edit news
@@ -59,7 +60,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Edit News Form</h5>
             </div>
@@ -69,31 +70,29 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-12">
                             <div class="mb-3">
                                 <label for="title" class="form-label">News Title <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="title" 
-                                       name="title" 
-                                       value="<?php echo htmlspecialchars($news->title); ?>"
-                                       required
-                                       placeholder="Enter news title">
+                                <input type="text"
+                                    class="form-control"
+                                    id="title"
+                                    name="title"
+                                    value="<?php echo htmlspecialchars($news->title); ?>"
+                                    required
+                                    placeholder="Enter news title">
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
                         <div class="form-check form-switch">
-                            <?php 
+                            <?php
                             $isChecked = '';
-                            
+
                             if (isset($news->is_publish) && $news->is_publish == 1) {
                                 $isChecked = 'checked';
-                            } 
-                            
-                            elseif (isset($news->status) && ($news->status == 'Published' || $news->status == 1)) {
+                            } elseif (isset($news->status) && ($news->status == 'Published' || $news->status == 1)) {
                                 $isChecked = 'checked';
                             }
                             ?>
-                            
+
                             <input class="form-check-input" type="checkbox" id="is_publish" name="is_publish" value="1" <?php echo $isChecked; ?>>
                             <label class="form-check-label" for="is_publish">Publish This News?</label>
                         </div>
@@ -101,27 +100,27 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="form-group mb-3">
                         <label for="content" class="form-label">News Content</label>
-                        <textarea class="form-control" id="content" name="content" rows="3"><?php echo htmlspecialchars($news->content);?></textarea>
+                        <textarea class="form-control" id="content" name="content" rows="3"><?php echo htmlspecialchars($news->content); ?></textarea>
                     </div>
 
                     <div class="mb-3">
                         <label for="image_name" class="form-label">Main Image</label>
-                        
+
                         <?php if ($news->image_name): ?>
-                        <div class="mb-2">
-                            <img src="<?php echo UPLOAD_URL . 'news/' . $news->image_name; ?>" 
-                                 alt="Current Photo" 
-                                 class="img-thumbnail"
-                                 style="max-width: 200px;">
-                            <p class="text-muted small mt-1">Current image</p>
-                        </div>
+                            <div class="mb-2">
+                                <img src="<?php echo UPLOAD_URL . 'news/' . $news->image_name; ?>"
+                                    alt="Current Photo"
+                                    class="img-thumbnail"
+                                    style="max-width: 200px;">
+                                <p class="text-muted small mt-1">Current image</p>
+                            </div>
                         <?php endif; ?>
-                        
-                        <input type="file" 
-                               class="form-control" 
-                               id="image_name" 
-                               name="image_name" 
-                               accept="image/jpeg,image/png,image/jpg">
+
+                        <input type="file"
+                            class="form-control"
+                            id="image_name"
+                            name="image_name"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Leave empty if you don't want to change the image.</small>
                     </div>
 
@@ -148,14 +147,14 @@ ob_start();
 <script>
     $(document).ready(function() {
         console.log("Document ready, initializing Summernote...");
-        
+
         // Initialize Summernote
         try {
             $("#content").summernote({
                 height: 300,
                 placeholder: "Type something here...",
                 tabsize: 2,
-                
+
                 toolbar: [
                     ["style", ["style"]],
                     ["font", ["bold", "italic", "underline", "clear"]],
@@ -166,24 +165,24 @@ ob_start();
                     ["insert", ["link", "picture"]],
                     ["view", ["fullscreen", "codeview", "help"]]
                 ],
-                
+
                 fontSizes: ["8", "9", "10", "11", "12", "14", "16", "18", "20", "24", "28", "36", "48"],
-                
+
                 callbacks: {
                     onInit: function() {
                         console.log("✅ Summernote initialized successfully!");
                     }
                 }
             });
-            
-        } catch(err) {
+
+        } catch (err) {
             console.error("❌ Error initializing Summernote:", err);
         }
     });
 
     // Image preview validation
     const imageInput = document.getElementById("image_name");
-    if(imageInput){
+    if (imageInput) {
         imageInput.addEventListener("change", function(e) {
             const file = e.target.files[0];
             if (file) {

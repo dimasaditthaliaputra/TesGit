@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/partner/create.php
  * FUNGSI: Halaman form untuk menambah partner baru
@@ -38,7 +39,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Tambah Partner</h5>
             </div>
@@ -48,35 +49,35 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="nama_partner" class="form-label">Nama Partner <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="nama_partner" 
-                                       name="nama_partner" 
-                                       required
-                                       placeholder="Masukkan nama partner">
+                                <input type="text"
+                                    class="form-control"
+                                    id="nama_partner"
+                                    name="nama_partner"
+                                    required
+                                    placeholder="Masukkan nama partner">
                             </div>
                         </div>
-                        
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="link_partner" class="form-label">URL <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="link_partner" 
-                                       name="link_partner" 
-                                       required
-                                       placeholder="Contoh: https://example.com">
+                                <input type="text"
+                                    class="form-control"
+                                    id="link_partner"
+                                    name="link_partner"
+                                    required
+                                    placeholder="Contoh: https://example.com">
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
                         <label for="logo_partner" class="form-label">Logo Partner <span class="text-danger">*</span></label>
-                        <input type="file" 
-                               class="form-control" 
-                               id="logo_partner" 
-                               name="logo_partner" 
-                               accept="image/jpeg,image/png,image/jpg">
+                        <input type="file"
+                            class="form-control"
+                            id="logo_partner"
+                            name="logo_partner"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
                     </div>
 
