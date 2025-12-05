@@ -50,7 +50,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                 <th>Title</th>
                                 <th>Theme</th>
                                 <th>Description</th>
-                                <th>Date</th>
+                                <th width="10%" class="text-center">Image</th>
+                                <th>Last Update</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -99,6 +100,13 @@ ob_start();
                     data: "content_description",
                     orderable: false,
                     searchable: false
+                },
+                {
+                    data: "image_path",
+                    name: "image_path",
+                    orderable: false,
+                    searchable: false,
+                    className: "text-center"
                 },
                 {
                     data: "last_updated",

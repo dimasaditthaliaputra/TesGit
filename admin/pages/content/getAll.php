@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: admin/pages/facilities/getAll.php
- * FUNCTION: Get all facilities data for DataTables
+ * FILE: admin/pages/content/getAll.php
+ * FUNCTION: Get all content data for DataTables
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
@@ -11,19 +11,34 @@ $controller = new ContentController();
 
 $data = $controller->getAll();
 
-$facilitiesList = [];
-foreach ($data as $facility) {
-    $facilitiesList[] = [
-        'content_title' => $facility['content_title'],
-        'content_key' => $facility['content_key'],
-        'content_description' => substr(strip_tags($facility['content_description']), 0, 100) . '...',
-        'last_updated' => date('d F Y H:i', strtotime($facility['last_updated']))
+$contentList = [];
+foreach ($data as $content) {
+    if ($content['image_path'] && file_exists(UPLOAD_DIR . 'content/' . $content    ['image_path'])) {
+        $photo = '<img src="' . UPLOAD_URL . 'content/' . $content  ['image_path'] . '" 
+             alt="' . htmlspecialchars($content ['name']) . '" 
+             class="img-thumbnail"
+             style="width:60px;height:60px;object-fit:cover;">
+    ';
+    } else {
+        $photo = '
+        <div class="bg-secondary text-white d-flex align-items-center justify-content-center mx-auto" 
+             style="width:60px;height:60px;border-radius:4px;">
+            <i class="fas fa-user fa-2x"></i>
+        </div>
+    ';
+    }
+    $contentList[] = [
+        'content_title' => $content['content_title'],
+        'content_key' => $content['content_key'],
+        'content_description' => substr(strip_tags($content['content_description']), 0, 100) . '...',
+        'image_path' => $photo,
+        'last_updated' => date('d F Y H:i', strtotime($content['last_updated']))
     ];
 }
 
 header('Content-Type: application/json');
 
 echo json_encode([
-    'data' => $facilitiesList
+    'data' => $contentList
 ]);
 ?>
