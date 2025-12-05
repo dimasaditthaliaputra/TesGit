@@ -6,11 +6,9 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/RuanganController.php';
 
 $page_title = 'Room Data';
 $use_datatables = true;
-$controller = new RuanganController();
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
