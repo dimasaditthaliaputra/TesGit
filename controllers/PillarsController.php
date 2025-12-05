@@ -46,7 +46,7 @@ class PillarsController {
                 setFlashMessage('danger', 'Gagal menambahkan data pillars!');
             }
 
-            redirect('admin/pages/pllars/index.php');
+            redirect('admin/pages/pilars/index.php');
         }
     }
 

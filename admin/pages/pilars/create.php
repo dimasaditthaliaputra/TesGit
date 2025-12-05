@@ -89,8 +89,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </section>
 </div>
 
-<?php
-$additional_js = '
+<?php ob_start(); ?>
 <script>
     // Preview image before upload
     document.getElementById("icon_image").addEventListener("change", function(e) {
@@ -102,7 +101,7 @@ $additional_js = '
                 e.target.value = "";
                 return;
             }
-            
+
             // Check file type
             const validTypes = ["image/jpeg", "image/jpg", "image/png"];
             if (!validTypes.includes(file.type)) {
@@ -113,7 +112,7 @@ $additional_js = '
         }
     });
 </script>
-';
-
+<?php
+echo ob_get_clean();
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

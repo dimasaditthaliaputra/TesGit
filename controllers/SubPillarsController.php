@@ -9,7 +9,7 @@ require_once __DIR__ . '/../includes/database.php';
 require_once __DIR__ . '/../models/SubPilars.php';
 require_once __DIR__ . '/../helpers/functions.php';
 
-class SubPilarsController {
+class SubPillarsController {
     private $db;
     private $subpilars;
 
