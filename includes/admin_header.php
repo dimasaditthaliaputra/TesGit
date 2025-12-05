@@ -5,8 +5,7 @@ if (!isset($_SESSION['is_loggedin']) || $_SESSION['is_loggedin'] !== true) {
 }
 
 if ($_SESSION['role'] !== 'admin') {
-    setFlashMessage('danger', 'You are not allowed to access this page.');
-    header('Location: ' . BASE_URL . 'index.php');
+    header('Location: ' . PUBLIC_URL . '403.php');
     exit;
 }
 
