@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/create.php
  * FUNGSI: Halaman form untuk menambah staff baru
@@ -38,40 +39,40 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Tambah Pillars</h5>
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
-                            <div class="mb-3">
-                                <label for="title" class="form-label">Nama Pillars <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="title" 
-                                       name="title" 
-                                       required
-                                       placeholder="Masukkan nama pillars">
-                            </div>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Nama Pillars <span class="text-danger">*</span></label>
+                        <input type="text"
+                            class="form-control"
+                            id="title"
+                            name="title"
+                            required
+                            placeholder="Masukkan nama pillars">
+                    </div>
 
                     <div class="mb-3">
                         <label for="icon_image" class="form-label">Gambar Pillars</label>
-                        <input type="file" 
-                               class="form-control" 
-                               id="icon_image" 
-                               name="icon_image" 
-                               accept="image/jpeg,image/png,image/jpg">
+                        <input type="file"
+                            class="form-control"
+                            id="icon_image"
+                            name="icon_image"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
                     </div>
 
                     <div class="mb-3">
                         <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
-                        <textarea class="form-control" 
-                                  id="description" 
-                                  name="description" 
-                                  rows="5" 
-                                  required
-                                  placeholder="Tuliskan description singkat pillars"></textarea>
+                        <textarea class="form-control"
+                            id="description"
+                            name="description"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan description singkat pillars"></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">

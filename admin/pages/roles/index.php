@@ -31,7 +31,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
 
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
@@ -49,7 +49,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             <tr>
                                 <th width="5%">No</th>
                                 <th>Nama Role</th>
-                                <th width="15%">Aksi</th>
+                                <th width="15%">Action</th>
                             </tr>
                         </thead>
 

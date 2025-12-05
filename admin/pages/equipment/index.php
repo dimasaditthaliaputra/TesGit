@@ -1,16 +1,14 @@
 <?php
 
 /**
- * FILE: admin/pages/ruang/index.php
- * FUNCTION: Page to display list of rooms with DataTables
+ * FILE: admin/pages/equipment/index.php
+ * FUNCTION: Page to display equipment data
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/RuanganController.php';
 
-$page_title = 'Room Data';
+$page_title = 'Equipment Data';
 $use_datatables = true;
-$controller = new RuanganController();
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -19,14 +17,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Room Data</h3>
-                <p class="text-subtitle text-muted">Manage Lab InLET room data</p>
+                <h3>Equipment Data</h3>
+                <p class="text-subtitle text-muted">List of equipment data in Lab InLET</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Room</li>
+                        <li class="breadcrumb-item active" aria-current="page">Equipment</li>
                     </ol>
                 </nav>
             </div>
@@ -34,31 +32,30 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Room List</h5>
-                    <a href="<?php echo ADMIN_URL; ?>pages/ruang/create.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Add Room
+                    <h5 class="card-title">Equipment List</h5>
+                    <a href="<?php echo ADMIN_URL; ?>pages/equipment/create.php" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Equipment
                     </a>
                 </div>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped table-bordered" id="table-ruang">
+                    <table class="table table-striped table-bordered" id="table-equipment">
                         <thead>
                             <tr>
-                                <th width="5%">No</th>
-                                <th width="10%">Photo</th>
+                                <th width="5%" class="text-center">No</th>
+                                <th class="text-center">Image</th>
                                 <th>Name</th>
-                                <th>Location</th>
-                                <th>Capacity</th>
-                                <th>Status</th>
+                                <th>Description</th>
+                                <th>Year of Purchase</th>
+                                <th>Condition</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
-                        <tbody>
-                        </tbody>
+                        <tbody></tbody>
                     </table>
                 </div>
             </div>
@@ -72,84 +69,74 @@ ob_start();
 
 <script>
     $(document).ready(function() {
-        $("#table-ruang").DataTable({
+        $("#table-equipment").DataTable({
             "processing": true,
             "serverSide": false,
-            "ajax": "<?php echo ADMIN_URL . 'pages/ruang/getAll.php'; ?>",
+            "ajax": "<?php echo ADMIN_URL . 'pages/equipment/getAll.php'; ?>",
             "columns": [{
                     data: null,
                     name: "order",
                     orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
                 },
                 {
-                    data: "image_room",
+                    data: "photo",
+                    name: "photo",
+                    className: "text-center",
                     orderable: false,
                     searchable: false,
-                    render: function(data, type, row) {
-                        if (data) {
-                            return `<img src="${data}" alt="${row.room_name}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
-                        } else {
-                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
-                                        <i class="fas fa-door-open fa-2x"></i>
-                                    </div>`;
-                        }
-                    }
                 },
                 {
-                    data: "room_name",
-                    orderable: true,
+                    data: "equipment_name",
+                    name: "equipment_name",
+                    orderable: false,
                     searchable: true,
-                    render: function(data) {
+                    render: function(data, type, row) {
                         return `<strong>${data}</strong>`;
                     }
                 },
                 {
-                    data: "location",
-                    orderable: true,
+                    data: "description",
+                    name: "description",
+                    orderable: false,
                     searchable: true
                 },
                 {
-                    data: "capacity",
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: "is_accessible",
-                    orderable: true,
+                    data: "manufacture_year",
+                    name: "manufacture_year",
+                    orderable: false,
                     searchable: false,
-                    render: function(data) {
-                        let badgeClass = 'bg-secondary';
-                        let text = 'Unavailable';
-
-                        if (data) {
-                            badgeClass = 'bg-success';
-                            text = 'Available';
-                        }
-
-                        return `<span class="badge ${badgeClass}">${text}</span>`;
-                    }
+                    className: "text-center",
+                },
+                {
+                    data: "condition",
+                    name: "condition",
+                    orderable: false,
+                    searchable: false,
+                    className: "text-center",
                 },
                 {
                     data: null,
+                    name: "action",
                     orderable: false,
                     searchable: false,
                     className: "text-center",
                     render: function(data, type, row) {
                         return `
                             <div class="btn-group" role="group">
-                                <a href="<?php echo ADMIN_URL; ?>pages/ruang/edit.php?id=${row.id_room}" 
+                                <a href="<?php echo ADMIN_URL; ?>pages/equipment/edit.php?id=${row.id}" 
                                    class="btn btn-sm btn-warning" 
                                    title="Edit">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
-                                <a href="<?php echo ADMIN_URL; ?>pages/ruang/delete.php?id=${row.id_room}" 
+                                <a href="<?php echo ADMIN_URL; ?>pages/equipment/delete.php?id=${row.id}" 
                                    class="btn btn-sm btn-danger" 
                                    title="Delete"
-                                   onclick="return confirm('Are you sure you want to delete this room?')">
+                                   onclick="return confirm('Are you sure you want to delete this equipment?')">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
@@ -163,8 +150,8 @@ ob_start();
                 "info": "Showing _START_ to _END_ of _TOTAL_ entries",
                 "infoEmpty": "Showing 0 to 0 of 0 entries",
                 "infoFiltered": "(filtered from _MAX_ total entries)",
-                "zeroRecords": "No room data available",
-                "emptyTable": "No room data available",
+                "zeroRecords": "No news data available",
+                "emptyTable": "No news data available",
                 "paginate": {
                     "first": "First",
                     "last": "Last",
@@ -178,5 +165,6 @@ ob_start();
 
 <?php
 $additional_js = ob_get_clean();
+
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

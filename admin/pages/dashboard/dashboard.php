@@ -86,7 +86,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
             <div class="row">
                 <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-body px-4 py-4-5">
                             <div class="row">
                                 <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start">
@@ -104,7 +104,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
 
                 <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-body px-4 py-4-5">
                             <div class="row">
                                 <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start">
@@ -122,7 +122,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
 
                 <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-body px-4 py-4-5">
                             <div class="row">
                                 <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start">
@@ -140,7 +140,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
 
                 <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-body px-4 py-4-5">
                             <div class="row">
                                 <div class="col-md-4 col-lg-12 col-xl-12 col-xxl-5 d-flex justify-content-start">
@@ -160,7 +160,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
             <div class="row">
                 <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-body px-4 py-4-5">
                             <div class="row">
                                 <div class="col-md-4 d-flex justify-content-start">
@@ -176,7 +176,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
 
                 <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-body px-4 py-4-5">
                             <div class="row">
                                 <div class="col-md-4 d-flex justify-content-start">
@@ -192,7 +192,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
 
                 <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-body px-4 py-4-5">
                             <div class="row">
                                 <div class="col-md-4 d-flex justify-content-start">
@@ -208,7 +208,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
 
                 <div class="col-6 col-lg-3 col-md-6">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-body px-4 py-4-5">
                             <div class="row">
                                 <div class="col-md-4 d-flex justify-content-start">
@@ -226,7 +226,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
             <div class="row">
                 <div class="col-12 col-lg-8">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-header">
                             <h4>Statistik Pengunjung Website (<?php echo date('Y'); ?>)</h4>
                         </div>
@@ -252,7 +252,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 </div>
 
                 <div class="col-12 col-lg-4">
-                    <div class="card">
+                    <div class="card border">
                         <div class="card-header">
                             <h4>Pengunjung per Negara</h4>
                         </div>

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/member/edit.php
  * FUNGSI: Halaman form untuk mengedit member
@@ -49,7 +50,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Edit Member</h5>
             </div>
@@ -59,88 +60,88 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="name" class="form-label">Nama Member <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="name" 
-                                       name="name" 
-                                       value="<?php echo htmlspecialchars($member['name']); ?>"
-                                       required
-                                       placeholder="Masukkan nama member">
+                                <input type="text"
+                                    class="form-control"
+                                    id="name"
+                                    name="name"
+                                    value="<?php echo htmlspecialchars($member['name']); ?>"
+                                    required
+                                    placeholder="Masukkan nama member">
                             </div>
                             <div class="mb-3">
                                 <label for="status" class="form-label">Status Member <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="status" 
-                                       name="status" 
-                                       value="<?php echo htmlspecialchars($member['status']); ?>"
-                                       required
-                                       placeholder="Masukkan status member">
+                                <input type="text"
+                                    class="form-control"
+                                    id="status"
+                                    name="status"
+                                    value="<?php echo htmlspecialchars($member['status']); ?>"
+                                    required
+                                    placeholder="Masukkan status member">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="email" 
-                                       name="email" 
-                                       value="<?php echo htmlspecialchars($member['email']); ?>"
-                                       required
-                                       placeholder="Masukkan email member">
+                                <input type="text"
+                                    class="form-control"
+                                    id="email"
+                                    name="email"
+                                    value="<?php echo htmlspecialchars($member['email']); ?>"
+                                    required
+                                    placeholder="Masukkan email member">
                             </div>
                             <div class="mb-3">
                                 <label for="phone" class="form-label">Nomor Ponsel <span class="text-danger">*</span></label>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="phone" 
-                                       name="phone" 
-                                       value="<?php echo htmlspecialchars($member['phone']); ?>"
-                                       required
-                                       placeholder="Masukkan nomor ponsel member">
+                                <input type="number"
+                                    class="form-control"
+                                    id="phone"
+                                    name="phone"
+                                    value="<?php echo htmlspecialchars($member['phone']); ?>"
+                                    required
+                                    placeholder="Masukkan nomor ponsel member">
                             </div>
                         </div>
 
-                            <div class="mb-3">
-                                <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="status" 
-                                       name="status" 
-                                       value="<?php echo htmlspecialchars($member['status']); ?>"
-                                       required
-                                       placeholder="Masukkan status member">
-                            </div>
-                            <div class="mb-3">
-                                <label for="join_date" class="form-label">Tanggal Bergabung Member <span class="text-danger">*</span></label>
-                                <input type="date" 
-                                       class="form-control" 
-                                       id="join_date" 
-                                       name="join_date" 
-                                       value="<?php echo htmlspecialchars($member['join_date']); ?>">
-                            </div>
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                            <input type="text"
+                                class="form-control"
+                                id="status"
+                                name="status"
+                                value="<?php echo htmlspecialchars($member['status']); ?>"
+                                required
+                                placeholder="Masukkan status member">
+                        </div>
+                        <div class="mb-3">
+                            <label for="join_date" class="form-label">Tanggal Bergabung Member <span class="text-danger">*</span></label>
+                            <input type="date"
+                                class="form-control"
+                                id="join_date"
+                                name="join_date"
+                                value="<?php echo htmlspecialchars($member['join_date']); ?>">
+                        </div>
 
                     </div>
 
                     <div class="mb-3">
                         <label for="profile_image" class="form-label">Gambar Member</label>
-                        
+
                         <?php if ($member['profile_image']): ?>
-                        <div class="mb-2">
-                            <img src="<?php echo UPLOAD_URL . 'member/' . $member['profile_image']; ?>" 
-                                 alt="Current Photo" 
-                                 class="img-thumbnail"
-                                 style="max-width: 200px;">
-                            <p class="text-muted small mt-1">Gambar saat ini</p>
-                        </div>
+                            <div class="mb-2">
+                                <img src="<?php echo UPLOAD_URL . 'member/' . $member['profile_image']; ?>"
+                                    alt="Current Photo"
+                                    class="img-thumbnail"
+                                    style="max-width: 200px;">
+                                <p class="text-muted small mt-1">Gambar saat ini</p>
+                            </div>
                         <?php endif; ?>
-                        
-                        <input type="file" 
-                               class="form-control" 
-                               id="profile_image" 
-                               name="profile_image" 
-                               accept="image/jpeg,image/png,image/jpg">
+
+                        <input type="file"
+                            class="form-control"
+                            id="profile_image"
+                            name="profile_image"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah foto.</small>
                     </div>
 

@@ -34,7 +34,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
                     <h5 class="card-title">Facilities List</h5>
@@ -48,11 +48,11 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <table class="table table-striped table-bordered" id="table-facility">
                         <thead>
                             <tr>
-                                <th width="5%">No</th>
+                                <th width="5%" class="text-center">No</th>
                                 <th width="10%">Image</th>
                                 <th>Name</th>
                                 <th>Description</th>
-                                <th>Quantity</th>
+                                <th class="text-center">Quantity</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -74,12 +74,14 @@ ob_start();
         $("#table-facility").DataTable({
             "processing": true,
             "serverSide": false,
+            "autoWidth": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/facilities/getAll.php'; ?>",
             "columns": [{
                     data: null,
                     name: "order",
                     orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
@@ -88,15 +90,6 @@ ob_start();
                     data: "image_facility",
                     orderable: false,
                     searchable: false,
-                    render: function(data, type, row) {
-                        if (data) {
-                            return `<img src="${data}" alt="${row.facility_name}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
-                        } else {
-                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
-                                        <i class="fas fa-cog fa-2x"></i>
-                                    </div>`;
-                        }
-                    }
                 },
                 {
                     data: "facility_name",
@@ -109,12 +102,13 @@ ob_start();
                 {
                     data: "description",
                     orderable: false,
-                    searchable: true
+                    searchable: false
                 },
                 {
                     data: "quantity",
                     orderable: true,
-                    searchable: true
+                    searchable: false,
+                    className: "text-center"
                 },
                 {
                     data: null,

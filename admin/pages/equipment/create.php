@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/create.php
  * FUNGSI: Halaman form untuk menambah staff baru
@@ -38,7 +39,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Tambah Hardware</h5>
             </div>
@@ -48,12 +49,12 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="equipment_name" class="form-label">Nama Hardware <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="equipment_name" 
-                                       name="equipment_name" 
-                                       required
-                                       placeholder="Masukkan nama harware">
+                                <input type="text"
+                                    class="form-control"
+                                    id="equipment_name"
+                                    name="equipment_name"
+                                    required
+                                    placeholder="Masukkan nama harware">
                             </div>
                             <div class="mb-3">
                                 <label for="manufacture_year" class="form-label">Tahun Pembuatan</label>
@@ -63,35 +64,35 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
 
                     <div class="mb-3">
-                            <label for="condition" class="form-label">Kondisi</label>
-                            <select class="form-select" id="condition" name="condition">
-                                <option value="Baik">Baik</option>
-                                <option value="Rusak Ringan">Rusak Ringan</option>
-                                <option value="Rusak Berat">Rusak Berat</option>
-                                <option value="Dalam Perbaikan">Dalam Perbaikan</option>
-                            </select>
-                        </div>
+                        <label for="condition" class="form-label">Kondisi</label>
+                        <select class="form-select" id="condition" name="condition">
+                            <option value="Baik">Baik</option>
+                            <option value="Rusak Ringan">Rusak Ringan</option>
+                            <option value="Rusak Berat">Rusak Berat</option>
+                            <option value="Dalam Perbaikan">Dalam Perbaikan</option>
+                        </select>
+                    </div>
 
                     <div class="mb-3">
                         <label for="image_name" class="form-label">Gambar Hardware</label>
-                        <input type="file" 
-                               class="form-control" 
-                               id="image_name" 
-                               name="image_name" 
-                               accept="image/jpeg,image/png,image/jpg">
+                        <input type="file"
+                            class="form-control"
+                            id="image_name"
+                            name="image_name"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
                     </div>
 
-                    
+
 
                     <div class="mb-3">
                         <label for="description" class="form-label">Bio <span class="text-danger">*</span></label>
-                        <textarea class="form-control" 
-                                  id="description" 
-                                  name="description" 
-                                  rows="5" 
-                                  required
-                                  placeholder="Tuliskan description singkat staff"></textarea>
+                        <textarea class="form-control"
+                            id="description"
+                            name="description"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan description singkat staff"></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">

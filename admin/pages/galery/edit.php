@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/galery/edit.php
  * FUNGSI: Halaman form untuk mengedit galery
@@ -49,7 +50,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Edit Galery</h5>
             </div>
@@ -59,26 +60,26 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="title" class="form-label">Nama Galery <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="title" 
-                                       name="title" 
-                                       value="<?php echo htmlspecialchars($galery['title']); ?>"
-                                       required
-                                       placeholder="Masukkan nama galery">
+                                <input type="text"
+                                    class="form-control"
+                                    id="title"
+                                    name="title"
+                                    value="<?php echo htmlspecialchars($galery['title']); ?>"
+                                    required
+                                    placeholder="Masukkan nama galery">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="upload_date" class="form-label">Tanggal Posting <span class="text-danger">*</span></label>
-                                <input type="date" 
-                                       class="form-control" 
-                                       id="upload_date" 
-                                       name="upload_date" 
-                                       value="<?php echo htmlspecialchars($galery['upload_date']); ?>"
-                                       required
-                                       placeholder="Masukkan tanggal Rilis galery">
+                                <input type="date"
+                                    class="form-control"
+                                    id="upload_date"
+                                    name="upload_date"
+                                    value="<?php echo htmlspecialchars($galery['upload_date']); ?>"
+                                    required
+                                    placeholder="Masukkan tanggal Rilis galery">
                             </div>
                         </div>
 
@@ -86,44 +87,44 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="mb-3">
                         <label for="media_type" class="form-label">Gambar</label>
-                        
+
                         <?php if ($galery['media_type']): ?>
-                        <div class="mb-2">
-                            <img src="<?php echo UPLOAD_URL . 'galery/' . $galery['media_type']; ?>" 
-                                 alt="Current Photo" 
-                                 class="img-thumbnail"
-                                 style="max-width: 200px;">
-                            <p class="text-muted small mt-1">Gambar saat ini</p>
-                        </div>
+                            <div class="mb-2">
+                                <img src="<?php echo UPLOAD_URL . 'galery/' . $galery['media_type']; ?>"
+                                    alt="Current Photo"
+                                    class="img-thumbnail"
+                                    style="max-width: 200px;">
+                                <p class="text-muted small mt-1">Gambar saat ini</p>
+                            </div>
                         <?php endif; ?>
-                        
-                        <input type="file" 
-                               class="form-control" 
-                               id="media_type" 
-                               name="media_type" 
-                               accept="image/jpeg,image/png,image/jpg">
+
+                        <input type="file"
+                            class="form-control"
+                            id="media_type"
+                            name="media_type"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah foto.</small>
                     </div>
 
                     <div class="mb-3">
-                                <label for="media_name" class="form-label">Tema Galery <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="media_name" 
-                                       name="media_name" 
-                                       value="<?php echo htmlspecialchars($galery['title']); ?>"
-                                       required
-                                       placeholder="Masukkan tema galery">
-                            </div>
+                        <label for="media_name" class="form-label">Tema Galery <span class="text-danger">*</span></label>
+                        <input type="text"
+                            class="form-control"
+                            id="media_name"
+                            name="media_name"
+                            value="<?php echo htmlspecialchars($galery['title']); ?>"
+                            required
+                            placeholder="Masukkan tema galery">
+                    </div>
 
                     <div class="mb-3">
-                    <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
-                    <textarea class="form-control" 
-                                id="description" 
-                                name="description" 
-                                rows="5" 
-                                required
-                                placeholder="Tuliskan description singkat product"></textarea>
+                        <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
+                        <textarea class="form-control"
+                            id="description"
+                            name="description"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan description singkat product"></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">

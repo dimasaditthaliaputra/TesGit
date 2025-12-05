@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/content/edit.php
  * FUNGSI: Halaman form untuk mengedit content
@@ -49,54 +50,54 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Edit Content</h5>
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
                     <div class="row">
-                            <div class="mb-3">
-                                <label for="content_title" class="form-label">Judul Content <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="content_title" 
-                                       name="content_title" 
-                                       value="<?php echo htmlspecialchars($content['content_title']); ?>"
-                                       required
-                                       placeholder="Masukkan judul content">
-                            </div>
-                            <div class="mb-3">
-                                <label for="content_key" class="form-label">Tema Content <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="content_key" 
-                                       name="content_key" 
-                                       value="<?php echo htmlspecialchars($content['content_title']); ?>"
-                                       required
-                                       placeholder="Masukkan tema content">
-                            </div>
-                            <div class="mb-3">
-                                <label for="last_updated" class="form-label">Terakhir Update <span class="text-danger">*</span></label>
-                                <input type="date" 
-                                       class="form-control" 
-                                       id="last_updated" 
-                                       name="last_updated" 
-                                       value="<?php echo htmlspecialchars($content['last_updated']); ?>"
-                                       required
-                                       placeholder="Masukkan tanggal Rilis content">
-                            </div>
+                        <div class="mb-3">
+                            <label for="content_title" class="form-label">Judul Content <span class="text-danger">*</span></label>
+                            <input type="text"
+                                class="form-control"
+                                id="content_title"
+                                name="content_title"
+                                value="<?php echo htmlspecialchars($content['content_title']); ?>"
+                                required
+                                placeholder="Masukkan judul content">
+                        </div>
+                        <div class="mb-3">
+                            <label for="content_key" class="form-label">Tema Content <span class="text-danger">*</span></label>
+                            <input type="text"
+                                class="form-control"
+                                id="content_key"
+                                name="content_key"
+                                value="<?php echo htmlspecialchars($content['content_title']); ?>"
+                                required
+                                placeholder="Masukkan tema content">
+                        </div>
+                        <div class="mb-3">
+                            <label for="last_updated" class="form-label">Terakhir Update <span class="text-danger">*</span></label>
+                            <input type="date"
+                                class="form-control"
+                                id="last_updated"
+                                name="last_updated"
+                                value="<?php echo htmlspecialchars($content['last_updated']); ?>"
+                                required
+                                placeholder="Masukkan tanggal Rilis content">
+                        </div>
 
                     </div>
 
                     <div class="mb-3">
-                    <label for="content_description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
-                    <textarea class="form-control" 
-                                id="content_description" 
-                                name="content_description" 
-                                rows="5" 
-                                required
-                                placeholder="Tuliskan deskripsi content"></textarea>
+                        <label for="content_description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
+                        <textarea class="form-control"
+                            id="content_description"
+                            name="content_description"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan deskripsi content"></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">
