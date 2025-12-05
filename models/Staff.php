@@ -56,7 +56,7 @@ class Staff {
 
     // READ ALL
     public function readAll() {
-        $query = "SELECT * FROM {$this->table} ORDER BY position ASC";
+        $query = "SELECT * FROM fn_get_all_staff()";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;

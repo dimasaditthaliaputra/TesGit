@@ -50,7 +50,7 @@ class Content {
 
     // Read all
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY id_content DESC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY last_updated DESC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;

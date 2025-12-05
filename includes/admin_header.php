@@ -3,10 +3,6 @@ if (!isset($_SESSION['is_loggedin']) || $_SESSION['is_loggedin'] !== true) {
     header('Location: ' . ADMIN_URL . 'pages/auth/login.php');
     exit;
 }
-/**
- * FILE: includes/admin_header.php
- * FUNGSI: Header template untuk halaman admin dengan Mazer template
- */
 
 require_once __DIR__ . '/../helpers/functions.php';
 // Get flash message
@@ -94,7 +90,32 @@ $flash = getFlashMessage();
                             </a>
                         </li>
 
-                        <li class="sidebar-item has-sub">
+                        <?php
+                        // Array keyword untuk Content Management
+                        $content_keywords = [
+                            'staff',
+                            'news',
+                            'hardware', 'equipment', // Handle both naming conventions
+                            'products',
+                            'partners', 'partner',
+                            'pilars',
+                            'project',
+                            'member',
+                            'content',
+                            'galery',
+                            'facilities',
+                            'ruangan', 'room'
+                        ];
+
+                        $is_content_active = '';
+                        foreach ($content_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_content_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
+                        <li class="sidebar-item has-sub <?php echo $is_content_active; ?>">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi-database"></i>
                                 <span>Content Management</span>
@@ -113,7 +134,7 @@ $flash = getFlashMessage();
                                     </a>
                                 </li>
 
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'hardware') !== false) ? 'active' : ''; ?>">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'hardware') !== false || strpos($_SERVER['PHP_SELF'], 'equipment') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/equipment/index.php" class="submenu-link">
                                         <span>Equipment</span>
                                     </a>
@@ -125,7 +146,7 @@ $flash = getFlashMessage();
                                     </a>
                                 </li>
 
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'partners') !== false) ? 'active' : ''; ?>">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'partners') !== false || strpos($_SERVER['PHP_SELF'], 'partner') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/partner/index.php" class="submenu-link">
                                         <span>Partners</span>
                                     </a>
@@ -167,14 +188,31 @@ $flash = getFlashMessage();
                                     </a>
                                 </li>
 
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'ruangan') !== false) ? 'active' : ''; ?>">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'ruangan') !== false || strpos($_SERVER['PHP_SELF'], 'room') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/room/index.php" class="submenu-link">
                                         <span>Room</span>
                                     </a>
                                 </li>
                             </ul>
                         </li>
-                        <li class="sidebar-item has-sub">
+
+                        <!-- TRANSACTIONAL DATA -->
+                        <?php
+                        // Array keyword untuk Transactional Data
+                        $transactional_keywords = [
+                            'contact',
+                            'booking',
+                        ];
+
+                        $is_trans_active = '';
+                        foreach ($transactional_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_trans_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
+                        <li class="sidebar-item has-sub <?php echo $is_trans_active; ?>">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi bi-building"></i>
                                 <span>Transactional Data</span>
@@ -204,16 +242,38 @@ $flash = getFlashMessage();
 
                         <li class="sidebar-title">Configuration</li>
 
-                        <li class="sidebar-item has-sub">
+                        <!-- USER MANAGEMENT -->
+                        <?php
+                        // Array keyword untuk User Management
+                        $user_keywords = [
+                            'roles',
+                            'users',
+                        ];
+
+                        $is_user_active = '';
+                        foreach ($user_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_user_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
+                        <li class="sidebar-item has-sub <?php echo $is_user_active; ?>">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi bi-gear"></i>
                                 <span>User Management</span>
                             </a>
                             <ul class="submenu">
 
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'staff') !== false) ? 'active' : ''; ?>">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'roles') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/roles/index.php" class="submenu-link">
                                         <span>Roles</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'users') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/users/index.php" class="submenu-link">
+                                        <span>Users</span>
                                     </a>
                                 </li>
                             </ul>
