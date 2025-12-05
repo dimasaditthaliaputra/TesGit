@@ -158,30 +158,48 @@
 </section>
 
 <!-- Collaboration Section - Using foreach to fetch partners from database -->
-<section class="collaboration-section py-5">
+<section class="collaboration-section py-5 bg-white">
     <div class="container text-center">
-        <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-handshake"></i> &nbsp;Partnerships</button>
+        <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-handshake"></i>  Partnerships</button>
         <h1 style="font-size: 48px" class="fw-medium mb-2">Powered by Collaboration</h1>
         <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Designed for Impact</h1>
         <p class="text-muted mb-5">Building partnerships with leading institutions worldwide</p>
-        <div class="row g-4 mb-5">
+        
+        <div class="row g-4 justify-content-center">
             <?php
             try {
-                $sql = "SELECT id, partner_name, partner_logo FROM partner ORDER BY id";
+                $sql = "SELECT id, partner_name, partner_logo, url FROM partner ORDER BY id";
                 $stmt = $db->prepare($sql);
                 $stmt->execute();
                 $partners = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 foreach ($partners as $partner) {
-                    echo '<div class="col-md-3">
-                        <div class="collaboration-card bg-primary text-white p-4 rounded shadow">
-                            <span class="display-6 mb-3 d-block">🏫</span>
-                            <h6>' . htmlspecialchars($partner['partner_name']) . '</h6>
-                        </div>
-                    </div>';
+                    $img_src = !empty($partner['partner_logo']) 
+                        ? BASE_URL . 'uploads/partner/' . htmlspecialchars($partner['partner_logo']) 
+                        : ''; 
+
+                    $link = !empty($partner['url']) ? htmlspecialchars($partner['url']) : '#';
+                    
+                    echo '<div class="col-6 col-md-3 d-flex">';
+                        echo '<a href="' . $link . '" target="_blank" class="collaboration-card w-100 text-decoration-none">';
+                            
+                            // 1. Tampilkan Logo (Jika ada)
+                            echo '<div class="partner-logo-wrapper mb-3">'; // Kasih jarak bawah (mb-3)
+                            if ($img_src) {
+                                echo '<img src="' . $img_src . '" alt="' . htmlspecialchars($partner['partner_name']) . '" class="img-fluid partner-logo">';
+                            } else {
+                                echo '<span class="display-6 d-block">🏫</span>';
+                            }
+                            echo '</div>';
+
+                            // 2. Tampilkan Nama (SELALU MUNCUL)
+                            echo '<h6 class="partner-name">' . htmlspecialchars($partner['partner_name']) . '</h6>';
+
+                        echo '</a>';
+                    echo '</div>';
                 }
             } catch (PDOException $e) {
-                echo '<div class="alert alert-danger">Error loading partners: ' . htmlspecialchars($e->getMessage()) . '</div>';
+                echo '<div class="col-12"><div class="alert alert-danger">Error: ' . htmlspecialchars($e->getMessage()) . '</div></div>';
             }
             ?>
         </div>
@@ -236,58 +254,67 @@
 </section>
 
 <!-- Team Section - Using foreach to fetch staff from database -->
-<section id="team" class="team-section py-5">
+<section id="team" class="team-section py-5 bg-white">
     <div class="container">
         <div class="text-center mb-5">
-            <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-people-fill"></i> &nbsp;Meet Our Team</button>
+            <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-people-fill"></i>  Meet Our Team</button>
             <h1 style="font-size: 48px" class="fw-medium mb-2">Our Team</h1>
             <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Researchers & Educators</h1>
             <p class="text-muted mb-5">Meet the talented researchers who drive our research and innovation</p>
         </div>
-        <div class="row g-4">
-            <?php
-            try {
-                $sql = "SELECT id, name, position, email, profile_image, bio FROM staff ";
-                $stmt = $db->prepare($sql);
-                $stmt->execute();
-                $staffs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-                
+        <div class="carousel-wrapper" id="carouselWrapper">
+            <?php 
+            if (!empty($staffs)) {
                 foreach ($staffs as $staff) {
-                    $iconPath = BASE_URL . 'uploads/staff/' . htmlspecialchars($staff['profile_image']);
-                    echo '<div class="col-md-4">
-                        <div class="card border-0 text-center h-100 team-card">
+                    $img_src = !empty($staff['profile_image']) 
+                        ? BASE_URL . 'uploads/staff/' . htmlspecialchars($staff['profile_image']) 
+                        : 'https://ui-avatars.com/api/?name=' . urlencode($staff['name']) . '&background=random&size=200&color=fff';
+                    ?>
+                    
+                    <div class="slider-item"> 
+                        <div class="card border-0 text-center h-100 team-card mx-2">
+                            
                             <div class="team-image-wrapper mx-auto mt-4">
-                                <img src="' . $iconPath . '" alt="' . htmlspecialchars($staff['profile_image']) . '" class="team-image">
+                                <img src="<?php echo $img_src; ?>" alt="<?php echo htmlspecialchars($staff['name']); ?>" class="team-image">
                             </div>
+
                             <div class="card-body">
-                                <h5 class="card-title fw-bold mt-4">' . htmlspecialchars($staff['name']) . '</h5>
-                                <p class="text-primary fw-bold mb-2">' . htmlspecialchars($staff['position']) . '</p>
-                                <p class="card-text text-secondary small">' . htmlspecialchars($staff['bio']) . '</p>
+                                <h5 class="card-title fw-bold mt-4 staff-name-landing">
+                                    <?php echo htmlspecialchars($staff['name']); ?>
+                                </h5>
+                                
+                                <p class="staff-role-landing fw-bold mb-2 text-muted">
+                                    <?php echo htmlspecialchars($staff['position'] ?? '-'); ?>
+                                </p>
+                                
+                                <p class="card-text small text-secondary">
+                                    <?php echo htmlspecialchars(substr($staff['bio'] ?? '', 0, 100)) . '...'; ?>
+                                </p>
+                                
                                 <div class="social-links mt-3">
-                                    <a href="staff-detail.php?id=' . $staff['id'] . '" class="text-primary text-decoration-none">View Profile →</a>
+                                    <a href="staff-detail.php?id=<?php echo $staff['id']; ?>" class="profile-btn">
+                                        <i class="bi bi-plus-lg"></i> Show Profile
+                                    </a>
                                 </div>
                             </div>
                         </div>
-                    </div>';
+                    </div>
+                    <?php 
                 }
-            } catch (PDOException $e) {
-                echo '<div class="alert alert-danger">Error loading staff: ' . htmlspecialchars($e->getMessage()) . '</div>';
+            } else {
+                echo '<div class="w-100 text-center"><p class="text-muted">Belum ada data staff.</p></div>';
             }
             ?>
         </div>
-        <!-- Navigation Controls -->
+
         <div class="navigation-controls">
             <button class="nav-btn" id="prevBtn" onclick="previousSlide()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
+                <i class="bi bi-chevron-left"></i>
             </button>
             <span class="swipe-text">Click to Swipe</span>
             <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
+                <i class="bi bi-chevron-right"></i>
             </button>
         </div>
     </div>
