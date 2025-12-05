@@ -209,6 +209,12 @@ $flash = getFlashMessage();
                                         <span>Room</span>
                                     </a>
                                 </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'publisharticles') !== false || strpos($_SERVER['PHP_SELF'], 'room') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/publisharticles/index.php" class="submenu-link">
+                                        <span>Publish Articles</span>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
 
