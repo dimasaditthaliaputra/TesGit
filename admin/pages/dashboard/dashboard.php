@@ -36,6 +36,8 @@ try {
     $total_visits      = $stats['total_visits'] ?? 0;
     $total_staff       = $stats['total_staff'] ?? 0;
 
+
+
     // Ambil Data Chart
     $stmt_chart = $db->query("SELECT month, total_visits FROM mv_visitor_chart");
     while ($row = $stmt_chart->fetch(PDO::FETCH_ASSOC)) {
@@ -48,13 +50,9 @@ try {
     $stmt_country->execute();
     $country_stats = $stmt_country->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-    // Di lingkungan produksi, log error ini, jangan tampilkan ke user.
-    // Error dataabase: $e->getMessage()
+
 }
 
-// -------------------------------------------------------------
-// --- 4. PREPARE VARIABEL CSS TAMBAHAN (HARUS SEBELUM HEADER) ---
-// -------------------------------------------------------------
 $additional_css = '
 <style>
 .stats-icon {
