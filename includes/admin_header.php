@@ -155,12 +155,6 @@ $flash = getFlashMessage();
                                     </a>
                                 </li>
 
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'galery') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/galery/index.php" class="submenu-link">
-                                        <span>Gallery</span>
-                                    </a>
-                                </li>
-
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'facilities') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/facilities/index.php" class="submenu-link">
                                         <span>Facilities</span>
@@ -170,6 +164,25 @@ $flash = getFlashMessage();
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'ruangan') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/room/index.php" class="submenu-link">
                                         <span>Room</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-item has-sub <?php echo (strpos($_SERVER['PHP_SELF'], 'video') !== false || strpos($_SERVER['PHP_SELF'], 'image') !== false) ? 'active' : ''; ?>">
+                            <a href="#" class='sidebar-link'>
+                                <i class="bi bi-collection-fill"></i>
+                                <span>Gallery</span>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'video') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/video/index.php" class="submenu-link">
+                                        <span>Video</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'image') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/image/index.php" class="submenu-link">
+                                        <span>Image</span>
                                     </a>
                                 </li>
                             </ul>
