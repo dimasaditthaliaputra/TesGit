@@ -16,12 +16,6 @@ class NewsController
 
     public function __construct()
     {
-        if ($_SESSION['role'] !== 'admin') {
-            setFlashMessage('danger', 'Anda tidak memiliki akses ke halaman Admin.');
-            header('Location: ' . BASE_URL . 'index.php');
-            exit;
-        }
-
         $database = new Database();
         $this->db = $database->getConnection();
         $this->news = new News($this->db);
