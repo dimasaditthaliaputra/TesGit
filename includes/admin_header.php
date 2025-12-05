@@ -168,7 +168,7 @@ $flash = getFlashMessage();
                                 </li>
 
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'ruangan') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/ruang/index.php" class="submenu-link">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/room/index.php" class="submenu-link">
                                         <span>Room</span>
                                     </a>
                                 </li>

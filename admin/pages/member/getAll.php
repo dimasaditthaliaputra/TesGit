@@ -29,13 +29,19 @@ foreach ($data as $member) {
     ';
     }
 
+    $name = '
+    <div>
+        <strong>' . htmlspecialchars($member['name']) . '</strong><br>
+        <small class="text-white badge bg-info">' . htmlspecialchars($member['email']) . '</small>
+    </div>
+    ';
+
     $memberList[] = [
         'id' => $member['id'],
-        'name' => $member['name'],
-        'email' => $member['email'],
+        'name' => $name,
         'phone' => $member['phone'],
         'status' => $member['status'],
-        'join_date' => $member['join_date'],
+        'join_date' => date('d F Y', strtotime($member['join_date'])),
         'profile_image' => $photo
     ];
 }

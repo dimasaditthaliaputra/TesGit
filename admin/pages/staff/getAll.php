@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FILE: admin/pages/ruang/getAll.php
+ * FILE: admin/pages/room/getAll.php
  * FUNCTION: Get all room data for DataTables
  */
 

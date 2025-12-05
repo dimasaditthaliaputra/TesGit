@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/project/edit.php
  * FUNGSI: Halaman form untuk mengedit project
@@ -53,32 +54,32 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Edit Project</h5>
             </div>
             <div class="card-body">
-                <form action="" method="POST" enctype="multipart/form-data"> 
+                <form action="" method="POST" enctype="multipart/form-data">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="project_title" class="form-label">Judul Project <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                             class="form-control" 
-                                             id="project_title" 
-                                             name="project_title" 
-                                             value="<?php echo htmlspecialchars($project['project_title']); ?>"
-                                             required>
+                                <input type="text"
+                                    class="form-control"
+                                    id="project_title"
+                                    name="project_title"
+                                    value="<?php echo htmlspecialchars($project['project_title']); ?>"
+                                    required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="category" class="form-label">Kategori</label>
-                                <input type="text" 
-                                             class="form-control" 
-                                             id="category" 
-                                             name="category" 
-                                             value="<?php echo htmlspecialchars($project['category']); ?>">
+                                <input type="text"
+                                    class="form-control"
+                                    id="category"
+                                    name="category"
+                                    value="<?php echo htmlspecialchars($project['category']); ?>">
                             </div>
                         </div>
                     </div>
@@ -108,28 +109,28 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="mb-3">
                         <label for="gambar_project" class="form-label">Gambar Project</label>
-                        
+
                         <?php if (!empty($project['gambar_project'])): ?>
-                        <div class="mb-2">
-                            <img src="<?php echo UPLOAD_URL . 'project/' . $project['gambar_project']; ?>" 
-                                 alt="Current Image" 
-                                 class="img-thumbnail"
-                                 style="max-width: 200px;">
-                            <p class="text-muted small mt-1">Gambar saat ini</p>
-                        </div>
+                            <div class="mb-2">
+                                <img src="<?php echo UPLOAD_URL . 'project/' . $project['gambar_project']; ?>"
+                                    alt="Current Image"
+                                    class="img-thumbnail"
+                                    style="max-width: 200px;">
+                                <p class="text-muted small mt-1">Gambar saat ini</p>
+                            </div>
                         <?php endif; ?>
-                        
+
                         <input type="file" class="form-control" id="gambar_project" name="gambar_project" accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Kosongkan jika tidak ingin mengubah gambar.</small>
                     </div>
 
                     <div class="mb-3">
                         <label for="short_description" class="form-label">Deskripsi Singkat <span class="text-danger">*</span></label>
-                        <textarea class="form-control" 
-                                     id="short_description" 
-                                     name="short_description" 
-                                     rows="5" 
-                                     required><?php echo htmlspecialchars($project['short_description']); ?></textarea>
+                        <textarea class="form-control"
+                            id="short_description"
+                            name="short_description"
+                            rows="5"
+                            required><?php echo htmlspecialchars($project['short_description']); ?></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">

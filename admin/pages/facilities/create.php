@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/create.php
  * FUNGSI: Halaman form untuk menambah staff baru
@@ -38,7 +39,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Tambah Facility</h5>
             </div>
@@ -48,24 +49,24 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="facility_name" class="form-label">Nama Facility <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="facility_name" 
-                                       name="facility_name" 
-                                       required
-                                       placeholder="Masukkan nama facility">
+                                <input type="text"
+                                    class="form-control"
+                                    id="facility_name"
+                                    name="facility_name"
+                                    required
+                                    placeholder="Masukkan nama facility">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="quantity" class="form-label">Jumlah <span class="text-danger">*</span></label>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="quantity" 
-                                       name="quantity" 
-                                       required
-                                       placeholder="Masukkan jumlah">
+                                <input type="number"
+                                    class="form-control"
+                                    id="quantity"
+                                    name="quantity"
+                                    required
+                                    placeholder="Masukkan jumlah">
                             </div>
                         </div>
 
@@ -74,22 +75,22 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="mb-3">
                         <label for="image_facility" class="form-label">Gambar Facility</label>
-                        <input type="file" 
-                               class="form-control" 
-                               id="image_facility" 
-                               name="image_facility" 
-                               accept="image/jpeg,image/png,image/jpg">
+                        <input type="file"
+                            class="form-control"
+                            id="image_facility"
+                            name="image_facility"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
                     </div>
 
                     <div class="mb-3">
-                    <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
-                    <textarea class="form-control" 
-                                id="description" 
-                                name="description" 
-                                rows="5" 
-                                required
-                                placeholder="Tuliskan description facility"></textarea>
+                        <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
+                        <textarea class="form-control"
+                            id="description"
+                            name="description"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan description facility"></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">

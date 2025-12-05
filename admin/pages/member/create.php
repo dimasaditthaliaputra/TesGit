@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/create.php
  * FUNGSI: Halaman form untuk menambah staff baru
@@ -38,7 +39,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Tambah Member</h5>
             </div>
@@ -48,70 +49,70 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="name" class="form-label">Nama Member <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="name" 
-                                       name="name" 
-                                       required
-                                       placeholder="Masukkan nama member">
+                                <input type="text"
+                                    class="form-control"
+                                    id="name"
+                                    name="name"
+                                    required
+                                    placeholder="Masukkan nama member">
                             </div>
 
                             <div class="mb-3">
                                 <label for="status" class="form-label">Status Member <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="status" 
-                                       name="status" 
-                                       required
-                                       placeholder="Masukkan status member">
+                                <input type="text"
+                                    class="form-control"
+                                    id="status"
+                                    name="status"
+                                    required
+                                    placeholder="Masukkan status member">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="email" class="form-label">Email Member <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="email" 
-                                       name="email" 
-                                       required
-                                       placeholder="Masukkan email member">
+                                <input type="text"
+                                    class="form-control"
+                                    id="email"
+                                    name="email"
+                                    required
+                                    placeholder="Masukkan email member">
                             </div>
                             <div class="mb-3">
                                 <label for="phone" class="form-label">Nomor Telepon Member <span class="text-danger">*</span></label>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="phone" 
-                                       name="phone" 
-                                       required
-                                       placeholder="Masukkan nomor member">
+                                <input type="number"
+                                    class="form-control"
+                                    id="phone"
+                                    name="phone"
+                                    required
+                                    placeholder="Masukkan nomor member">
                             </div>
                         </div>
-                            <div class="mb-3">
-                                <label for="status" class="form-label">Status Member <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="status" 
-                                       name="status" 
-                                       required
-                                       placeholder="Masukkan status member">
-                            </div>
-                            <div class="mb-3">
-                                <label for="join_date" class="form-label">Tanggal Bergabung Member <span class="text-danger">*</span></label>
-                                <input type="date" 
-                                       class="form-control" 
-                                       id="join-date" 
-                                       name="join_date">
-                            </div>
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Status Member <span class="text-danger">*</span></label>
+                            <input type="text"
+                                class="form-control"
+                                id="status"
+                                name="status"
+                                required
+                                placeholder="Masukkan status member">
+                        </div>
+                        <div class="mb-3">
+                            <label for="join_date" class="form-label">Tanggal Bergabung Member <span class="text-danger">*</span></label>
+                            <input type="date"
+                                class="form-control"
+                                id="join-date"
+                                name="join_date">
+                        </div>
 
                     </div>
                     <div class="mb-3">
                         <label for="profile_image" class="form-label">Gambar Member</label>
-                        <input type="file" 
-                               class="form-control" 
-                               id="profile_image" 
-                               name="profile_image" 
-                               accept="image/jpeg,image/png,image/jpg">
+                        <input type="file"
+                            class="form-control"
+                            id="profile_image"
+                            name="profile_image"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
                     </div>
 
