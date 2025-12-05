@@ -4,6 +4,12 @@ if (!isset($_SESSION['is_loggedin']) || $_SESSION['is_loggedin'] !== true) {
     exit;
 }
 
+if ($_SESSION['role'] !== 'admin') {
+    setFlashMessage('danger', 'You are not allowed to access this page.');
+    header('Location: ' . BASE_URL . 'index.php');
+    exit;
+}
+
 require_once __DIR__ . '/../helpers/functions.php';
 // Get flash message
 $flash = getFlashMessage();
@@ -95,9 +101,11 @@ $flash = getFlashMessage();
                         $content_keywords = [
                             'staff',
                             'news',
-                            'hardware', 'equipment', // Handle both naming conventions
+                            'hardware',
+                            'equipment', // Handle both naming conventions
                             'products',
-                            'partners', 'partner',
+                            'partners',
+                            'partner',
                             'pilars',
                             'subpilars',
                             'socialmedia',
@@ -106,7 +114,8 @@ $flash = getFlashMessage();
                             'content',
                             'galery',
                             'facilities',
-                            'ruangan', 'room'
+                            'ruangan',
+                            'room'
                         ];
 
                         $is_content_active = '';
@@ -269,6 +278,13 @@ $flash = getFlashMessage();
 
                         <li class="sidebar-title">Configuration</li>
 
+                        <li class="sidebar-item <?php echo (basename($_SERVER['PHP_SELF']) == 'institution') ? 'active' : ''; ?>">
+                            <a href="<?php echo ADMIN_URL; ?>pages/institution/index.php" class="sidebar-link">
+                                <i class="bi bi-sliders2-vertical"></i>
+                                <span>Site Settings</span>
+                            </a>
+                        </li>
+
                         <!-- USER MANAGEMENT -->
                         <?php
                         // Array keyword untuk User Management
@@ -285,6 +301,9 @@ $flash = getFlashMessage();
                             }
                         }
                         ?>
+
+                        
+
                         <li class="sidebar-item has-sub <?php echo $is_user_active; ?>">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi bi-gear"></i>
