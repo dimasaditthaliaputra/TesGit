@@ -32,7 +32,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Tambah Project</h5>
             </div>

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: controllers/StaffController.php
  * FUNGSI: Controller untuk menangani operasi CRUD ruang
@@ -9,18 +10,21 @@ require_once __DIR__ . '/../includes/database.php';
 require_once __DIR__ . '/../models/Ruangan.php';
 require_once __DIR__ . '/../helpers/functions.php';
 
-class RuanganController {
+class RuanganController
+{
     private $db;
     private $ruang;
 
-    public function __construct() {
+    public function __construct()
+    {
         $database = new Database();
         $this->db = $database->getConnection();
         $this->ruang = new Ruangan($this->db);
     }
 
     // Handle Create
-    public function create() {
+    public function create()
+    {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->ruang->room_name = sanitize($_POST['room_name']);
             $this->ruang->location = sanitize($_POST['location']);
@@ -32,12 +36,12 @@ class RuanganController {
             // Handle file upload
             if (isset($_FILES['image_room']) && $_FILES['image_room']['error'] === 0) {
                 $upload = uploadFile($_FILES['image_room'], 'ruang', ['jpg', 'jpeg', 'png']);
-                
+
                 if ($upload['success']) {
                     $this->ruang->image_room = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/ruang/index.php');
+                    redirect('admin/pages/room/index.php');
                     return;
                 }
             } else {
@@ -50,19 +54,20 @@ class RuanganController {
                 setFlashMessage('danger', 'Gagal menambahkan data ruang!');
             }
 
-            redirect('admin/pages/ruang/index.php');
+            redirect('admin/pages/room/index.php');
         }
     }
 
     // Handle Update
-    public function update($id) {
+    public function update($id)
+    {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->ruang->id_room = $id;
-            
+
             // Get old data
             if (!$this->ruang->readOne()) {
                 setFlashMessage('danger', 'Data ruang tidak ditemukan!');
-                redirect('admin/pages/ruang/index.php');
+                redirect('admin/pages/room/index.php');
                 return;
             }
 
@@ -78,7 +83,7 @@ class RuanganController {
             // Handle file upload
             if (isset($_FILES['image_room']) && $_FILES['image_room']['error'] === 0) {
                 $upload = uploadFile($_FILES['image_room'], 'ruang', ['jpg', 'jpeg', 'png']);
-                
+
                 if ($upload['success']) {
                     // Delete old file
                     if ($old_foto) {
@@ -87,7 +92,7 @@ class RuanganController {
                     $this->ruang->image_room = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/ruang/index.php');
+                    redirect('admin/pages/room/index.php');
                     return;
                 }
             } else {
@@ -101,18 +106,19 @@ class RuanganController {
                 setFlashMessage('danger', 'Gagal mengupdate data ruang!');
             }
 
-            redirect('admin/pages/ruang/index.php');
+            redirect('admin/pages/room/index.php');
         }
     }
 
     // Handle Delete
-    public function delete($id) {
+    public function delete($id)
+    {
         $this->ruang->id_room = $id;
-        
+
         // Get data first to delete file
         if ($this->ruang->readOne()) {
             $foto = $this->ruang->image_room;
-            
+
             if ($this->ruang->delete()) {
                 // Delete file
                 if ($foto) {
@@ -126,16 +132,18 @@ class RuanganController {
             setFlashMessage('danger', 'Data ruang tidak ditemukan!');
         }
 
-        redirect('admin/pages/ruang/index.php');
+        redirect('admin/pages/room/index.php');
     }
 
     // Get all ruang
-    public function getAll() {
+    public function getAll()
+    {
         return $this->ruang->readAll();
     }
 
     // Get ruang by ID
-    public function getById($id) {
+    public function getById($id)
+    {
         $this->ruang->id_room = $id;
         if ($this->ruang->readOne()) {
             return [
@@ -151,12 +159,13 @@ class RuanganController {
     }
 
     // Get paginated ruang
-    public function getPaginated($page = 1, $limit = 10) {
+    public function getPaginated($page = 1, $limit = 10)
+    {
         $total = $this->ruang->countAll();
         $pagination = paginate($total, $limit, $page);
-        
+
         $ruangList = $this->ruang->readPaginated($limit, $pagination['offset']);
-        
+
         return [
             'data' => $ruangList,
             'pagination' => $pagination,
@@ -164,4 +173,3 @@ class RuanganController {
         ];
     }
 }
-?>

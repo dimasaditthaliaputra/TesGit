@@ -1,20 +1,32 @@
 <?php
+
 /**
- * FILE: admin/pages/ruang/create.php
- * FUNCTION: Form page to add a new Room/Space (Translated to English)
+ * FILE: admin/pages/room/edit.php
+ * FUNCTION: Form page to edit room data (Translated to English)
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-// Pastikan RuanganController sudah di-rename (atau alias) menjadi RoomController jika Anda ingin konsisten.
-// Untuk saat ini, kita biarkan nama filenya agar tidak merusak yang sudah ada.
-require_once __DIR__ . '/../../../controllers/RuanganController.php'; 
+require_once __DIR__ . '/../../../controllers/RuanganController.php';
 
-$page_title = 'Add Room';
+$page_title = 'Edit Room';
 $controller = new RuanganController();
+
+// Get room ID
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $controller->create();
+    $controller->update($id);
+}
+
+// Get room data
+$ruang = $controller->getById($id);
+
+if (!$ruang) {
+    // Factual correction: Be blunt and direct.
+    // That is incorrect. The data retrieval operation failed.
+    setFlashMessage('danger', 'Room data not found!');
+    redirect('admin/pages/room/index.php');
 }
 
 include __DIR__ . '/../../../includes/admin_header.php';
@@ -24,15 +36,15 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Add Room</h3>
-                <p class="text-subtitle text-muted">Add new room data.</p>
+                <h3>Edit Room</h3>
+                <p class="text-subtitle text-muted">Update room information.</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/ruang/index.php">Rooms</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Add</li>
+                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/room/index.php">Rooms</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Edit</li>
                     </ol>
                 </nav>
             </div>
@@ -40,9 +52,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
-                <h5 class="card-title">Room Creation Form</h5>
+                <h5 class="card-title">Room Edit Form</h5>
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
@@ -54,6 +66,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     class="form-control"
                                     id="room_name"
                                     name="room_name"
+                                    value="<?php echo htmlspecialchars($ruang['room_name']); ?>"
                                     required
                                     placeholder="Enter room name">
                             </div>
@@ -64,10 +77,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     class="form-control"
                                     id="location"
                                     name="location"
+                                    value="<?php echo htmlspecialchars($ruang['location']); ?>"
                                     required
                                     placeholder="Enter location">
                             </div>
-
                         </div>
                     </div>
 
@@ -77,35 +90,50 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             class="form-control"
                             id="capacity"
                             name="capacity"
+                            value="<?php echo htmlspecialchars($ruang['capacity']); ?>"
                             required
-                            placeholder="Enter capacity (number of people)">
+                            placeholder="Enter capacity">
                     </div>
 
                     <div class="mb-3">
                         <label for="is_accessible" class="form-label">Accessibility Status <span class="text-danger">*</span></label>
                         <select class="form-select" id="is_accessible" name="is_accessible" required>
-                            <option value="" selected disabled>-- Choose Status --</option>
-                            <option value="Available">Available</option>
-                            <option value="Unavailable">Unavailable</option>
+                            <option value="Available" <?php echo ($ruang['is_accessible'] == 'Available') ? 'selected' : ''; ?>>
+                                Available
+                            </option>
+                            <option value="Unavailable" <?php echo ($ruang['is_accessible'] == 'Unavailable') ? 'selected' : ''; ?>>
+                                Unavailable
+                            </option>
                         </select>
                     </div>
 
                     <div class="mb-3">
                         <label for="image_room" class="form-label">Room Image</label>
+
+                        <?php if ($ruang['image_room']): ?>
+                            <div class="mb-2">
+                                <img src="<?php echo UPLOAD_URL . 'room/' . $ruang['image_room']; ?>"
+                                    alt="Current Image"
+                                    class="img-thumbnail"
+                                    style="max-width: 200px;">
+                                <p class="text-muted small mt-1">Current Image</p>
+                            </div>
+                        <?php endif; ?>
+
                         <input type="file"
                             class="form-control"
                             id="image_room"
                             name="image_room"
                             accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Leave blank if you don't want to change the image.</small>
                     </div>
 
                     <div class="d-flex justify-content-between">
-                        <a href="<?php echo ADMIN_URL; ?>pages/ruang/index.php" class="btn btn-secondary">
+                        <a href="<?php echo ADMIN_URL; ?>pages/room/index.php" class="btn btn-secondary">
                             <i class="fas fa-arrow-left"></i> Back
                         </a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save"></i> Save Data
+                            <i class="fas fa-save"></i> Update Data
                         </button>
                     </div>
                 </form>
@@ -117,7 +145,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
 <?php
 $additional_js = '
 <script>
-    // Preview image before upload
+    // Image validation and constraints
     document.getElementById("image_room").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * FILE: admin/pages/ruang/index.php
+ * FILE: admin/pages/room/index.php
  * FUNGSI: Halaman untuk menampilkan daftar ruang
  */
 
@@ -42,11 +42,11 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
                     <h5 class="card-title">Daftar Ruangan</h5>
-                    <a href="<?php echo ADMIN_URL; ?>pages/ruang/create.php" class="btn btn-primary">
+                    <a href="<?php echo ADMIN_URL; ?>pages/room/create.php" class="btn btn-primary">
                         <i class="fas fa-plus"></i> Tambah Ruangan
                     </a>
                 </div>
@@ -62,7 +62,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                 <th>Lokasi</th>
                                 <th>Kapasitas</th>
                                 <th>Status</th>
-                                <th width="15%">Aksi</th>
+                                <th width="15%">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -74,7 +74,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     <td><?php echo $no++; ?></td>
                                     <td>
                                         <?php if ($ruang['image_room']): ?>
-                                            <img src="<?php echo UPLOAD_URL . 'ruang/' . $ruang['image_room']; ?>"
+                                            <img src="<?php echo UPLOAD_URL . 'room/' . $ruang['image_room']; ?>"
                                                 alt="<?php echo htmlspecialchars($ruang['room_name']); ?>"
                                                 class="img-thumbnail"
                                                 style="width: 60px; height: 60px; object-fit: cover;">
@@ -101,12 +101,12 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     </td>
                                     <td>
                                         <div class="btn-group" role="group">
-                                            <a href="<?php echo ADMIN_URL; ?>pages/ruang/edit.php?id=<?php echo $ruang['id_room']; ?>"
+                                            <a href="<?php echo ADMIN_URL; ?>pages/room/edit.php?id=<?php echo $ruang['id_room']; ?>"
                                                 class="btn btn-sm btn-warning"
                                                 title="Edit">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                            <a href="<?php echo ADMIN_URL; ?>pages/ruang/delete.php?id=<?php echo $ruang['id_room']; ?>"
+                                            <a href="<?php echo ADMIN_URL; ?>pages/room/delete.php?id=<?php echo $ruang['id_room']; ?>"
                                                 class="btn btn-sm btn-danger"
                                                 title="Hapus"
                                                 onclick="return confirm('Yakin ingin menghapus data ini?')">

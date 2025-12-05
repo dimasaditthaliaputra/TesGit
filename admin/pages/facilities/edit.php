@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/facility/edit.php
  * FUNGSI: Halaman form untuk mengedit facility
@@ -49,7 +50,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Edit Facility</h5>
             </div>
@@ -59,26 +60,26 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="facility_name" class="form-label">Nama Facility <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="facility_name" 
-                                       name="facility_name" 
-                                       value="<?php echo htmlspecialchars($facility['facility_name']); ?>"
-                                       required
-                                       placeholder="Masukkan nama facility">
+                                <input type="text"
+                                    class="form-control"
+                                    id="facility_name"
+                                    name="facility_name"
+                                    value="<?php echo htmlspecialchars($facility['facility_name']); ?>"
+                                    required
+                                    placeholder="Masukkan nama facility">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="quantity" class="form-label">Jumlah <span class="text-danger">*</span></label>
-                                <input type="number" 
-                                       class="form-control" 
-                                       id="quantity" 
-                                       name="quantity" 
-                                       value="<?php echo htmlspecialchars($facility['quantity']); ?>"
-                                       required
-                                       placeholder="Masukkan Jumlah">
+                                <input type="number"
+                                    class="form-control"
+                                    id="quantity"
+                                    name="quantity"
+                                    value="<?php echo htmlspecialchars($facility['quantity']); ?>"
+                                    required
+                                    placeholder="Masukkan Jumlah">
                             </div>
                         </div>
 
@@ -86,33 +87,33 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="mb-3">
                         <label for="image_facility" class="form-label">Gambar Facility</label>
-                        
+
                         <?php if ($facility['image_facility']): ?>
-                        <div class="mb-2">
-                            <img src="<?php echo UPLOAD_URL . 'facility/' . $facility['image_facility']; ?>" 
-                                 alt="Current Photo" 
-                                 class="img-thumbnail"
-                                 style="max-width: 200px;">
-                            <p class="text-muted small mt-1">Gambar saat ini</p>
-                        </div>
+                            <div class="mb-2">
+                                <img src="<?php echo UPLOAD_URL . 'facility/' . $facility['image_facility']; ?>"
+                                    alt="Current Photo"
+                                    class="img-thumbnail"
+                                    style="max-width: 200px;">
+                                <p class="text-muted small mt-1">Gambar saat ini</p>
+                            </div>
                         <?php endif; ?>
-                        
-                        <input type="file" 
-                               class="form-control" 
-                               id="image_facility" 
-                               name="image_facility" 
-                               accept="image/jpeg,image/png,image/jpg">
+
+                        <input type="file"
+                            class="form-control"
+                            id="image_facility"
+                            name="image_facility"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah foto.</small>
                     </div>
 
                     <div class="mb-3">
-                    <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
-                    <textarea class="form-control" 
-                                id="description" 
-                                name="description" 
-                                rows="5" 
-                                required
-                                placeholder="Tuliskan description singkat facility"></textarea>
+                        <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
+                        <textarea class="form-control"
+                            id="description"
+                            name="description"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan description singkat facility"></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">

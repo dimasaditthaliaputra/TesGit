@@ -55,7 +55,7 @@ class Member {
 
     // Read all (TIDAK ADA PERUBAHAN)
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY id DESC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY name ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;

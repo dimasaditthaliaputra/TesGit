@@ -13,12 +13,27 @@ $data = $controller->getAll();
 
 $facilitiesList = [];
 foreach ($data as $facility) {
+     if ($facility['image_facility'] && file_exists(UPLOAD_DIR . 'faci$facility/' . $facility    ['image_facility'])) {
+        $photo = '<img src="' . UPLOAD_URL . 'faci$facility/' . $facility  ['image_facility'] . '" 
+             alt="' . htmlspecialchars($facility ['title']) . '" 
+             class="img-thumbnail"
+             style="width:60px;height:60px;object-fit:cover;">
+    ';
+    } else {
+        $photo = '
+        <div class="bg-secondary text-white d-flex align-items-center justify-content-center mx-auto" 
+             style="width:60px;height:60px;border-radius:4px;">
+            <i class="fas fa-user fa-2x"></i>
+        </div>
+    ';
+    }
+
     $facilitiesList[] = [
         'id_facility' => $facility['id_facility'],
         'facility_name' => $facility['facility_name'],
         'description' => substr(strip_tags($facility['description']), 0, 100) . '...',
         'quantity' => $facility['quantity'],
-        'image_facility' => $facility['image_facility'] ? UPLOAD_URL . 'facility/' . $facility['image_facility'] : null
+        'image_facility' => $photo
     ];
 }
 

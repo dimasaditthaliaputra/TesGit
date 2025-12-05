@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/partner/edit.php
  * FUNGSI: Halaman form untuk mengedit partner
@@ -49,7 +50,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Edit Partner</h5>
             </div>
@@ -59,48 +60,48 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="nama_partner" class="form-label">Nama Partner <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="nama_partner" 
-                                       name="nama_partner" 
-                                       value="<?php echo htmlspecialchars($partner['nama_partner']); ?>"
-                                       required
-                                       placeholder="Masukkan nama partner">
+                                <input type="text"
+                                    class="form-control"
+                                    id="nama_partner"
+                                    name="nama_partner"
+                                    value="<?php echo htmlspecialchars($partner['nama_partner']); ?>"
+                                    required
+                                    placeholder="Masukkan nama partner">
                             </div>
                         </div>
-                        
+
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="link_partner" class="form-label">URL <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="link_partner" 
-                                       name="link_partner" 
-                                       value="<?php echo htmlspecialchars($partner['link_partner']); ?>"
-                                       required
-                                       placeholder="Contoh: Kepala Lab, Dosen, Peneliti">
+                                <input type="text"
+                                    class="form-control"
+                                    id="link_partner"
+                                    name="link_partner"
+                                    value="<?php echo htmlspecialchars($partner['link_partner']); ?>"
+                                    required
+                                    placeholder="Contoh: Kepala Lab, Dosen, Peneliti">
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
                         <label for="logo_partner" class="form-label">Foto Partner <span class="text-danger">*</span></label>
-                        
+
                         <?php if ($partner['logo_partner']): ?>
-                        <div class="mb-2">
-                            <img src="<?php echo UPLOAD_URL . 'partner/' . $partner['logo_partner']; ?>" 
-                                 alt="Current Photo" 
-                                 class="img-thumbnail"
-                                 style="max-width: 200px;">
-                            <p class="text-muted small mt-1">Foto saat ini</p>
-                        </div>
+                            <div class="mb-2">
+                                <img src="<?php echo UPLOAD_URL . 'partner/' . $partner['logo_partner']; ?>"
+                                    alt="Current Photo"
+                                    class="img-thumbnail"
+                                    style="max-width: 200px;">
+                                <p class="text-muted small mt-1">Foto saat ini</p>
+                            </div>
                         <?php endif; ?>
-                        
-                        <input type="file" 
-                               class="form-control" 
-                               id="logo_partner" 
-                               name="logo_partner" 
-                               accept="image/jpeg,image/png,image/jpg">
+
+                        <input type="file"
+                            class="form-control"
+                            id="logo_partner"
+                            name="logo_partner"
+                            accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah foto.</small>
                     </div>
 

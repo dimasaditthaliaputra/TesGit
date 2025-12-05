@@ -34,7 +34,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
                     <h5 class="card-title">Member List</h5>
@@ -48,8 +48,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <table class="table table-striped table-bordered" id="table-member">
                         <thead>
                             <tr>
-                                <th width="5%">No</th>
-                                <th width="10%">Photo</th>
+                                <th width="5%" class="text-center">No</th>
+                                <th width="10%" class="text-center">Photo</th>
                                 <th>Name</th>
                                 <th>Phone</th>
                                 <th>Status</th>
@@ -76,13 +76,11 @@ ob_start();
             "processing": true,
             "serverSide": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/member/getAll.php'; ?>",
-            "order": [
-                [6, "desc"]
-            ], // Sort by join date
             "columns": [{
                     data: "id",
                     orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
@@ -96,9 +94,6 @@ ob_start();
                     data: "name",
                     orderable: true,
                     searchable: true,
-                    render: function(data) {
-                        return `<strong>${data}</strong>`;
-                    }
                 },
                 {
                     data: "phone",
