@@ -6,11 +6,9 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/ProductsController.php';
 
 $page_title = 'Products Data';
 $use_datatables = true;
-$controller = new ProductsController();
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>

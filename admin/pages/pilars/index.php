@@ -6,11 +6,9 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/pillarsController.php';
 
 $page_title = 'Pillars Data';
 $use_datatables = true;
-$controller = new PillarsController();
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
