@@ -99,6 +99,8 @@ $flash = getFlashMessage();
                             'products',
                             'partners', 'partner',
                             'pilars',
+                            'subpilars',
+                            'socialmedia',
                             'project',
                             'member',
                             'content',
@@ -155,6 +157,18 @@ $flash = getFlashMessage();
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'pilars') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/pilars/index.php" class="submenu-link">
                                         <span>Pilars</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'subpilars') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/subpilars/index.php" class="submenu-link">
+                                        <span>Sub Pilars</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'socialmedia') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/socialmedia/index.php" class="submenu-link">
+                                        <span>Social Media</span>
                                     </a>
                                 </li>
 
