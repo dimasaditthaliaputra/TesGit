@@ -21,7 +21,7 @@ class Pilars {
         $query = "SELECT * FROM " . $this->table . " ORDER BY title ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC); // Mengembalikan array untuk looping
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // Create
@@ -33,12 +33,10 @@ class Pilars {
 
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
         $this->title = htmlspecialchars(strip_tags($this->title));
         $this->icon_image = htmlspecialchars(strip_tags($this->icon_image));
         $this->description = htmlspecialchars(strip_tags($this->description));
 
-        // Bind values
         $stmt->bindParam(':title', $this->title);
         $stmt->bindParam(':icon_image', $this->icon_image);
         $stmt->bindParam(':description', $this->description);

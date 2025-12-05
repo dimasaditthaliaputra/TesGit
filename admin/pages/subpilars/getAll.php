@@ -5,9 +5,9 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/SubPilarsController.php';
+require_once __DIR__ . '/../../../controllers/SubPillarsController.php';
 
-$controller = new SubPilarsController();
+$controller = new SubPillarsController();
 
 $data = $controller->getAll();
 

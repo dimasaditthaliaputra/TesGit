@@ -36,7 +36,10 @@ ob_start();
 ?>
 
 <style>
-    .form-label { font-weight: 600; }
+    .form-label {
+        font-weight: 600;
+    }
+
     #image-preview {
         max-height: 300px;
         width: auto;
@@ -102,16 +105,16 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     name="image"
                                     accept="image/png, image/jpeg, image/jpg, image/webp, image/gif">
                                 <div class="form-text">Leave empty if you don't want to change the current image.</div>
-                                
+
                                 <div class="mt-3 p-3 border rounded bg-light text-center" id="preview-container">
-                                     <p class="mb-2 text-muted small text-start">Preview:</p>
-                                     
-                                     <?php if ($hasImage): ?>
+                                    <p class="mb-2 text-muted small text-start">Preview:</p>
+
+                                    <?php if ($hasImage): ?>
                                         <img id="image-preview" src="<?php echo $currentImageSrc; ?>" alt="Current Image" class="img-thumbnail">
-                                     <?php else: ?>
+                                    <?php else: ?>
                                         <img id="image-preview" src="#" alt="No Image" class="img-thumbnail d-none">
                                         <p class="text-muted" id="no-image-text">No image uploaded yet.</p>
-                                     <?php endif; ?>
+                                    <?php endif; ?>
                                 </div>
                             </div>
 
@@ -163,11 +166,18 @@ ob_start();
                     return;
                 }
 
+                if (file.size > 2097152) {
+                    alert("Ukuran file terlalu besar! Maksimal 2MB");
+                    e.target.value = "";
+                    previewContainer.classList.add('d-none');
+                    return;
+                }
+
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     imagePreview.setAttribute('src', e.target.result);
                     imagePreview.classList.remove('d-none');
-                    if(noImageText) noImageText.classList.add('d-none');
+                    if (noImageText) noImageText.classList.add('d-none');
                 }
                 reader.readAsDataURL(file);
             } else {
@@ -176,7 +186,7 @@ ob_start();
                     imagePreview.classList.remove('d-none');
                 } else {
                     imagePreview.classList.add('d-none');
-                    if(noImageText) noImageText.classList.remove('d-none');
+                    if (noImageText) noImageText.classList.remove('d-none');
                 }
             }
         });

@@ -19,7 +19,10 @@ ob_start();
 ?>
 
 <style>
-    .form-label { font-weight: 600; }
+    .form-label {
+        font-weight: 600;
+    }
+
     #image-preview {
         max-height: 300px;
         width: auto;
@@ -64,24 +67,24 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="mb-3">
                         <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
-                        <input type="text" 
-                               class="form-control" 
-                               id="title" 
-                               name="title" 
-                               required 
-                               placeholder="Enter image title">
+                        <input type="text"
+                            class="form-control"
+                            id="title"
+                            name="title"
+                            required
+                            placeholder="Enter image title">
                     </div>
 
                     <div class="mb-3">
                         <label for="image" class="form-label">Upload Image <span class="text-danger">*</span></label>
-                        <input type="file" 
-                               class="form-control" 
-                               id="image" 
-                               name="image" 
-                               required
-                               accept="image/png, image/jpeg, image/jpg, image/webp, image/gif">
+                        <input type="file"
+                            class="form-control"
+                            id="image"
+                            name="image"
+                            required
+                            accept="image/png, image/jpeg, image/jpg, image/webp, image/gif">
                         <div class="form-text">Allowed formats: jpg, jpeg, png, webp, gif. Max size recommended: 2MB.</div>
-                        
+
                         <div class="mt-3 p-2 border rounded bg-light d-none" id="preview-container">
                             <p class="mb-2 text-muted small">Preview:</p>
                             <div class="text-center">
@@ -125,10 +128,17 @@ ob_start();
             if (file) {
                 const fileType = file['type'];
                 const validImageTypes = ['image/gif', 'image/jpeg', 'image/png', 'image/webp'];
-                
+
                 if (!validImageTypes.includes(fileType)) {
                     alert('File yang dipilih bukan gambar yang valid!');
                     this.value = '';
+                    previewContainer.classList.add('d-none');
+                    return;
+                }
+
+                if (file.size > 2097152) {
+                    alert("Ukuran file terlalu besar! Maksimal 2MB");
+                    e.target.value = "";
                     previewContainer.classList.add('d-none');
                     return;
                 }

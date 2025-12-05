@@ -1,31 +1,36 @@
 <?php
-
 /**
- * FILE: admin/pages/staff/edit.php
- * FUNGSI: Halaman form untuk mengedit staff
+ * FILE: admin/pages/subpillars/edit.php
+ * FUNGSI: Halaman form untuk mengedit sub-pillar
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/PillarsController.php';
+require_once __DIR__ . '/../../../includes/database.php';
+require_once __DIR__ . '/../../../controllers/SubPillarsController.php';
+require_once __DIR__ . '/../../../models/Pilars.php'; // Butuh model Parent untuk dropdown
 
-$page_title = 'Edit Pillars';
-$controller = new PillarsController();
+$page_title = 'Edit Sub-pillar';
 
-// Get staff ID
+$database = new Database();
+$db = $database->getConnection();
+
+$controller = new SubPillarsController(); 
+$pillarsModel = new Pilars($db);
+
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
-// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $controller->update($id);
 }
 
-// Get staff data
-$pillars = $controller->getById($id);
+$subPillar = $controller->getById($id);
 
-if (!$pillars) {
-    setFlashMessage('danger', 'Data Pillars tidak ditemukan!');
-    redirect('admin/pages/pilars/index.php');
+if (!$subPillar) {
+    header('Location: ' . ADMIN_URL . 'pages/subpillars/index.php');
+    exit;
 }
+
+$stmtPillars = $pillarsModel->readAll();
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -34,14 +39,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Edit Pillars</h3>
-                <p class="text-subtitle text-muted">Edit data pillars</p>
+                <h3>Edit Sub-pillar</h3>
+                <p class="text-subtitle text-muted">Edit data sub-pillar</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/pilars/index.php">Pillars</a></li>
+                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/subpillars/index.php">Sub-pillar</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Edit</li>
                     </ol>
                 </nav>
@@ -52,55 +57,39 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <section class="section">
         <div class="card border">
             <div class="card-header">
-                <h5 class="card-title">Form Edit Pillars</h5>
+                <h5 class="card-title">Form Edit Sub-pillar</h5>
             </div>
             <div class="card-body">
-                <form action="" method="POST" enctype="multipart/form-data">
+                <form action="" method="POST">
+                    
                     <div class="mb-3">
-                        <label for="title" class="form-label">Nama Pillars <span class="text-danger">*</span></label>
+                        <label for="pilar_id" class="form-label">Parent Pillar <span class="text-danger">*</span></label>
+                        <select class="form-select" id="pilar_id" name="pilar_id" required>
+                            <option value="">-- Select Parent Pillar --</option>
+                            <?php
+                            while ($row = $stmtPillars->fetch(PDO::FETCH_ASSOC)) {
+                                $selected = ($row['id'] == $subPillar['pilar_id']) ? 'selected' : '';
+                                
+                                echo "<option value='" . $row['id'] . "' $selected>" . $row['title'] . "</option>";
+                            }
+                            ?>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Sub-pillar Name <span class="text-danger">*</span></label>
                         <input type="text"
                             class="form-control"
-                            id="title"
-                            name="title"
-                            value="<?php echo htmlspecialchars($pillars['title']); ?>"
+                            id="name"
+                            name="name"
+                            value="<?php echo htmlspecialchars($subPillar['name']); ?>"
                             required
-                            placeholder="Masukkan nama pillars">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="icon_image" class="form-label">Gambar Pillars</label>
-
-                        <?php if ($pillars['icon_image']): ?>
-                            <div class="mb-2">
-                                <img src="<?php echo UPLOAD_URL . 'pilars/' . $pillars['icon_image']; ?>"
-                                    alt="Current Photo"
-                                    class="img-thumbnail"
-                                    style="max-width: 200px;">
-                                <p class="text-muted small mt-1">Gambar saat ini</p>
-                            </div>
-                        <?php endif; ?>
-
-                        <input type="file"
-                            class="form-control"
-                            id="icon_image"
-                            name="icon_image"
-                            accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah gambar.</small>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
-                        <textarea class="form-control"
-                            id="description"
-                            name="description"
-                            rows="5"
-                            required
-                            placeholder="Tuliskan description singkat pillars"><?php echo htmlspecialchars($pillars['description']); ?></textarea>
+                            placeholder="Enter sub-pillar name">
                     </div>
 
                     <div class="d-flex justify-content-between">
-                        <a href="<?php echo ADMIN_URL; ?>pages/pilars/index.php" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left"></i> Kembali
+                        <a href="<?php echo ADMIN_URL; ?>pages/subpillars/index.php" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
                         </a>
                         <button type="submit" class="btn btn-primary">
                             <i class="fas fa-save"></i> Update Data
@@ -113,30 +102,5 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
-$additional_js = '
-<script>
-    // Preview image before upload
-    document.getElementById("icon_image").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            // Check file size (2MB)
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
-                e.target.value = "";
-                return;
-            }
-            
-            // Check file type
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
-                e.target.value = "";
-                return;
-            }
-        }
-    });
-</script>
-';
-
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

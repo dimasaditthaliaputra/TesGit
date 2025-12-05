@@ -1,13 +1,14 @@
 <?php
 /**
- * FILE: models/Staff.php
- * FUNGSI: Model untuk mengelola data sub pillars
+ * FILE: models/SubPilars.php
+ * FUNGSI: Model untuk mengelola data sub_pilar
  */
 
 class SubPilars {
     private $conn;
     private $table = 'sub_pilar';
 
+    // Properti sesuai database
     public $id;
     public $pilar_id;
     public $name;
@@ -16,34 +17,22 @@ class SubPilars {
         $this->conn = $db;
     }
 
-    public function getAllPilars() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY title ASC";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC); // Mengembalikan array untuk looping
-    }
-
-    // Create
     public function create() {
         $query = "INSERT INTO " . $this->table . " 
-                  (title, icon_image, description) 
-                  VALUES (:title, :icon_image, :description) 
+                  (pilar_id, name) 
+                  VALUES (:pilar_id, :name) 
                   RETURNING id";
 
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
-        $this->title = htmlspecialchars(strip_tags($this->title));
-        $this->icon_image = htmlspecialchars(strip_tags($this->icon_image));
-        $this->description = htmlspecialchars(strip_tags($this->description));
+        $this->pilar_id = htmlspecialchars(strip_tags($this->pilar_id));
+        $this->name = htmlspecialchars(strip_tags($this->name));
 
-        // Bind values
-        $stmt->bindParam(':title', $this->title);
-        $stmt->bindParam(':icon_image', $this->icon_image);
-        $stmt->bindParam(':description', $this->description);
+        $stmt->bindParam(':pilar_id', $this->pilar_id);
+        $stmt->bindParam(':name', $this->name);
 
         if ($stmt->execute()) {
-            $row = $stmt->fetch();
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
             $this->id = $row['id'];
             return true;
         }
@@ -51,7 +40,6 @@ class SubPilars {
         return false;
     }
 
-    // Read all
     public function readAll() {
         $query = "SELECT * FROM get_sub_pilar_details()";
         $stmt = $this->conn->prepare($query);
@@ -59,69 +47,38 @@ class SubPilars {
         return $stmt;
     }
 
-    // Read all with pagination
-    public function readPaginated($limit, $offset) {
-        $query = "SELECT * FROM " . $this->table . " 
-                  ORDER BY id DESC 
-                  LIMIT :limit OFFSET :offset";
-        
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':limit', $limit, PDO::PARAM_INT);
-        $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);
-        $stmt->execute();
-        
-        return $stmt;
-    }
-
-    // Count all
-    public function countAll() {
-        $query = "SELECT COUNT(*) as total FROM " . $this->table;
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        $row = $stmt->fetch();
-        return $row['total'];
-    }
-
-    // Read one
     public function readOne() {
         $query = "SELECT * FROM " . $this->table . " WHERE id = :id LIMIT 1";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':id', $this->id);
         $stmt->execute();
 
-        $row = $stmt->fetch();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
-            $this->title = $row['title'];
-            $this->icon_image = $row['icon_image'];
-            $this->description = $row['description'];
+            $this->pilar_id = $row['pilar_id'];
+            $this->name = $row['name'];
             return true;
         }
 
         return false;
     }
 
-    // Update
     public function update() {
         $query = "UPDATE " . $this->table . " 
-                  SET title = :title,
-                      icon_image = :icon_image,
-                      description = :description
+                  SET pilar_id = :pilar_id,
+                      name = :name
                   WHERE id = :id";
 
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
         $this->id = htmlspecialchars(strip_tags($this->id));
-        $this->title = htmlspecialchars(strip_tags($this->title));
-        $this->icon_image = htmlspecialchars(strip_tags($this->icon_image));
-        $this->description = htmlspecialchars(strip_tags($this->description));
+        $this->pilar_id = htmlspecialchars(strip_tags($this->pilar_id));
+        $this->name = htmlspecialchars(strip_tags($this->name));
 
-        // Bind values
         $stmt->bindParam(':id', $this->id);
-        $stmt->bindParam(':title', $this->title);
-        $stmt->bindParam(':icon_image', $this->icon_image);
-        $stmt->bindParam(':description', $this->description);
+        $stmt->bindParam(':pilar_id', $this->pilar_id);
+        $stmt->bindParam(':name', $this->name);
 
         if ($stmt->execute()) {
             return true;
@@ -130,7 +87,6 @@ class SubPilars {
         return false;
     }
 
-    // Delete
     public function delete() {
         $query = "DELETE FROM " . $this->table . " WHERE id = :id";
         $stmt = $this->conn->prepare($query);
@@ -144,20 +100,4 @@ class SubPilars {
 
         return false;
     }
-
-    // Search
-    public function search($keyword) {
-        $query = "SELECT * FROM " . $this->table . " 
-                  WHERE title ILIKE :keyword 
-                     OR description ILIKE :keyword
-                  ORDER BY id DESC";
-        
-        $stmt = $this->conn->prepare($query);
-        $keyword = "%{$keyword}%";
-        $stmt->bindParam(':keyword', $keyword);
-        $stmt->execute();
-        
-        return $stmt;
-    }
 }
-?>

@@ -70,15 +70,16 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <div class="mb-3">
                         <label for="icon_image" class="form-label">Gambar Pillars</label>
 
-                        <?php if ($pillars['icon_image']): ?>
-                            <div class="mb-2">
-                                <img src="<?php echo UPLOAD_URL . 'pilars/' . $pillars['icon_image']; ?>"
+                        <div id="image-preview-container" class="mb-2">
+                            <?php if ($pillars['icon_image'] && file_exists(UPLOAD_DIR . 'pillars/' . $pillars['icon_image'])): ?>
+                                <img src="<?php echo UPLOAD_URL . 'pillars/' . $pillars['icon_image']; ?>"
                                     alt="Current Photo"
                                     class="img-thumbnail"
+                                    id="img-preview"
                                     style="max-width: 200px;">
-                                <p class="text-muted small mt-1">Gambar saat ini</p>
-                            </div>
-                        <?php endif; ?>
+                                <p class="text-muted small mt-1" id="img-caption">Gambar saat ini</p>
+                            <?php endif; ?>
+                        </div>
 
                         <input type="file"
                             class="form-control"
@@ -113,11 +114,13 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
-$additional_js = '
+ob_start();
+?>
 <script>
     // Preview image before upload
     document.getElementById("icon_image").addEventListener("change", function(e) {
         const file = e.target.files[0];
+        
         if (file) {
             // Check file size (2MB)
             if (file.size > 2097152) {
@@ -125,18 +128,42 @@ $additional_js = '
                 e.target.value = "";
                 return;
             }
-            
-            // Check file type
+        
             const validTypes = ["image/jpeg", "image/jpg", "image/png"];
             if (!validTypes.includes(file.type)) {
                 alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
                 e.target.value = "";
                 return;
             }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const container = document.getElementById('image-preview-container');
+                let img = document.getElementById('img-preview');
+                let caption = document.getElementById('img-caption');
+
+                if (!img) {
+                    img = document.createElement('img');
+                    img.id = 'img-preview';
+                    img.className = 'img-thumbnail';
+                    img.style.maxWidth = '200px';
+                    container.appendChild(img);
+
+                    caption = document.createElement('p');
+                    caption.id = 'img-caption';
+                    caption.className = 'text-muted small mt-1';
+                    container.appendChild(caption);
+                }
+
+                img.src = e.target.result;
+                caption.innerText = 'Preview Gambar Baru';
+            }
+            reader.readAsDataURL(file);
         }
     });
 </script>
-';
 
+<?php
+$additional_js = ob_get_clean();
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>
