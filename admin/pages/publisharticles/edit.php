@@ -1,6 +1,6 @@
 <?php
 /**
- * FILE: admin/pages/publish_articles/edit.php
+ * FILE: admin/pages/publisharticles/edit.php
  * FUNCTION: Halaman form untuk mengedit publish article
  */
 
@@ -53,7 +53,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/publish_articles/index.php">Publish Articles</a></li>
+                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/publisharticles/index.php">Publish Articles</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Edit</li>
                     </ol>
                 </nav>
@@ -108,7 +108,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
 
                     <div class="d-flex justify-content-between">
-                        <a href="<?php echo ADMIN_URL; ?>pages/publish_articles/index.php" class="btn btn-secondary">
+                        <a href="<?php echo ADMIN_URL; ?>pages/publisharticles/index.php" class="btn btn-secondary">
                             <i class="fas fa-arrow-left"></i> Back
                         </a>
                         <button type="submit" class="btn btn-primary">
