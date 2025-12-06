@@ -13,9 +13,9 @@ $data = $controller->getAll();
 
 $facilitiesList = [];
 foreach ($data as $facility) {
-     if ($facility['image_facility'] && file_exists(UPLOAD_DIR . 'faci$facility/' . $facility    ['image_facility'])) {
-        $photo = '<img src="' . UPLOAD_URL . 'faci$facility/' . $facility  ['image_facility'] . '" 
-             alt="' . htmlspecialchars($facility ['title']) . '" 
+     if ($facility['image_facility'] && file_exists(UPLOAD_DIR . 'facilities/' . $facility['image_facility'])) {
+        $photo = '<img src="' . UPLOAD_URL . 'facilities/' . $facility['image_facility'] . '" 
+             alt="' . htmlspecialchars($facility ['facility_name']) . '" 
              class="img-thumbnail"
              style="width:60px;height:60px;object-fit:cover;">
     ';
