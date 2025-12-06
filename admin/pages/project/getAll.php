@@ -5,7 +5,6 @@ require_once __DIR__ . '/../../../controllers/ProjectController.php';
 $controller = new ProjectController();
 $data = $controller->getAll(); 
 
-// Data sudah dalam bentuk array asosiatif
 $projectList = [];
 foreach ($data as $project) {
     $projectList[] = [
@@ -14,13 +13,11 @@ foreach ($data as $project) {
         'category' => $project['category'],
         'is_present' => $project['is_present'],
         'short_description' => $project['short_description']
-        // Tidak perlu mengirim gambar_project di sini karena tidak ditampilkan
     ];
 }
 
 header('Content-Type: application/json');
 
-// Format JSON yang diharapkan DataTables
 echo json_encode([
     'data' => $projectList
 ]);
