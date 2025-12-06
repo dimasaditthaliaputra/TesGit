@@ -27,6 +27,7 @@ $flash = getFlashMessage();
 
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/datatables.net-bs5/css/dataTables.bootstrap5.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/compiled/css/table-datatable-jquery.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/choices.js/public/assets/styles/choices.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/sweetalert2/sweetalert2.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/select2/dist/css/select2.min.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/select2/dist/css/select2-bootstrap-5-theme.min.css">

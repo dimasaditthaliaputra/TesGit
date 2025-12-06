@@ -15,6 +15,18 @@ $controller = new FacilitiesController();
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
 
+<style>
+    #table-facility img {
+        cursor: pointer;
+        transition: transform 0.2s;
+        border-radius: 5px;
+    }
+    #table-facility img:hover {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+</style>
+
 <div class="page-heading">
     <div class="page-title">
         <div class="row">
@@ -49,7 +61,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <thead>
                             <tr>
                                 <th width="5%" class="text-center">No</th>
-                                <th width="10%">Image</th>
+                                <th width="10%" class="text-center">Image</th>
                                 <th>Name</th>
                                 <th>Description</th>
                                 <th class="text-center">Quantity</th>
@@ -63,6 +75,20 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
         </div>
     </section>
+</div>
+
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imagePreviewLabel">Image Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center bg-light">
+                <img src="" id="previewImageTarget" class="img-fluid rounded" style="max-height: 80vh;" alt="Preview">
+            </div>
+        </div>
+    </div>
 </div>
 
 <?php
@@ -90,6 +116,7 @@ ob_start();
                     data: "image_facility",
                     orderable: false,
                     searchable: false,
+                    className: "text-center"
                 },
                 {
                     data: "facility_name",
@@ -150,6 +177,17 @@ ob_start();
                 }
             }
         });
+    });
+
+    $('#table-facility').on('click', 'img', function() {
+        var src = $(this).attr('src');
+        var alt = $(this).attr('alt') || 'Image Preview';
+
+        $('#previewImageTarget').attr('src', src);
+        $('#imagePreviewLabel').text(alt);
+
+        var myModal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
+        myModal.show();
     });
 </script>
 

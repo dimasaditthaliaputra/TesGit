@@ -90,7 +90,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                         <?php if ($facility['image_facility']): ?>
                             <div class="mb-2">
-                                <img src="<?php echo UPLOAD_URL . 'facility/' . $facility['image_facility']; ?>"
+                                <img src="<?php echo UPLOAD_URL . 'facilities/' . $facility['image_facility']; ?>"
                                     alt="Current Photo"
                                     class="img-thumbnail"
                                     style="max-width: 200px;">
@@ -113,7 +113,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             name="description"
                             rows="5"
                             required
-                            placeholder="Tuliskan description singkat facility"></textarea>
+                            placeholder="Tuliskan description singkat facility"><?php echo htmlspecialchars($facility['description']); ?></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">
