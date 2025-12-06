@@ -100,6 +100,7 @@ ob_start();
                     data: "is_present",
                     orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data) {
                         if (data == 1) {
                             return '<span class="badge bg-success">In Progress</span>';
