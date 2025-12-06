@@ -88,13 +88,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                             if (isset($news->is_publish) && $news->is_publish == 1) {
                                 $isChecked = 'checked';
-                            } elseif (isset($news->status) && ($news->status == 'Published' || $news->status == 1)) {
+                            } elseif (isset($news->is_publish) && ($news->is_publish == 'Published' || $news->is_publish == 1)) {
                                 $isChecked = 'checked';
                             }
                             ?>
 
                             <input class="form-check-input" type="checkbox" id="is_publish" name="is_publish" value="1" <?php echo $isChecked; ?>>
                             <label class="form-check-label" for="is_publish">Publish This News?</label>
+                            <div class="form-text">If disabled, the news will be saved as Draft.</div>
                         </div>
                     </div>
 
@@ -121,7 +122,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             id="image_name"
                             name="image_name"
                             accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Leave empty if you don't want to change the image.</small>
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB. Leave empty if you don't want to change the image.</small>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -186,8 +187,8 @@ ob_start();
         imageInput.addEventListener("change", function(e) {
             const file = e.target.files[0];
             if (file) {
-                if (file.size > 2097152) {
-                    alert("File size too large! Maximum 2MB");
+                if (file.size > 512000) {
+                    alert("File size too large! Maximum 500KB");
                     e.target.value = "";
                     return;
                 }
