@@ -90,7 +90,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             id="image_name"
                             name="image_name"
                             accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB</small>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -169,8 +169,8 @@ ob_start();
     document.getElementById("image_name").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
-            if (file.size > 2097152) {
-                alert("File size too large! Maximum 2MB");
+            if (file.size > 512000) {
+                alert("File size too large! Maximum 500KB");
                 e.target.value = "";
                 return;
             }
