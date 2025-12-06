@@ -1,22 +1,22 @@
 <?php
 /**
- * FILE: controllers/StaffController.php
- * FUNGSI: Controller untuk menangani operasi CRUD equipments
+ * FILE: controllers/EquipmentsController.php
+ * FUNCTION: Controller untuk menangani operasi CRUD equipments
  */
 
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/database.php';
-require_once __DIR__ . '/../models/Hardware.php';
+require_once __DIR__ . '/../models/Equipments.php';
 require_once __DIR__ . '/../helpers/functions.php';
 
-class HardwareController {
+class EquipmentsController {
     private $db;
     private $equipments;
 
     public function __construct() {
         $database = new Database();
         $this->db = $database->getConnection();
-        $this->equipments = new Hardware($this->db);
+        $this->equipments = new Equipments($this->db);
     }
 
     // Handle Create
@@ -25,7 +25,9 @@ class HardwareController {
             $this->equipments->equipment_name = sanitize($_POST['equipment_name']);
             $this->equipments->description = sanitize($_POST['description']);
             $this->equipments->manufacture_year = sanitize($_POST['manufacture_year']);
-            $this->equipments->condition = sanitize($_POST['condition']);
+            
+            // Mengambil input 'status' dari form (bukan 'condition')
+            $this->equipments->status = sanitize($_POST['status']);
 
             // Handle file upload
             if (isset($_FILES['image_name']) && $_FILES['image_name']['error'] === 0) {
@@ -35,7 +37,7 @@ class HardwareController {
                     $this->equipments->image_name = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/hardware/index.php');
+                    redirect('admin/pages/equipments/index.php');
                     return;
                 }
             } else {
@@ -43,12 +45,12 @@ class HardwareController {
             }
 
             if ($this->equipments->create()) {
-                setFlashMessage('success', 'Data equipments berhasil ditambahkan!');
+                setFlashMessage('success', 'Equipment added successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan data equipments!');
+                setFlashMessage('danger', 'Failed to add equipment!');
             }
 
-            redirect('admin/pages/hardware/index.php');
+            redirect('admin/pages/equipments/index.php');
         }
     }
 
@@ -59,8 +61,8 @@ class HardwareController {
             
             // Get old data
             if (!$this->equipments->readOne()) {
-                setFlashMessage('danger', 'Data equipments tidak ditemukan!');
-                redirect('admin/pages/hardware/index.php');
+                setFlashMessage('danger', 'Equipment not found!');
+                redirect('admin/pages/equipments/index.php');
                 return;
             }
 
@@ -69,7 +71,9 @@ class HardwareController {
             $this->equipments->equipment_name = sanitize($_POST['equipment_name']);
             $this->equipments->description = sanitize($_POST['description']);
             $this->equipments->manufacture_year = sanitize($_POST['manufacture_year']);
-            $this->equipments->condition = sanitize($_POST['condition']);
+            
+            // Update status
+            $this->equipments->status = sanitize($_POST['status']);
 
             // Handle file upload
             if (isset($_FILES['image_name']) && $_FILES['image_name']['error'] === 0) {
@@ -83,7 +87,7 @@ class HardwareController {
                     $this->equipments->image_name = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/hardware/index.php');
+                    redirect('admin/pages/equipments/index.php');
                     return;
                 }
             } else {
@@ -92,12 +96,12 @@ class HardwareController {
             }
 
             if ($this->equipments->update()) {
-                setFlashMessage('success', 'Data equipments berhasil diupdate!');
+                setFlashMessage('success', 'Equipment updated successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data equipments!');
+                setFlashMessage('danger', 'Failed to update equipment!');
             }
 
-            redirect('admin/pages/hardware/index.php');
+            redirect('admin/pages/equipments/index.php');
         }
     }
 
@@ -114,15 +118,15 @@ class HardwareController {
                 if ($foto) {
                     deleteFile($foto, 'equipments');
                 }
-                setFlashMessage('success', 'Data equipments berhasil dihapus!');
+                setFlashMessage('success', 'Equipment deleted successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data equipments!');
+                setFlashMessage('danger', 'Failed to delete equipment!');
             }
         } else {
-            setFlashMessage('danger', 'Data equipments tidak ditemukan!');
+            setFlashMessage('danger', 'Equipment not found!');
         }
 
-        redirect('admin/pages/hardware/index.php');
+        redirect('admin/pages/equipments/index.php');
     }
 
     // Get all equipments
@@ -140,24 +144,10 @@ class HardwareController {
                 'description' => $this->equipments->description,
                 'image_name' => $this->equipments->image_name,
                 'manufacture_year' => $this->equipments->manufacture_year,
-                'condition' => $this->equipments->condition
+                'status' => $this->equipments->status // Key 'status' untuk view
             ];
         }
         return null;
-    }
-
-    // Get paginated equipments
-    public function getPaginated($page = 1, $limit = 10) {
-        $total = $this->equipments->countAll();
-        $pagination = paginate($total, $limit, $page);
-        
-        $hardwareList = $this->equipments->readPaginated($limit, $pagination['offset']);
-        
-        return [
-            'data' => $hardwareList,
-            'pagination' => $pagination,
-            'total' => $total
-        ];
     }
 }
 ?>

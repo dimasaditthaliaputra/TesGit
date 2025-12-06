@@ -100,8 +100,7 @@ $flash = getFlashMessage();
                         $content_keywords = [
                             'staff',
                             'news',
-                            'hardware',
-                            'equipment', // Handle both naming conventions
+                            'equipments', // Handle both naming conventions
                             'products',
                             'partners',
                             'partner',
@@ -111,10 +110,9 @@ $flash = getFlashMessage();
                             'project',
                             'member',
                             'content',
-                            'galery',
                             'facilities',
-                            'ruangan',
-                            'room'
+                            'room',
+                            'publisharticles'
                         ];
 
                         $is_content_active = '';
@@ -144,15 +142,15 @@ $flash = getFlashMessage();
                                     </a>
                                 </li>
 
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'hardware') !== false || strpos($_SERVER['PHP_SELF'], 'equipment') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/equipment/index.php" class="submenu-link">
-                                        <span>Equipment</span>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'equipments') !== false || strpos($_SERVER['PHP_SELF'], 'equipments') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/equipments/index.php" class="submenu-link">
+                                        <span>Equipments</span>
                                     </a>
                                 </li>
 
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'products') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/products/index.php" class="submenu-link">
-                                        <span>Product</span>
+                                        <span>Products</span>
                                     </a>
                                 </li>
 
@@ -204,7 +202,7 @@ $flash = getFlashMessage();
                                     </a>
                                 </li>
 
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'ruangan') !== false || strpos($_SERVER['PHP_SELF'], 'room') !== false) ? 'active' : ''; ?>">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'room') !== false || strpos($_SERVER['PHP_SELF'], 'room') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/room/index.php" class="submenu-link">
                                         <span>Room</span>
                                     </a>

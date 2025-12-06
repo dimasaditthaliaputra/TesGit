@@ -1,10 +1,10 @@
 <?php
 /**
- * FILE: models/Staff.php
- * FUNGSI: Model untuk mengelola data staff
+ * FILE: models/Equipments.php
+ * FUNCTION: Model for managing equipment data (Using 'status' column)
  */
 
-class Alat {
+class Equipments {
     private $conn;
     private $table = 'equipments';
 
@@ -13,7 +13,7 @@ class Alat {
     public $description;
     public $image_name;
     public $manufacture_year;
-    public $condition;
+    public $status; // Kembali ke 'status'
 
     public function __construct($db) {
         $this->conn = $db;
@@ -21,9 +21,10 @@ class Alat {
 
     // Create
     public function create() {
+        // Query menggunakan kolom 'status'
         $query = "INSERT INTO " . $this->table . " 
-                  (equipment_name, description, image_name, manufacture_year, condition) 
-                  VALUES (:equipment_name, :description, :image_name, :manufacture_year, :condition) 
+                  (equipment_name, description, image_name, manufacture_year, status) 
+                  VALUES (:equipment_name, :description, :image_name, :manufacture_year, :status) 
                   RETURNING id";
 
         $stmt = $this->conn->prepare($query);
@@ -32,18 +33,24 @@ class Alat {
         $this->equipment_name = htmlspecialchars(strip_tags($this->equipment_name));
         $this->description = htmlspecialchars(strip_tags($this->description));
         $this->image_name = htmlspecialchars(strip_tags($this->image_name));
-        $this->manufacture_year = htmlspecialchars(strip_tags($this->manufacture_year));
-        $this->condition = htmlspecialchars(strip_tags($this->condition));
+        $this->status = htmlspecialchars(strip_tags($this->status));
+
+        // CRITICAL FIX: Handle Empty Integer for PostgreSQL
+        if (empty($this->manufacture_year)) {
+            $this->manufacture_year = null;
+        } else {
+            $this->manufacture_year = htmlspecialchars(strip_tags($this->manufacture_year));
+        }
 
         // Bind values
         $stmt->bindParam(':equipment_name', $this->equipment_name);
         $stmt->bindParam(':description', $this->description);
         $stmt->bindParam(':image_name', $this->image_name);
         $stmt->bindParam(':manufacture_year', $this->manufacture_year);
-        $stmt->bindParam(':condition', $this->condition);
+        $stmt->bindParam(':status', $this->status);
 
         if ($stmt->execute()) {
-            $row = $stmt->fetch();
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
             $this->id = $row['id'];
             return true;
         }
@@ -78,7 +85,7 @@ class Alat {
         $query = "SELECT COUNT(*) as total FROM " . $this->table;
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
-        $row = $stmt->fetch();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
         return $row['total'];
     }
 
@@ -89,14 +96,14 @@ class Alat {
         $stmt->bindParam(':id', $this->id);
         $stmt->execute();
 
-        $row = $stmt->fetch();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
             $this->equipment_name = $row['equipment_name'];
             $this->description = $row['description'];
             $this->image_name = $row['image_name'];
             $this->manufacture_year = $row['manufacture_year'];
-            $this->condition = $row['condition'];
+            $this->status = $row['status']; // Map 'status' from DB
             return true;
         }
 
@@ -107,10 +114,10 @@ class Alat {
     public function update() {
         $query = "UPDATE " . $this->table . " 
                   SET equipment_name = :equipment_name,
-                  description = :description,
+                      description = :description,
                       image_name = :image_name,
                       manufacture_year = :manufacture_year,
-                      condition = :condition
+                      status = :status
                   WHERE id = :id";
 
         $stmt = $this->conn->prepare($query);
@@ -120,8 +127,14 @@ class Alat {
         $this->equipment_name = htmlspecialchars(strip_tags($this->equipment_name));
         $this->description = htmlspecialchars(strip_tags($this->description));
         $this->image_name = htmlspecialchars(strip_tags($this->image_name));
-        $this->manufacture_year = htmlspecialchars(strip_tags($this->manufacture_year));
-        $this->condition = htmlspecialchars(strip_tags($this->condition));
+        $this->status = htmlspecialchars(strip_tags($this->status));
+        
+        // CRITICAL FIX: Handle Empty Integer for PostgreSQL
+        if (empty($this->manufacture_year)) {
+            $this->manufacture_year = null;
+        } else {
+            $this->manufacture_year = htmlspecialchars(strip_tags($this->manufacture_year));
+        }
 
         // Bind values
         $stmt->bindParam(':id', $this->id);
@@ -129,7 +142,7 @@ class Alat {
         $stmt->bindParam(':description', $this->description);
         $stmt->bindParam(':image_name', $this->image_name);
         $stmt->bindParam(':manufacture_year', $this->manufacture_year);
-        $stmt->bindParam(':condition', $this->condition);
+        $stmt->bindParam(':status', $this->status);
 
         if ($stmt->execute()) {
             return true;
@@ -157,7 +170,7 @@ class Alat {
     public function search($keyword) {
         $query = "SELECT * FROM " . $this->table . " 
                   WHERE equipment_name ILIKE :keyword 
-                     OR description ILIKE :keyword
+                  OR description ILIKE :keyword
                   ORDER BY id DESC";
         
         $stmt = $this->conn->prepare($query);
