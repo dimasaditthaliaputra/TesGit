@@ -154,7 +154,7 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </section>
 
-    <section class="py-5 bg-light">
+    <section class="py-5 bg-white">
         <div class="container py-4">
             <div class="row g-4">
                 <?php if (count($news_list) > 0): ?>
@@ -210,8 +210,8 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
     </section>
-
+    
+    <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
-
 </body>
 </html>

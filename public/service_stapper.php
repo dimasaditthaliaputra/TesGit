@@ -317,26 +317,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="stepper-wrapper">
                 <div class="step-item active" id="stepIndicator1">
                     <div class="step-circle">1</div>
-                    <div class="step-text">Data Diri</div>
+                    <div class="step-text">Personal Details</div>
                 </div>
                 <div class="step-item" id="stepIndicator2">
                     <div class="step-circle">2</div>
-                    <div class="step-text">Waktu</div>
+                    <div class="step-text">Time & Activity</div>
                 </div>
                 <div class="step-item" id="stepIndicator3">
                     <div class="step-circle">3</div>
-                    <div class="step-text">Alat</div>
+                    <div class="step-text">Equipment</div>
                 </div>
                 <div class="step-item" id="stepIndicator4">
                     <div class="step-circle">4</div>
-                    <div class="step-text">Konfirmasi</div>
+                    <div class="step-text">Confirmation</div>
                 </div>
             </div>
 
             <form action="" method="POST" id="bookingForm" enctype="multipart/form-data">
 
                 <div id="step1" class="step-content">
-                    <h6 class="mb-4 text-muted border-bottom pb-2">Step 1: Informasi Peminjam</h6>
+                    <h5 class="mb-4 text-primary fw-bold">Detail Informasi Peminjam</h5>
+                    <p class="text-muted small mb-4">Mohon lengkapi data pribadi dan instansi Anda untuk keperluan verifikasi dan pencatatan.</p>
                     <div class="mb-3"><label class="small">Nama Lengkap</label><input type="text" id="inpName" name="name" class="form-control" required></div>
                     <div class="mb-3"><label class="small">No. WhatsApp</label><input type="number" id="inpPhone" name="phone_number" class="form-control" required></div>
                     <div class="mb-3"><label class="small">Asal Instansi</label><input type="text" id="inpInst" name="institution" class="form-control" required></div>
@@ -354,7 +355,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div id="step2" class="step-content" style="display: none;">
-                    <h6 class="mb-4 text-muted border-bottom pb-2">Step 2: Waktu & Kegiatan</h6>
+                    <h5 class="mb-4 text-primary fw-bold">Pengaturan Waktu & Kegiatan</h5>
+                    <p class="text-muted small mb-4">Tentukan nama kegiatan serta periode waktu penggunaan ruangan yang Anda butuhkan.</p>
                     <div class="mb-3"><label class="small">Nama Kegiatan</label><input type="text" id="inpActivity" name="activity_name" class="form-control" required></div>
                     <div class="row">
                         <div class="col-md-6 mb-3"><label class="small">Mulai</label><input type="datetime-local" id="inpStart" name="start_time" class="form-control" required></div>
@@ -367,9 +369,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div id="step3" class="step-content" style="display: none;">
-                    <h6 class="mb-4 text-muted border-bottom pb-2">Step 3: Pinjam Alat (Opsional)</h6>
-                    <div class="alert alert-info py-2 small"><i class="bi bi-info-circle"></i> Centang alat yang ingin dipinjam.</div>
-
+                    <h5 class="mb-4 text-primary fw-bold">Permintaan Peminjaman Alat</h5>
+                    <p class="text-muted small mb-4">Jika Anda membutuhkan peralatan pendukung, silakan centang alat dari daftar di bawah. Ketersediaan akan dikonfirmasi oleh Admin.</p>
                     <div style="max-height: 350px; overflow-y: auto; padding-right: 5px;">
                         <?php if (count($list_alat) > 0): ?>
                             <?php foreach ($list_alat as $alat):
@@ -398,7 +399,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
 
                 <div id="step4" class="step-content" style="display: none;">
-                    <h6 class="mb-4 text-muted border-bottom pb-2">Step 4: Unggah & Konfirmasi</h6>
+                    <h6 class="mb-4 text-muted border-bottom pb-2">Unggah & Konfirmasi</h6>
                     <div class="upload-area">
                         <i class="bi bi-cloud-arrow-up fs-1 text-primary"></i>
                         <p class="text-muted small mb-2 fw-bold">Unggah Surat/KTM</p>
