@@ -109,17 +109,19 @@ ob_start();
                 {
                     data: "capacity",
                     orderable: true,
-                    searchable: true
+                    searchable: true,
+                    className: "text-center"
                 },
                 {
                     data: "is_accessible",
                     orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data) {
                         let badgeClass = 'bg-secondary';
                         let text = 'Unavailable';
 
-                        if (data) {
+                        if (data === 'Available') {
                             badgeClass = 'bg-success';
                             text = 'Available';
                         }

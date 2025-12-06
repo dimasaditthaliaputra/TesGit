@@ -58,30 +58,26 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="room_name" class="form-label">Room Name <span class="text-danger">*</span></label>
-                                <input type="text"
-                                    class="form-control"
-                                    id="room_name"
-                                    name="room_name"
-                                    value="<?php echo htmlspecialchars($ruang['room_name']); ?>"
-                                    required
-                                    placeholder="Enter room name">
-                            </div>
+                    <div class="mb-3">
+                        <label for="room_name" class="form-label">Room Name <span class="text-danger">*</span></label>
+                        <input type="text"
+                            class="form-control"
+                            id="room_name"
+                            name="room_name"
+                            value="<?php echo htmlspecialchars($ruang['room_name']); ?>"
+                            required
+                            placeholder="Enter room name">
+                    </div>
 
-                            <div class="mb-3">
-                                <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
-                                <input type="text"
-                                    class="form-control"
-                                    id="location"
-                                    name="location"
-                                    value="<?php echo htmlspecialchars($ruang['location']); ?>"
-                                    required
-                                    placeholder="Enter location">
-                            </div>
-                        </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
+                        <input type="text"
+                            class="form-control"
+                            id="location"
+                            name="location"
+                            value="<?php echo htmlspecialchars($ruang['location']); ?>"
+                            required
+                            placeholder="Enter location">
                     </div>
 
                     <div class="mb-3">
@@ -125,7 +121,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             id="image_room"
                             name="image_room"
                             accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Leave blank if you don't want to change the image.</small>
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB. Leave blank if you don't want to change the image.</small>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -149,9 +145,9 @@ $additional_js = '
     document.getElementById("image_room").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
-            // Check file size (2MB)
-            if (file.size > 2097152) {
-                alert("File size is too large! Maximum 2MB");
+            // Check file size (500kb)
+            if (file.size > 512000) {
+                alert("File size is too large! Maximum 500KB");
                 e.target.value = "";
                 return;
             }
