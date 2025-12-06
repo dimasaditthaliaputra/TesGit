@@ -46,7 +46,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <thead>
                             <tr>
                                 <th width="5%" class="text-center">No</th>
-                                <th width="25%">Project Name</th>
+                                <th width="20%">Project Name</th>
                                 <th>Article Title</th>
                                 <th width="10%" class="text-center">Year</th>
                                 <th width="15%" class="text-center">Action</th>
