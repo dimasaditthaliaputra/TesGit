@@ -6,16 +6,16 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/AlatController.php';
+require_once __DIR__ . '/../../../controllers/EquipmentsController.php';
 
-$controller = new AlatController();
+$controller = new EquipmentsController();
 
 $data = $controller->getAll();
 
 $equipList = [];
 foreach ($data as $item) {
-    if ($item['image_name'] && file_exists(UPLOAD_DIR . 'equipment/' . $item['image_name'])) {
-        $photo = '<img src="' . UPLOAD_URL . 'equipment/' . $item['image_name'] . '" 
+    if ($item['image_name'] && file_exists(UPLOAD_DIR . 'equipments/' . $item['image_name'])) {
+        $photo = '<img src="' . UPLOAD_URL . 'equipments/' . $item['image_name'] . '" 
              alt="' . htmlspecialchars($item['equipment_name']) . '" 
              class="img-thumbnail"
              style="width:60px;height:60px;object-fit:cover;">
@@ -35,7 +35,8 @@ foreach ($data as $item) {
         'equipment_name' => $item['equipment_name'],
         'description' => $item['description'],
         'manufacture_year' => $item['manufacture_year'],
-        'condition' => $item['condition'],
+        'image_name' => $photo,
+        'status' => $item['status'],
     ];
 }
 

@@ -7,7 +7,7 @@
 
 require_once __DIR__ . '/../../../includes/config.php';
 
-$page_title = 'Equipment Data';
+$page_title = 'Equipments Data';
 $use_datatables = true;
 
 include __DIR__ . '/../../../includes/admin_header.php';
@@ -17,14 +17,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Equipment Data</h3>
+                <h3>Equipments Data</h3>
                 <p class="text-subtitle text-muted">List of equipment data in Lab InLET</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Equipment</li>
+                        <li class="breadcrumb-item active" aria-current="page">Equipments</li>
                     </ol>
                 </nav>
             </div>
@@ -35,9 +35,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="card border">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Equipment List</h5>
-                    <a href="<?php echo ADMIN_URL; ?>pages/equipment/create.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Add Equipment
+                    <h5 class="card-title">Equipments List</h5>
+                    <a href="<?php echo ADMIN_URL; ?>pages/equipments/create.php" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Equipments
                     </a>
                 </div>
             </div>
@@ -51,7 +51,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                 <th>Name</th>
                                 <th>Description</th>
                                 <th>Year of Purchase</th>
-                                <th>Condition</th>
+                                <th>Status</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -72,7 +72,7 @@ ob_start();
         $("#table-equipment").DataTable({
             "processing": true,
             "serverSide": false,
-            "ajax": "<?php echo ADMIN_URL . 'pages/equipment/getAll.php'; ?>",
+            "ajax": "<?php echo ADMIN_URL . 'pages/equipments/getAll.php'; ?>",
             "columns": [{
                     data: null,
                     name: "order",
@@ -113,8 +113,8 @@ ob_start();
                     className: "text-center",
                 },
                 {
-                    data: "condition",
-                    name: "condition",
+                    data: "status",
+                    name: "status",
                     orderable: false,
                     searchable: false,
                     className: "text-center",
@@ -128,12 +128,12 @@ ob_start();
                     render: function(data, type, row) {
                         return `
                             <div class="btn-group" role="group">
-                                <a href="<?php echo ADMIN_URL; ?>pages/equipment/edit.php?id=${row.id}" 
+                                <a href="<?php echo ADMIN_URL; ?>pages/equipments/edit.php?id=${row.id}" 
                                    class="btn btn-sm btn-warning" 
                                    title="Edit">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
-                                <a href="<?php echo ADMIN_URL; ?>pages/equipment/delete.php?id=${row.id}" 
+                                <a href="<?php echo ADMIN_URL; ?>pages/equipments/delete.php?id=${row.id}" 
                                    class="btn btn-sm btn-danger" 
                                    title="Delete"
                                    onclick="return confirm('Are you sure you want to delete this equipment?')">

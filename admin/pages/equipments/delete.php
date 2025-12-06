@@ -5,16 +5,16 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/AlatController.php';
+require_once __DIR__ . '/../../../controllers/EquipmentsController.php';
 
 // Get staff ID
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 if ($id > 0) {
-    $controller = new AlatController();
+    $controller = new EquipmentsController();
     $controller->delete($id);
 } else {
-    setFlashMessage('danger', 'ID hardware tidak valid!');
-    redirect('admin/pages/hardware/index.php');
+    setFlashMessage('danger', 'ID equipment tidak valid!');
+    redirect('admin/pages/equipments/index.php');
 }
 ?>
