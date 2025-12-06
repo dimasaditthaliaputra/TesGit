@@ -26,13 +26,6 @@ class NewsController
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-            // 2. Cek apakah user sudah login
-            if (!isset($_SESSION['id'])) {
-                setFlashMessage('danger', 'Sesi anda habis. Silakan login ulang.');
-                header("Location: " . ADMIN_URL . "pages/auth/login.php");
-                return;
-            }
-
             $this->news->title = sanitize($_POST['title']);
 
             // 3. PENTING: Ambil Content APA ADANYA (Raw HTML untuk Summernote)
