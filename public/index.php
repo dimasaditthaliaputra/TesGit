@@ -30,7 +30,16 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
 // 5. Staff (PENTING: Kita butuh data ini untuk slider)
 $stmt = $db->query("SELECT * FROM staff ORDER BY id ASC");
 $staffs = $stmt->fetchAll(PDO::FETCH_ASSOC);
-$total_staff = count($staffs); // Hitung jumlah untuk JS
+$total_staff = count($staffs); // Hitung jumlah untuk JS 
+
+// 6. Projects (Work In Progress) - Tambahkan ini
+$sql_wip = "SELECT id, project_title, category, start_date, short_description 
+            FROM projects 
+            WHERE is_present = TRUE 
+            ORDER BY start_date DESC";
+$stmt = $db->prepare($sql_wip);
+$stmt->execute();
+$projects_wip = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -48,6 +57,8 @@ $total_staff = count($staffs); // Hitung jumlah untuk JS
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
     
     <?php include __DIR__ . '/content.php'; ?>
+    
+    <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 

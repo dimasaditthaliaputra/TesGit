@@ -145,7 +145,8 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
 
         </div>
     </section>
-
+    
+    <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
 </body>
