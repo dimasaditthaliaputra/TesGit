@@ -18,7 +18,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Project Data</h3>
-                <p class="text-subtitle text-muted">Manage Lab project / portfolio data</p>
+                <p class="text-subtitle text-muted">Manage Lab project</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -94,7 +94,7 @@ ob_start();
                 {
                     data: "category",
                     orderable: false,
-                    searchable: false
+                    searchable: true
                 },
                 {
                     data: "is_present",
