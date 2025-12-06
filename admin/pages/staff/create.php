@@ -23,8 +23,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Tambah Staff</h3>
-                <p class="text-subtitle text-muted">Tambah data staff baru</p>
+                <h3>Add Staff</h3>
+                <p class="text-subtitle text-muted">Add new staff data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -41,98 +41,44 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <section class="section">
         <div class="card border">
             <div class="card-header">
-                <h5 class="card-title">Form Tambah Staff</h5>
+                <h5 class="card-title">Form Add Staff</h5>
             </div>
             <div class="card-body">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="biodata-tab" data-bs-toggle="tab" data-bs-target="#biodata" type="button" role="tab" aria-controls="biodata" aria-selected="true">Biodata</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pillars-tab" data-bs-toggle="tab" data-bs-target="#pillars" type="button" role="tab" aria-controls="pillars" aria-selected="false">Pillars</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button" role="tab" aria-controls="details" aria-selected="false">Details</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="publications-tab" data-bs-toggle="tab" data-bs-target="#publications" type="button" role="tab" aria-controls="publications" aria-selected="false">Publications</button>
+                    </li>
+                </ul>
                 <form action="" method="POST" enctype="multipart/form-data">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="name" class="form-label">Nama Staff <span class="text-danger">*</span></label>
-                                <input type="text"
-                                    class="form-control"
-                                    id="name"
-                                    name="name"
-                                    required
-                                    placeholder="Masukkan nama staff">
-                            </div>
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="biodata" role="tabpanel" aria-labelledby="biodata-tab">
+                            <?php include __DIR__ . '/partials/create/biodataform.php' ?>
                         </div>
-
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="position" class="form-label">Jabatan <span class="text-danger">*</span></label>
-                                <input type="text"
-                                    class="form-control"
-                                    id="position"
-                                    name="position"
-                                    required
-                                    placeholder="Contoh: Kepala Lab, Dosen, Peneliti">
-                            </div>
+                        <div class="tab-pane fade" id="pillars" role="tabpanel" aria-labelledby="pillars-tab">
+                            <?php include __DIR__ . '/partials/create/pilarform.php' ?>
+                        </div>
+                        <div class="tab-pane fade" id="details" role="tabpanel" aria-labelledby="details-tab">
+                            <?php include __DIR__ . '/partials/create/detailsform.php' ?>
+                        </div>
+                        <div class="tab-pane fade" id="publications" role="tabpanel" aria-labelledby="publications-tab">
+                            <?php include __DIR__ . '/partials/create/publicationsform.php' ?>
                         </div>
                     </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="nip" class="form-label">NIP <span class="text-danger">*</span></label>
-                                <input type="number"
-                                    class="form-control"
-                                    id="nip"
-                                    name="name"
-                                    required
-                                    placeholder="Masukkan NIP staff">
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label for="nidn" class="form-label">NIDN <span class="text-danger">*</span></label>
-                                <input type="number"
-                                    class="form-control"
-                                    id="nidn"
-                                    name="nidn"
-                                    required
-                                    placeholder="Masukkan NIDN staff">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
-                        <input type="text"
-                            class="form-control"
-                            id="email"
-                            name="email"
-                            required
-                            placeholder="Masukkan Email staff">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="profile_image" class="form-label">Foto Staff</label>
-                        <input type="file"
-                            class="form-control"
-                            id="profile_image"
-                            name="profile_image"
-                            accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="bio" class="form-label">Bio <span class="text-danger">*</span></label>
-                        <textarea class="form-control"
-                            id="bio"
-                            name="bio"
-                            rows="5"
-                            required
-                            placeholder="Tuliskan bio singkat staff"></textarea>
-                    </div>
-
                     <div class="d-flex justify-content-between">
                         <a href="<?php echo ADMIN_URL; ?>pages/staff/index.php" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left"></i> Kembali
+                            <i class="fas fa-arrow-left"></i> Back
                         </a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save"></i> Simpan Data
+                            <i class="fas fa-save"></i> Submit Data
                         </button>
                     </div>
                 </form>
@@ -142,30 +88,409 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
-$additional_js = '
+ob_start();
+?>
+
 <script>
-    // Preview image before upload
-    document.getElementById("profile_image").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            // Check file size (2MB)
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
-                e.target.value = "";
-                return;
+    $(document).ready(function() {
+        const element = document.getElementById('id_pillars');
+
+        if (element) {
+            new Choices(element, {
+                delimiter: ',',
+                editItems: true,
+                maxItemCount: -1,
+                removeItemButton: true,
+                allowHTML: true,
+            });
+            console.log("Choices.js Multiple Select for #id_pillars initialized.");
+        }
+
+        $('.social-checkbox').on('change', function() {
+            const $checkbox = $(this);
+            const socialId = $checkbox.data('social-id');
+            const socialName = $checkbox.data('social-name');
+            const inputContainerId = $checkbox.data('input-container-id');
+            const $container = $('#' + inputContainerId);
+
+            if ($checkbox.is(':checked')) {
+                $container.empty();
+
+                const inputHtml = `
+                    <label for="social_url_${socialId}" class="form-label visually-hidden">${socialName} URL</label>
+                    <input type="url" 
+                           class="form-control" 
+                           id="social_url_${socialId}" 
+                           name="social_url[${socialId}]" 
+                           placeholder="Masukkan URL ${socialName}">
+                `;
+
+                $container.html(inputHtml).removeClass('d-none').hide().slideDown(200);
+            } else {
+                $container.slideUp(200, function() {
+                    $(this).empty().addClass('d-none');
+                });
             }
-            
-            // Check file type
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
-                e.target.value = "";
-                return;
+        });
+
+        let certificationIndex = 1;
+
+        function updateCertificationIndices() {
+            $('#certifications-container .certification-item').each(function(index) {
+                const $item = $(this);
+
+                $item.find('.card-title').text('Certification ' + (index + 1));
+
+                $item.find('input').each(function() {
+                    const $input = $(this);
+                    const newName = $input.attr('name').replace(/\[\d+\]/, '[' + index + ']');
+                    $input.attr('name', newName);
+                });
+
+                if (index > 0) {
+                    $item.find('.remove-certification').removeClass('d-none');
+                } else {
+                    $item.find('.remove-certification').addClass('d-none');
+                }
+            });
+            certificationIndex = $('#certifications-container .certification-item').length;
+        }
+
+        $('#add-certification').on('click', function() {
+            const $originalItem = $('#certifications-container .certification-item:first');
+            const $newItem = $originalItem.clone();
+
+            $newItem.find('input').each(function() {
+                const $input = $(this);
+                const newName = $input.attr('name').replace(/\[\d+\]/, '[' + certificationIndex + ']');
+                $input.attr('name', newName).val('');
+            });
+
+            $newItem.find('.card-title').text('Certification ' + (certificationIndex + 1));
+            $newItem.find('.remove-certification').removeClass('d-none').attr('aria-label', 'Hapus Certification ' + (certificationIndex + 1));
+
+            setupYearInputFiltering($newItem.find('input[name*="certifications"][name*="[year]"]'));
+
+            $('#certifications-container').append($newItem);
+            certificationIndex++;
+
+            $('html, body').animate({
+                scrollTop: $newItem.offset().top - 100
+            }, 500);
+        });
+
+        $('#certifications-container').on('click', '.remove-certification', function() {
+            if ($('#certifications-container .certification-item').length > 1) {
+                $(this).closest('.certification-item').remove();
+                updateCertificationIndices();
+            }
+        });
+
+        const MAX_EDUCATION_LEVEL = 3;
+        const DEGREE_LABELS = ['S1', 'S2', 'S3'];
+
+        // --- PERBAIKAN LOGIKA EDUCATION DELETE ---
+        function updateEducationIndices() {
+            const $items = $('#educations-container .education-item');
+            const currentCount = $items.length;
+
+            $items.each(function(index) {
+                const $item = $(this);
+                const degreeLabel = DEGREE_LABELS[index];
+
+                $item.find('.card-title').text(degreeLabel);
+                $item.find('input[name*="[degree]"]').val(degreeLabel);
+
+                $item.find('input, label').each(function() {
+                    const $el = $(this);
+                    if ($el.is('input')) {
+                        const newName = $el.attr('name').replace(/\[\d+\]/, '[' + index + ']');
+                        $el.attr('name', newName);
+
+                        if ($el.attr('id')) {
+                            const newId = $el.attr('id').replace(/\d+$/, index);
+                            $el.attr('id', newId);
+                            $el.prev('label').attr('for', newId);
+                        }
+                    } else if ($el.is('label') && $el.attr('for')) {
+                        const newFor = $el.attr('for').replace(/\d+$/, index);
+                        $el.attr('for', newFor);
+                    }
+                });
+
+                // LOGIKA: Tombol Hapus hanya ditampilkan di item level tertinggi (indeks terakhir > 0)
+                if (index === currentCount - 1 && index > 0) {
+                    $item.find('.remove-education').removeClass('d-none');
+                } else {
+                    $item.find('.remove-education').addClass('d-none');
+                }
+            });
+
+            if (currentCount >= MAX_EDUCATION_LEVEL) {
+                $('#add-education').prop('disabled', true).text('Max Limits Reached (' + MAX_EDUCATION_LEVEL + ' Educations)');
+            } else {
+                $('#add-education').prop('disabled', false).html('<i class="fas fa-plus"></i> Add More Educations');
             }
         }
+
+        function setupYearInputFiltering(selector) {
+            $(selector).on('input', function() {
+                let value = $(this).val();
+
+                value = value.replace(/[^0-9]/g, '');
+
+                if (value.length > 4) {
+                    value = value.substring(0, 4);
+                }
+
+                $(this).val(value);
+            });
+        }
+
+        function setupNumberInputFiltering(selector, maxLength) {
+            $(selector).on('input', function() {
+                let value = $(this).val();
+
+                value = value.replace(/[^0-9]/g, '');
+
+                if (value.length > maxLength) {
+                    value = value.substring(0, maxLength);
+                }
+
+                $(this).val(value);
+            })
+        }
+
+        setupYearInputFiltering('input[name*="publications"][name*="[year]"]');
+        setupYearInputFiltering('input[name*="certifications"][name*="[year]"]');
+        setupYearInputFiltering('input[name*="educations"][name*="[year_start]"], input[name*="educations"][name*="[year_end]"]');
+        setupNumberInputFiltering('#nip', 18);
+        setupNumberInputFiltering('#nidn', 10);
+
+        $('#add-education').on('click', function() {
+            const currentCount = $('#educations-container .education-item').length;
+
+            if (currentCount >= MAX_EDUCATION_LEVEL) {
+                return;
+            }
+
+            // Menggunakan HTML template yang ada di DOM dan mengosongkan nilainya
+            const $originalItem = $('#educations-container .education-item:first');
+            const $newItem = $(`
+                <div class="education-item card border p-3 mb-3" data-level="${currentCount}">
+                    ${$originalItem.html()}
+                </div>
+            `);
+            $newItem.find('input').val('');
+
+            $('#educations-container').append($newItem);
+
+            setupYearInputFiltering($newItem.find('input[name*="[year_start]"], input[name*="[year_end]"]'));
+            updateEducationIndices();
+
+            $('html, body').animate({
+                scrollTop: $newItem.offset().top - 100
+            }, 500);
+        });
+
+        // PERBAIKAN LOGIKA HAPUS: Hanya menghapus elemen terakhir (level tertinggi)
+        $('#educations-container').on('click', '.remove-education', function() {
+            const $items = $('#educations-container .education-item');
+            const currentCount = $items.length;
+
+            if (currentCount > 1) {
+                $items.last().remove();
+                updateEducationIndices();
+            }
+        });
+
+        updateEducationIndices();
+        // --- AKHIR PERBAIKAN LOGIKA EDUCATION DELETE ---
+
+
+        function setupCourseManagement(containerId, buttonId, semesterType) {
+            const $container = $('#' + containerId);
+            const $addButton = $('#' + buttonId);
+
+            const $templateItem = $container.find('.course-item:first');
+            $templateItem.find('.remove-course').addClass('d-none');
+
+            function updateCourseIndices() {
+                $container.find('.course-item').each(function(index) {
+                    const $item = $(this);
+                    $item.attr('data-index', index);
+
+                    $item.find('input').each(function() {
+                        const $input = $(this);
+                        const newName = $input.attr('name').replace(/\[\d+\]/, '[' + index + ']');
+                        $input.attr('name', newName);
+
+                        if ($input.attr('type') === 'hidden') {
+                            $input.val(semesterType);
+                        }
+                    });
+
+                    if (index > 0) {
+                        $item.find('.remove-course').removeClass('d-none');
+                    } else {
+                        $item.find('.remove-course').addClass('d-none');
+                    }
+                });
+            }
+
+            $addButton.on('click', function() {
+                let newIndex = $container.find('.course-item').length;
+                const $newItem = $templateItem.clone();
+                $newItem.find('input').val('');
+
+                $newItem.find('input').each(function() {
+                    const $input = $(this);
+                    const newName = $input.attr('name').replace(/\[0\]/, '[' + newIndex + ']');
+                    $input.attr('name', newName);
+
+                    if ($input.attr('type') === 'hidden') {
+                        $input.val(semesterType);
+                    }
+                });
+
+                $newItem.find('.remove-course').removeClass('d-none');
+                $container.append($newItem);
+                $newItem.find('.course-name-input').focus();
+            });
+
+            $container.on('click', '.remove-course', function() {
+                if ($container.find('.course-item').length > 1) {
+                    $(this).closest('.course-item').remove();
+                    updateCourseIndices();
+                } else {
+                    alert('Minimal harus ada satu Course input.');
+                    $container.find('.course-item:first input').val('');
+                }
+            });
+
+            updateCourseIndices();
+        }
+
+        setupCourseManagement('courses-odd-container', 'add-course-odd', 'odd');
+        setupCourseManagement('courses-even-container', 'add-course-even', 'even');
+
+        function updatePublicationIndices() {
+            const $items = $('#publications-container .publications-item');
+
+            $items.each(function(index) {
+                const $item = $(this);
+                const itemNumber = index + 1;
+
+                $item.find('.card-title').text('Publications ' + itemNumber);
+
+                $item.find('input').each(function() {
+                    const $input = $(this);
+                    const newName = $input.attr('name').replace(/\[\d+\]/, '[' + index + ']');
+                    $input.attr('name', newName);
+                });
+
+                if (index > 0) {
+                    $item.find('.remove-publications').removeClass('d-none');
+                } else {
+                    $item.find('.remove-publications').addClass('d-none');
+                }
+            });
+        }
+
+        $('#add-publications').on('click', function() {
+            const $originalItem = $('#publications-container .publications-item:first');
+            const $newItem = $originalItem.clone();
+            const newIndex = $('#publications-container .publications-item').length;
+
+            $newItem.find('input').each(function() {
+                const $input = $(this);
+                const newName = $input.attr('name').replace(/\[0\]/, '[' + newIndex + ']');
+                $input.attr('name', newName).val('');
+            });
+
+            $newItem.find('.card-title').text('Publications ' + (newIndex + 1));
+            $newItem.find('.remove-publications').removeClass('d-none');
+            $('#publications-container').append($newItem);
+
+            setupYearInputFiltering($newItem.find('input[name*="[year]"]'));
+
+            $('html, body').animate({
+                scrollTop: $newItem.offset().top - 100
+            }, 500);
+        });
+
+        $('#publications-container').on('click', '.remove-publications', function() {
+            if ($('#publications-container .publications-item').length > 1) {
+                $(this).closest('.publications-item').remove();
+                updatePublicationIndices();
+            }
+        });
+
+        updatePublicationIndices();
+
+        $('#image-preview-container').hide();
+
+        $('#profile_image').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
+            let caption = $('#img-caption');
+
+            if (file) {
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.show();
+
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
+
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
+                    caption.text('Preview Gambar Baru');
+                }
+                reader.readAsDataURL(file);
+            } else {
+                container.hide();
+                img.attr('src', '');
+            }
+        });
+
+        $('form').on('submit', function(e) {
+            const pillarsSelect = document.getElementById('id_pillars') ? new Choices(document.getElementById('id_pillars')) : null;
+            if (pillarsSelect) {
+                const selectedValues = pillarsSelect.getValue(true);
+                pillarsSelect.passedElement.element.value = Array.isArray(selectedValues) ? selectedValues.join(',') : selectedValues;
+            }
+        });
     });
 </script>
-';
+
+<?php
+$additional_js = ob_get_clean();
 
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

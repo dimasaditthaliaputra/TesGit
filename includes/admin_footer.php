@@ -29,6 +29,9 @@
     <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>
     <script src="<?php echo BASE_URL; ?>assets/mazer/static/js/pages/datatables.js"></script>
     <?php endif; ?>
+    
+    <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/choices.js/public/assets/scripts/choices.js"></script>
+    <script src="<?php echo BASE_URL; ?>assets/mazer/static/js/pages/form-element-select.js"></script>
 
     <!-- SweetAlert2 -->
     <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/sweetalert2/sweetalert2.all.min.js"></script>

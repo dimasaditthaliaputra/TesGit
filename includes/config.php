@@ -9,7 +9,7 @@ define('DB_HOST', 'localhost');
 define('DB_PORT', '5432');
 define('DB_NAME', 'db_amanda'); // Sesuaikan dengan nama database Anda
 define('DB_USER', 'postgres');
-define('DB_PASS', ''); // Ganti dengan password PostgreSQL Anda
+define('DB_PASS', 'amandads'); // Ganti dengan password PostgreSQL Anda
 
 // Base URL Configuration
 define('BASE_URL', 'http://localhost/inlet_fixpunyaku/');
