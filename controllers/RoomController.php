@@ -7,10 +7,10 @@
 
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/database.php';
-require_once __DIR__ . '/../models/Ruangan.php';
+require_once __DIR__ . '/../models/Room.php';
 require_once __DIR__ . '/../helpers/functions.php';
 
-class RuanganController
+class RoomController
 {
     private $db;
     private $ruang;
@@ -19,7 +19,7 @@ class RuanganController
     {
         $database = new Database();
         $this->db = $database->getConnection();
-        $this->ruang = new Ruangan($this->db);
+        $this->ruang = new Room($this->db);
     }
 
     // Handle Create
