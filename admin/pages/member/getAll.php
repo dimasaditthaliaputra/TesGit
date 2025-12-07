@@ -1,4 +1,3 @@
-
 <?php
 /**
  * FILE: admin/pages/member/getAll.php
@@ -29,7 +28,8 @@ foreach ($data as $member) {
     ';
     }
 
-    $name = '
+    // Combining name and email for display in one column
+    $name_and_email = '
     <div>
         <strong>' . htmlspecialchars($member['name']) . '</strong><br>
         <small class="text-white badge bg-info">' . htmlspecialchars($member['email']) . '</small>
@@ -38,7 +38,7 @@ foreach ($data as $member) {
 
     $memberList[] = [
         'id' => $member['id'],
-        'name' => $name,
+        'name' => $name_and_email,
         'phone' => $member['phone'],
         'status' => $member['status'],
         'join_date' => date('d F Y', strtotime($member['join_date'])),
