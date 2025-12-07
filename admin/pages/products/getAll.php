@@ -14,9 +14,9 @@ $productsList = [];
 foreach ($data as $product) {
     $link = isset($product['product_link']) ? $product['product_link'] : null;
 
-    if ($product['image_name'] && file_exists(UPLOAD_DIR . 'product/' . $product    ['image_name'])) {
-        $photo = '<img src="' . UPLOAD_URL . 'product/' . $product  ['image_name'] . '" 
-             alt="' . htmlspecialchars($product ['product_name']) . '" 
+    if ($product['image_name'] && file_exists(UPLOAD_DIR . 'products/' . $product['image_name'])) {
+        $photo = '<img src="' . UPLOAD_URL . 'products/' . $product['image_name'] . '" 
+             alt="' . htmlspecialchars($product['product_name']) . '" 
              class="img-thumbnail"
              style="width:60px;height:60px;object-fit:cover;">
     ';

@@ -91,6 +91,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             name="image_name"
                             accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB</small>
+
+                        <div id="image-preview-container" class="my-2">
+                            <img src=""
+                                alt="Image Preview"
+                                class="img-thumbnail"
+                                id="img-preview"
+                                style="max-width: 200px;">
+                        </div>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -114,12 +122,6 @@ ob_start();
 
 <script>
     $(document).ready(function() {
-        console.log("Document ready, initializing Summernote...");
-
-        // Check if textarea exists
-        console.log("Textarea #content found:", $("#content").length);
-
-        // Initialize Summernote with minimal configuration
         try {
             $("#content").summernote({
                 height: 300,
@@ -163,24 +165,55 @@ ob_start();
         } catch (err) {
             console.error("❌ Error initializing Summernote:", err);
         }
-    });
 
-    // Image preview before upload
-    document.getElementById("image_name").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            if (file.size > 512000) {
-                alert("File size too large! Maximum 500KB");
-                e.target.value = "";
-                return;
+        $('#image-preview-container').hide();
+
+        $('#image_name').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
+
+            if (file) {
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.show();
+
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
+
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
+                }
+                reader.readAsDataURL(file);
+            } else {
+                container.hide();
+                img.attr('src', '');
             }
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Invalid file format! Use JPG, JPEG, or PNG");
-                e.target.value = "";
-                return;
-            }
-        }
+        });
     });
 </script>
 

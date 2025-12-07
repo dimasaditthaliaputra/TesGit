@@ -70,23 +70,21 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <div class="mb-3">
                         <label for="icon_image" class="form-label">Pilar Image</label>
 
-                        <div id="image-preview-container" class="mb-2">
-                            <?php if ($pilar['icon_image'] && file_exists(UPLOAD_DIR . 'pilar/' . $pilar['icon_image'])): ?>
-                                <img src="<?php echo UPLOAD_URL . 'pilar/' . $pilar['icon_image']; ?>"
-                                    alt="Current Image"
-                                    class="img-thumbnail"
-                                    id="img-preview"
-                                    style="max-width: 200px;">
-                                <p class="text-muted small mt-1" id="img-caption">Current image</p>
-                            <?php endif; ?>
-                        </div>
-
                         <input type="file"
                             class="form-control"
                             id="icon_image"
                             name="icon_image"
                             accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB. Leave blank if you don't want to change the image.</small>
+
+                        <div id="image-preview-container" class="my-2" style="<?php echo $pilar['icon_image'] ? 'display: block;' : 'display: none;'; ?>">
+                            <img src="<?php echo UPLOAD_URL . 'pilar/' . $pilar['icon_image']; ?>"
+                                alt="Pillar Photo"
+                                class="img-thumbnail"
+                                id="img-preview"
+                                style="max-width: 200px;">
+                            <p class="text-muted small mt-1" id="img-caption">Current Pillar Photo</p>
+                        </div>
                     </div>
 
                     <div class="mb-3">
@@ -116,51 +114,55 @@ include __DIR__ . '/../../../includes/admin_header.php';
 <?php
 ob_start();
 ?>
+
 <script>
-    // Preview image before upload
-    document.getElementById("icon_image").addEventListener("change", function(e) {
-        const file = e.target.files[0];
+    $(document).ready(function() {
+        $('#icon_image').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
 
-        if (file) {
-            // Check file size (500KB)
-            if (file.size > 524288) {
-                alert("File size is too large! Maximum 500KB");
-                e.target.value = "";
-                return;
-            }
-
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Invalid file format! Use JPG, JPEG, or PNG");
-                e.target.value = "";
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const container = document.getElementById('image-preview-container');
-                let img = document.getElementById('img-preview');
-                let caption = document.getElementById('img-caption');
-
-                // Create image element if it doesn't exist (i.e., if no old image was present)
-                if (!img) {
-                    img = document.createElement('img');
-                    img.id = 'img-preview';
-                    img.className = 'img-thumbnail';
-                    img.style.maxWidth = '200px';
-                    container.appendChild(img);
-
-                    caption = document.createElement('p');
-                    caption.id = 'img-caption';
-                    caption.className = 'text-muted small mt-1';
-                    container.appendChild(caption);
+            if (file) {
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
+                    return;
                 }
 
-                img.src = e.target.result;
-                caption.innerText = 'New Image Preview';
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.show();
+
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
+
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
+                }
+                reader.readAsDataURL(file);
+            } else {
+                container.hide();
+                img.attr('src', '');
             }
-            reader.readAsDataURL(file);
-        }
+        });
     });
 </script>
 
