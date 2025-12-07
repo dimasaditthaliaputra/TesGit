@@ -6,10 +6,10 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/RuanganController.php';
+require_once __DIR__ . '/../../../controllers/RoomController.php';
 
 $page_title = 'Edit Room';
-$controller = new RuanganController();
+$controller = new RoomController();
 
 // Get room ID
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;

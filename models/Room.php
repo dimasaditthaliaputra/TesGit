@@ -4,7 +4,7 @@
  * FUNGSI: Model untuk mengelola data staff
  */
 
-class Ruangan {
+class Room {
     private $conn;
     private $table = 'lab_rooms';
 
