@@ -80,7 +80,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             id="image_type"
                             name="image_type"
                             accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB</small>
                     </div>
 
                     <div class="mb-3">
@@ -124,9 +124,9 @@ $additional_js = '
     document.getElementById("image_type").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
-            // Check file size (2MB)
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
+            // Check file size (500KB)
+            if (file.size > 524288) {
+                alert("Ukuran file terlalu besar! Maksimal 500KB");
                 e.target.value = "";
                 return;
             }
