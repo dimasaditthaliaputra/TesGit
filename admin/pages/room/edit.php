@@ -20,9 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Get room data
-$ruang = $controller->getById($id);
+$room = $controller->getById($id);
 
-if (!$ruang) {
+if (!$room) {
     // Factual correction: Be blunt and direct.
     // That is incorrect. The data retrieval operation failed.
     setFlashMessage('danger', 'Room data not found!');
@@ -64,7 +64,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             class="form-control"
                             id="room_name"
                             name="room_name"
-                            value="<?php echo htmlspecialchars($ruang['room_name']); ?>"
+                            value="<?php echo htmlspecialchars($room['room_name']); ?>"
                             required
                             placeholder="Enter room name">
                     </div>
@@ -75,7 +75,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             class="form-control"
                             id="location"
                             name="location"
-                            value="<?php echo htmlspecialchars($ruang['location']); ?>"
+                            value="<?php echo htmlspecialchars($room['location']); ?>"
                             required
                             placeholder="Enter location">
                     </div>
@@ -86,7 +86,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             class="form-control"
                             id="capacity"
                             name="capacity"
-                            value="<?php echo htmlspecialchars($ruang['capacity']); ?>"
+                            value="<?php echo htmlspecialchars($room['capacity']); ?>"
                             required
                             placeholder="Enter capacity">
                     </div>
@@ -94,10 +94,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <div class="mb-3">
                         <label for="is_accessible" class="form-label">Accessibility Status <span class="text-danger">*</span></label>
                         <select class="form-select" id="is_accessible" name="is_accessible" required>
-                            <option value="Available" <?php echo ($ruang['is_accessible'] == 'Available') ? 'selected' : ''; ?>>
+                            <option value="Available" <?php echo ($room['is_accessible'] == 'Available') ? 'selected' : ''; ?>>
                                 Available
                             </option>
-                            <option value="Unavailable" <?php echo ($ruang['is_accessible'] == 'Unavailable') ? 'selected' : ''; ?>>
+                            <option value="Unavailable" <?php echo ($room['is_accessible'] == 'Unavailable') ? 'selected' : ''; ?>>
                                 Unavailable
                             </option>
                         </select>
@@ -106,22 +106,21 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <div class="mb-3">
                         <label for="image_room" class="form-label">Room Image</label>
 
-                        <?php if ($ruang['image_room']): ?>
-                            <div class="mb-2">
-                                <img src="<?php echo UPLOAD_URL . 'room/' . $ruang['image_room']; ?>"
-                                    alt="Current Image"
-                                    class="img-thumbnail"
-                                    style="max-width: 200px;">
-                                <p class="text-muted small mt-1">Current Image</p>
-                            </div>
-                        <?php endif; ?>
-
                         <input type="file"
                             class="form-control"
                             id="image_room"
                             name="image_room"
                             accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB. Leave blank if you don't want to change the image.</small>
+
+                        <div id="image-preview-container" class="my-2" style="<?php echo $room['image_room'] ? 'display: block;' : 'display: none;'; ?>">
+                            <img src="<?php echo UPLOAD_URL . 'room/' . $room['image_room']; ?>"
+                                alt="Content Photo"
+                                class="img-thumbnail"
+                                id="img-preview"
+                                style="max-width: 200px;">
+                            <p class="text-muted small mt-1" id="img-caption">Current Content Photo</p>
+                        </div>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -139,30 +138,61 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
-$additional_js = '
+ob_start();
+?>
+
 <script>
-    // Image validation and constraints
-    document.getElementById("image_room").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            // Check file size (500kb)
-            if (file.size > 512000) {
-                alert("File size is too large! Maximum 500KB");
-                e.target.value = "";
-                return;
+    $(document).ready(function() {
+        $('#image_room').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
+
+            if (file) {
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.show();
+
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
+
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
+                }
+                reader.readAsDataURL(file);
+            } else {
+                container.hide();
+                img.attr('src', '');
             }
-            
-            // Check file type
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Invalid file format! Use JPG, JPEG, or PNG");
-                e.target.value = "";
-                return;
-            }
-        }
+        });
     });
 </script>
-';
 
+<?php
+$additional_js = ob_get_clean();
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

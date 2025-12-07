@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/socialmedia/create.php
  * FUNCTION: Form page to add a new social media platform
@@ -73,6 +74,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             name="image"
                             accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB</small>
+                        
+                        <div id="image-preview-container" class="my-2">
+                            <img src=""
+                                alt="Image Preview"
+                                class="img-thumbnail"
+                                id="img-preview"
+                                style="max-width: 200px;">
+                        </div>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -92,25 +101,60 @@ include __DIR__ . '/../../../includes/admin_header.php';
 <?php
 ob_start();
 ?>
+
 <script>
-    // Image validation (Max size 500KB, formats: JPG, PNG)
-    document.getElementById("image").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            if (file.size > 524288) {
-                alert("File size is too large! Maximum 500KB allowed.");
-                e.target.value = "";
-                return;
+    $(document).ready(function() {
+        $('#image-preview-container').hide();
+
+        $('#image').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
+
+            if (file) {
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.show();
+
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
+
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
+                }
+                reader.readAsDataURL(file);
+            } else {
+                container.hide();
+                img.attr('src', '');
             }
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Invalid file format! Please use JPG, JPEG, or PNG.");
-                e.target.value = "";
-                return;
-            }
-        }
+        });
     });
 </script>
+
 <?php
 $additional_js = ob_get_clean();
 include __DIR__ . '/../../../includes/admin_footer.php';

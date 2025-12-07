@@ -82,12 +82,12 @@ class RoomController
 
             // Handle file upload
             if (isset($_FILES['image_room']) && $_FILES['image_room']['error'] === 0) {
-                $upload = uploadFile($_FILES['image_room'], 'ruang', ['jpg', 'jpeg', 'png']);
+                $upload = uploadFile($_FILES['image_room'], 'room', ['jpg', 'jpeg', 'png']);
 
                 if ($upload['success']) {
                     // Delete old file
                     if ($old_foto) {
-                        deleteFile($old_foto, 'ruang');
+                        deleteFile($old_foto, 'room');
                     }
                     $this->ruang->image_room = $upload['filename'];
                 } else {

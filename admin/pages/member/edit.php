@@ -68,7 +68,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     required
                                     placeholder="Enter member name">
                             </div>
-                            
+
                             <div class="mb-3">
                                 <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
                                 <input type="email"
@@ -100,7 +100,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                 </select>
                             </div>
                         </div>
-                        
+
                         <div class="col-12">
                             <div class="mb-3">
                                 <label for="join_date" class="form-label">Member Join Date <span class="text-danger">*</span></label>
@@ -117,22 +117,21 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <div class="mb-3">
                         <label for="profile_image" class="form-label">Member Image</label>
 
-                        <?php if ($member['profile_image']): ?>
-                            <div class="mb-2">
-                                <img src="<?php echo UPLOAD_URL . 'member/' . $member['profile_image']; ?>"
-                                    alt="Current Photo"
-                                    class="img-thumbnail"
-                                    style="max-width: 200px;">
-                                <p class="text-muted small mt-1">Current Image</p>
-                            </div>
-                        <?php endif; ?>
-
                         <input type="file"
                             class="form-control"
                             id="profile_image"
                             name="profile_image"
                             accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB. Leave blank to keep the current image.</small>
+
+                        <div id="image-preview-container" class="my-2" style="<?php echo $member['profile_image'] ? 'display: block;' : 'display: none;'; ?>">
+                            <img src="<?php echo UPLOAD_URL . 'member/' . $member['profile_image']; ?>"
+                                alt="Member Photo"
+                                class="img-thumbnail"
+                                id="img-preview"
+                                style="max-width: 200px;">
+                            <p class="text-muted small mt-1" id="img-caption">Current Member Photo</p>
+                        </div>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -150,30 +149,61 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
-$additional_js = '
+ob_start();
+?>
+
 <script>
-    // Image validation before upload
-    document.getElementById("profile_image").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            // Check file size (500KB)
-            if (file.size > 524288) {
-                alert("File size is too large! Maximum 500KB allowed.");
-                e.target.value = "";
-                return;
+    $(document).ready(function() {
+        $('#profile_image').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
+
+            if (file) {
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.show();
+
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
+
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
+                }
+                reader.readAsDataURL(file);
+            } else {
+                container.hide();
+                img.attr('src', '');
             }
-            
-            // Check file type
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Invalid file format! Please use JPG, JPEG, or PNG.");
-                e.target.value = "";
-                return;
-            }
-        }
+        });
     });
 </script>
-';
 
+<?php
+$additional_js = ob_get_clean();
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

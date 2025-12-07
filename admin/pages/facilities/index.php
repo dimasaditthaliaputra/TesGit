@@ -21,6 +21,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
         transition: transform 0.2s;
         border-radius: 5px;
     }
+
     #table-facility img:hover {
         transform: scale(1.05);
         opacity: 0.8;
@@ -84,7 +85,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 <h5 class="modal-title" id="imagePreviewLabel">Image Preview</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body text-center bg-light">
+            <div class="modal-body text-center">
                 <img src="" id="previewImageTarget" class="img-fluid rounded" style="max-height: 80vh;" alt="Preview">
             </div>
         </div>

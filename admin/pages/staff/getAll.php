@@ -19,7 +19,7 @@ foreach ($data as $staff) {
                  class="img-thumbnail" 
                  style="width:60px;height:60px;object-fit:cover;">';
     } else {
-        $photo = '<div class="bg-secondary text-white d-flex align-items-center justify-content-center" 
+        $photo = '<div class="bg-secondary text-white mx-auto d-flex align-items-center justify-content-center" 
                  style="width:60px;height:60px;border-radius:4px;">
                  <i class="fas fa-user fa-2x"></i>
               </div>';

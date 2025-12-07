@@ -114,7 +114,7 @@ $flash = getFlashMessage();
                         
                         <li class="sidebar-item has-sub <?php echo $is_articles_active; ?>">
                             <a href="#" class='sidebar-link'>
-                                <i class="bi bi-collection-fill"></i>
+                                <i class="bi bi-newspaper"></i>
                                 <span>Articles</span>
                             </a>
                             <ul class="submenu">
