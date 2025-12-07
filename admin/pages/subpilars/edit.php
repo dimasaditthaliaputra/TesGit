@@ -7,7 +7,7 @@
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../includes/database.php';
 require_once __DIR__ . '/../../../controllers/SubPillarsController.php';
-require_once __DIR__ . '/../../../models/Pilars.php'; // Butuh model Parent untuk dropdown
+require_once __DIR__ . '/../../../models/Pilar.php'; // Butuh model Parent untuk dropdown
 
 $page_title = 'Edit Sub-pillar';
 
@@ -15,7 +15,7 @@ $database = new Database();
 $db = $database->getConnection();
 
 $controller = new SubPillarsController(); 
-$pillarsModel = new Pilars($db);
+$pillarsModel = new Pilar($db);
 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
@@ -67,10 +67,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <select class="form-select" id="pilar_id" name="pilar_id" required>
                             <option value="">-- Select Parent Pillar --</option>
                             <?php
-                            while ($row = $stmtPillars->fetch(PDO::FETCH_ASSOC)) {
-                                $selected = ($row['id'] == $subPillar['pilar_id']) ? 'selected' : '';
-                                
-                                echo "<option value='" . $row['id'] . "' $selected>" . $row['title'] . "</option>";
+                            foreach ($stmtPillars as $row) {
+                                $selected = ($row['id'] === $subPillar['pilar_id']) ? 'selected' : '';
+                                echo "<option value='" . $row['id'] . "' " . $selected . ">" . $row['title'] . "</option>";
                             }
                             ?>
                         </select>

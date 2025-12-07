@@ -1,15 +1,15 @@
 <?php
 
 /**
- * FILE: admin/pages/staff/create.php
- * FUNGSI: Halaman form untuk menambah staff baru
+ * FILE: admin/pages/pilar/create.php
+ * FUNGSI: Halaman form untuk menambah pilar baru
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/pillarsController.php';
+require_once __DIR__ . '/../../../controllers/PillarsController.php'; // Assuming the correct controller name is PillarsController
 
 $page_title = 'Tambah Pillars';
-$controller = new PillarsController();
+$controller = new PilarController(); // Corrected instantiation
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -30,7 +30,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/pilars/index.php">Pilar</a></li>
+                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/pilar/index.php">Pilar</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Tambah</li>
                     </ol>
                 </nav>
@@ -62,7 +62,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             id="icon_image"
                             name="icon_image"
                             accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB</small>
                     </div>
 
                     <div class="mb-3">
@@ -76,7 +76,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
 
                     <div class="d-flex justify-content-between">
-                        <a href="<?php echo ADMIN_URL; ?>pages/pilars/index.php" class="btn btn-secondary">
+                        <a href="<?php echo ADMIN_URL; ?>pages/pilar/index.php" class="btn btn-secondary">
                             <i class="fas fa-arrow-left"></i> Kembali
                         </a>
                         <button type="submit" class="btn btn-primary">
@@ -96,9 +96,9 @@ $additional_js = '
     document.getElementById("icon_image").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
-            // Check file size (2MB)
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
+            // Check file size (500KB)
+            if (file.size > 524288) {
+                alert("Ukuran file terlalu besar! Maksimal 500KB");
                 e.target.value = "";
                 return;
             }

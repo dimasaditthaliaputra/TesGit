@@ -163,13 +163,13 @@ $flash = getFlashMessage();
 
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'pilar') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/pilar/index.php" class="submenu-link">
-                                        <span>Pilars</span>
+                                        <span>Pillars</span>
                                     </a>
                                 </li>
 
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'subpilars') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/subpilars/index.php" class="submenu-link">
-                                        <span>Sub Pilars</span>
+                                        <span>Sub Pillars</span>
                                     </a>
                                 </li>
 

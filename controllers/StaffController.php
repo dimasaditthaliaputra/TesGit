@@ -13,7 +13,7 @@ require_once __DIR__ . '/../models/StaffCourse.php';
 require_once __DIR__ . '/../models/StaffEducation.php';
 require_once __DIR__ . '/../models/StaffPublication.php';
 require_once __DIR__ . '/../models/StaffSosmed.php';
-require_once __DIR__ . '/../models/Pilars.php';
+require_once __DIR__ . '/../models/Pilar.php';
 require_once __DIR__ . '/../models/StaffPilars.php';
 require_once __DIR__ . '/../helpers/functions.php';
 
@@ -39,7 +39,7 @@ class StaffController
         $this->education = new StaffEducation($this->db);
         $this->publication = new StaffPublication($this->db);
         $this->social_media = new StaffSosmed($this->db);
-        $this->pilar = new Pilars($this->db);
+        $this->pilar = new Pilar($this->db);
         $this->staffPilar = new StaffPilars($this->db);
     }
 
