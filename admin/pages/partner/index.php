@@ -108,7 +108,7 @@ ob_start();
                                         <i class="bi bi-link-45deg"></i> Visit
                                     </a>`;
                         }
-                        return ' ';
+                        return '';
                     }
                 },
                 {
