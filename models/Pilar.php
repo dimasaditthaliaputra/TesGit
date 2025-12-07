@@ -1,12 +1,12 @@
 <?php
 /**
- * FILE: models/Staff.php
- * FUNGSI: Model untuk mengelola data staff
+ * FILE: models/Pilar.php
+ * FUNCTION: Model to manage pilar data
  */
 
-class Pilars {
+class Pilar {
     private $conn;
-    private $table = 'pilar';
+    private $table = 'pilar'; // Assuming the table name is 'pilar'
 
     public $id;
     public $title;
@@ -15,13 +15,6 @@ class Pilars {
 
     public function __construct($db) {
         $this->conn = $db;
-    }
-
-    public function getAllPilars() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY title ASC";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // Create
@@ -50,45 +43,23 @@ class Pilars {
         return false;
     }
 
-    // Read all
+    // Read all (Used by getAll.php for DataTables population)
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY id DESC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY title ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
-        return $stmt;
+        // Returning PDOStatement to allow fetching later, or fetch all here:
+        return $stmt->fetchAll(PDO::FETCH_ASSOC); 
     }
 
-    // Read all with pagination
-    public function readPaginated($limit, $offset) {
-        $query = "SELECT * FROM " . $this->table . " 
-                  ORDER BY id DESC 
-                  LIMIT :limit OFFSET :offset";
-        
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':limit', $limit, PDO::PARAM_INT);
-        $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);
-        $stmt->execute();
-        
-        return $stmt;
-    }
-
-    // Count all
-    public function countAll() {
-        $query = "SELECT COUNT(*) as total FROM " . $this->table;
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        $row = $stmt->fetch();
-        return $row['total'];
-    }
-
-    // Read one
+    // Read one (Used by Edit/Update and Delete logic)
     public function readOne() {
         $query = "SELECT * FROM " . $this->table . " WHERE id = :id LIMIT 1";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':id', $this->id);
         $stmt->execute();
 
-        $row = $stmt->fetch();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
             $this->title = $row['title'];
@@ -143,20 +114,4 @@ class Pilars {
 
         return false;
     }
-
-    // Search
-    public function search($keyword) {
-        $query = "SELECT * FROM " . $this->table . " 
-                  WHERE title ILIKE :keyword 
-                     OR description ILIKE :keyword
-                  ORDER BY id DESC";
-        
-        $stmt = $this->conn->prepare($query);
-        $keyword = "%{$keyword}%";
-        $stmt->bindParam(':keyword', $keyword);
-        $stmt->execute();
-        
-        return $stmt;
-    }
 }
-?>
