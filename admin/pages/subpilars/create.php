@@ -10,7 +10,7 @@ require_once __DIR__ . '/../../../includes/database.php';
 require_once __DIR__ . '/../../../controllers/SubPillarsController.php';
 
 // PERBAIKAN: Kurang tanda slash '/' di awal path models
-require_once __DIR__ . '/../../../models/Pilars.php'; 
+require_once __DIR__ . '/../../../models/Pilar.php'; 
 
 $page_title = 'Add New Sub-pillar';
 
@@ -19,7 +19,7 @@ $db = $database->getConnection();
 
 $controller = new SubPillarsController(); 
 
-$pillarsModel = new Pilars($db);
+$pillarsModel = new Pilar($db);
 $stmtPillars = $pillarsModel->readAll();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -61,7 +61,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <select class="form-select" id="pilar_id" name="pilar_id" required>
                             <option value="" selected disabled>-- Select Parent Pillar --</option>
                             <?php
-                            while ($row = $stmtPillars->fetch(PDO::FETCH_ASSOC)) {
+                            foreach ($stmtPillars as $row) {
                                 echo "<option value='" . $row['id'] . "'>" . $row['title'] . "</option>";
                             }
                             ?>
