@@ -85,11 +85,12 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             accept="image/png, image/jpeg, image/jpg, image/webp, image/gif">
                         <div class="form-text">Allowed formats: jpg, jpeg, png, webp, gif. Max size recommended: 500KB.</div>
 
-                        <div class="mt-3 p-2 border rounded bg-light d-none" id="preview-container">
-                            <p class="mb-2 text-muted small">Preview:</p>
-                            <div class="text-center">
-                                <img id="image-preview" src="#" alt="Image Preview" class="img-thumbnail">
-                            </div>
+                        <div id="image-preview-container" class="my-2">
+                            <img src=""
+                                alt="Image Preview"
+                                class="img-thumbnail"
+                                id="img-preview"
+                                style="max-width: 200px;">
                         </div>
                     </div>
 
@@ -117,43 +118,53 @@ ob_start();
 ?>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const imageInput = document.getElementById('image');
-        const previewContainer = document.getElementById('preview-container');
-        const imagePreview = document.getElementById('image-preview');
+    $(document).ready(function() {
+        $('#image-preview-container').hide();
 
-        imageInput.addEventListener('change', function() {
-            const file = this.files[0];
+        $('#image').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
 
             if (file) {
-                const fileType = file['type'];
-                const validImageTypes = ['image/gif', 'image/jpeg', 'image/png', 'image/webp'];
-
-                if (!validImageTypes.includes(fileType)) {
-                    alert('File yang dipilih bukan gambar yang valid!');
-                    this.value = '';
-                    previewContainer.classList.add('d-none');
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
                     return;
                 }
 
-                if (file.size > 524288) {
-                    alert("Ukuran file terlalu besar! Maksimal 500KB");
-                    e.target.value = "";
-                    previewContainer.classList.add('d-none');
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
                     return;
                 }
 
                 const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.show();
 
-                reader.addEventListener("load", function() {
-                    imagePreview.setAttribute("src", this.result);
-                    previewContainer.classList.remove('d-none');
-                });
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
 
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
+                }
                 reader.readAsDataURL(file);
             } else {
-                previewContainer.classList.add('d-none');
-                imagePreview.setAttribute("src", "#");
+                container.hide();
+                img.attr('src', '');
             }
         });
     });

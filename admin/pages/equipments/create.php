@@ -57,23 +57,23 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     placeholder="Enter equipment name">
                             </div>
                         </div>
-                        
+
                         <div class="col-md-4">
                             <div class="mb-3">
                                 <label for="manufacture_year" class="form-label">Manufacture Year</label>
-                                <input type="number" 
-                                    class="form-control" 
-                                    id="manufacture_year" 
-                                    name="manufacture_year" 
-                                    min="1900" 
-                                    max="<?php echo date('Y'); ?>" 
+                                <input type="number"
+                                    class="form-control"
+                                    id="manufacture_year"
+                                    name="manufacture_year"
+                                    min="1900"
+                                    max="<?php echo date('Y'); ?>"
                                     placeholder="e.g., 2023">
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label for="status" class="form-label">Condition</label>
+                        <label for="status" class="form-label">Status</label>
                         <select class="form-select" id="status" name="status">
                             <option value="Available">Available</option>
                             <option value="Unavailable">Unavailable</option>
@@ -88,6 +88,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             name="image_name"
                             accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB</small>
+
+                        <div id="image-preview-container" class="my-2">
+                            <img src=""
+                                alt="Image Preview"
+                                class="img-thumbnail"
+                                id="img-preview"
+                                style="max-width: 200px;">
+                        </div>
                     </div>
 
                     <div class="mb-3">
@@ -115,30 +123,63 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
-$additional_js = '
+ob_start();
+?>
+
 <script>
-    // Preview image before upload and validation
-    document.getElementById("image_name").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            // Check file size (500KB = 512000 bytes)
-            if (file.size > 512000) {
-                alert("File size too large! Maximum 500KB");
-                e.target.value = "";
-                return;
+    $(document).ready(function() {
+        $('#image-preview-container').hide();
+
+        $('#image_name').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
+
+            if (file) {
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.show();
+
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
+
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
+                }
+                reader.readAsDataURL(file);
+            } else {
+                container.hide();
+                img.attr('src', '');
             }
-            
-            // Check file type
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Invalid file format! Use JPG, JPEG, or PNG");
-                e.target.value = "";
-                return;
-            }
-        }
+        });
     });
 </script>
-';
 
+<?php
+$additional_js = ob_get_clean();
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

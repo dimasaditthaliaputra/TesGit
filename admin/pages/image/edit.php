@@ -24,14 +24,6 @@ if (!$image) {
     redirect('admin/pages/image/index.php');
 }
 
-$currentImageSrc = '';
-$hasImage = false;
-
-if (!empty($image['image_name'])) {
-    $currentImageSrc = UPLOAD_URL . 'gallery/image/' . $image['image_name'];
-    $hasImage = true;
-}
-
 ob_start();
 ?>
 
@@ -106,15 +98,13 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                     accept="image/png, image/jpeg, image/jpg, image/webp, image/gif">
                                 <div class="form-text">Leave empty if you don't want to change the current image.</div>
 
-                                <div class="mt-3 p-3 border rounded bg-light text-center" id="preview-container">
-                                    <p class="mb-2 text-muted small text-start">Preview:</p>
-
-                                    <?php if ($hasImage): ?>
-                                        <img id="image-preview" src="<?php echo $currentImageSrc; ?>" alt="Current Image" class="img-thumbnail">
-                                    <?php else: ?>
-                                        <img id="image-preview" src="#" alt="No Image" class="img-thumbnail d-none">
-                                        <p class="text-muted" id="no-image-text">No image uploaded yet.</p>
-                                    <?php endif; ?>
+                                <div id="image-preview-container" class="my-2" style="<?php echo $image['image_name'] ? 'display: block;' : 'display: none;'; ?>">
+                                    <img src="<?php echo UPLOAD_URL . 'gallery/image/' . $image['image_name']; ?>"
+                                        alt="Equipment Photo"
+                                        class="img-thumbnail"
+                                        id="img-preview"
+                                        style="max-width: 200px;">
+                                    <p class="text-muted small mt-1" id="img-caption">Current Equipment Photo</p>
                                 </div>
                             </div>
 
@@ -147,47 +137,51 @@ ob_start();
 ?>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const imageInput = document.getElementById('image');
-        const imagePreview = document.getElementById('image-preview');
-        const noImageText = document.getElementById('no-image-text');
-
-        const originalSrc = imagePreview.getAttribute('src');
-        const hadImageInitially = !imagePreview.classList.contains('d-none');
-
-        imageInput.addEventListener('change', function() {
-            const file = this.files[0];
+    $(document).ready(function() {
+        $('#image').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
 
             if (file) {
-                const validTypes = ['image/gif', 'image/jpeg', 'image/png', 'image/webp'];
-                if (!validTypes.includes(file.type)) {
-                    alert('Invalid file type selected.');
-                    this.value = '';
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
                     return;
                 }
 
-                if (file.size > 524288) {
-                    alert("Ukuran file terlalu besar! Maksimal 500KB");
-                    e.target.value = "";
-                    previewContainer.classList.add('d-none');
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
                     return;
                 }
 
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    imagePreview.setAttribute('src', e.target.result);
-                    imagePreview.classList.remove('d-none');
-                    if (noImageText) noImageText.classList.add('d-none');
+                    container.show();
+
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
+
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
                 }
                 reader.readAsDataURL(file);
             } else {
-                if (hadImageInitially) {
-                    imagePreview.setAttribute('src', originalSrc);
-                    imagePreview.classList.remove('d-none');
-                } else {
-                    imagePreview.classList.add('d-none');
-                    if (noImageText) noImageText.classList.remove('d-none');
-                }
+                container.hide();
+                img.attr('src', '');
             }
         });
     });

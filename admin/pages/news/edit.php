@@ -105,17 +105,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     </div>
 
                     <div class="mb-3">
-                        <label for="image_name" class="form-label">Main Image</label>
-
-                        <?php if ($news->image_name): ?>
-                            <div class="mb-2">
-                                <img src="<?php echo UPLOAD_URL . 'news/' . $news->image_name; ?>"
-                                    alt="Current Photo"
-                                    class="img-thumbnail"
-                                    style="max-width: 200px;">
-                                <p class="text-muted small mt-1">Current image</p>
-                            </div>
-                        <?php endif; ?>
+                        <label for="image_name" class="form-label">News Photo</label>
 
                         <input type="file"
                             class="form-control"
@@ -123,6 +113,15 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             name="image_name"
                             accept="image/jpeg,image/png,image/jpg">
                         <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB. Leave empty if you don't want to change the image.</small>
+
+                        <div id="image-preview-container" class="my-2" style="<?php echo $news->image_name ? 'display: block;' : 'display: none;'; ?>">
+                            <img src="<?php echo UPLOAD_URL . 'news/' . $news->image_name; ?>"
+                                alt="News Photo"
+                                class="img-thumbnail"
+                                id="img-preview"
+                                style="max-width: 200px;">
+                            <p class="text-muted small mt-1" id="img-caption">Current News Photo</p>
+                        </div>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -181,26 +180,54 @@ ob_start();
         }
     });
 
-    // Image preview validation
-    const imageInput = document.getElementById("image_name");
-    if (imageInput) {
-        imageInput.addEventListener("change", function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                if (file.size > 512000) {
-                    alert("File size too large! Maximum 500KB");
-                    e.target.value = "";
-                    return;
-                }
-                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-                if (!validTypes.includes(file.type)) {
-                    alert("Invalid file format! Use JPG, JPEG, or PNG");
-                    e.target.value = "";
-                    return;
-                }
+    $('#image_name').change(function(e) {
+        const file = e.target.files[0];
+        const container = $('#image-preview-container');
+        let img = $('#img-preview');
+        let caption = $('#img-caption');
+
+        if (file) {
+            if (file.size > 524288) {
+                alert("Ukuran file terlalu besar! Maksimal 500KB");
+                $(this).val('');
+                container.hide();
+                return;
             }
-        });
-    }
+
+            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+            if (!validTypes.includes(file.type)) {
+                alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                $(this).val('');
+                container.hide();
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                container.show();
+
+                if (!img.length) {
+                    img = $('<img>')
+                        .attr('id', 'img-preview')
+                        .addClass('img-thumbnail')
+                        .css('max-width', '200px');
+                    container.append(img);
+
+                    caption = $('<p>')
+                        .attr('id', 'img-caption')
+                        .addClass('text-muted small mt-1');
+                    container.append(caption);
+                }
+
+                img.attr('src', e.target.result);
+                caption.text('Preview Gambar Baru');
+            }
+            reader.readAsDataURL(file);
+        } else {
+            container.hide();
+            img.attr('src', '');
+        }
+    });
 </script>
 
 <?php
