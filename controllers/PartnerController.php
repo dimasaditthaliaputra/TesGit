@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: controllers/PartnerController.php
- * FUNGSI: Controller untuk menangani operasi CRUD partner
+ * FUNCTION: Controller to handle partner CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -27,13 +27,20 @@ class PartnerController {
 
             // Handle file upload
             if (isset($_FILES['partner_logo']) && $_FILES['partner_logo']['error'] === 0) {
+                 // File upload size validation (500KB is 524288 bytes)
+                if ($_FILES['partner_logo']['size'] > 524288) {
+                    setFlashMessage('danger', 'File size is too large! Maximum 500KB.');
+                    redirect('admin/pages/partner/create.php'); 
+                    return;
+                }
+                
                 $upload = uploadFile($_FILES['partner_logo'], 'partner', ['jpg', 'jpeg', 'png']);
                 
                 if ($upload['success']) {
                     $this->partner->partner_logo = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/partner/index.php');
+                    redirect('admin/pages/partner/create.php'); 
                     return;
                 }
             } else {
@@ -41,9 +48,9 @@ class PartnerController {
             }
 
             if ($this->partner->create()) {
-                setFlashMessage('success', 'Data partner berhasil ditambahkan!');
+                setFlashMessage('success', 'Partner data successfully added!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan data partner!');
+                setFlashMessage('danger', 'Failed to add partner data!');
             }
 
             redirect('admin/pages/partner/index.php');
@@ -57,40 +64,47 @@ class PartnerController {
             
             // Get old data
             if (!$this->partner->readOne()) {
-                setFlashMessage('danger', 'Data partner tidak ditemukan!');
+                setFlashMessage('danger', 'Partner data not found!');
                 redirect('admin/pages/partner/index.php');
                 return;
             }
 
-            $old_foto = $this->partner->partner_logo;
+            $old_logo = $this->partner->partner_logo;
 
             $this->partner->partner_name = sanitize($_POST['partner_name']);
             $this->partner->url = sanitize($_POST['url']);
 
             // Handle file upload
             if (isset($_FILES['partner_logo']) && $_FILES['partner_logo']['error'] === 0) {
+                 // File upload size validation (500KB is 524288 bytes)
+                if ($_FILES['partner_logo']['size'] > 524288) {
+                    setFlashMessage('danger', 'File size is too large! Maximum 500KB.');
+                    redirect('admin/pages/partner/edit.php?id=' . $id);
+                    return;
+                }
+
                 $upload = uploadFile($_FILES['partner_logo'], 'partner', ['jpg', 'jpeg', 'png']);
                 
                 if ($upload['success']) {
                     // Delete old file
-                    if ($old_foto) {
-                        deleteFile($old_foto, 'partner');
+                    if ($old_logo) {
+                        deleteFile($old_logo, 'partner');
                     }
                     $this->partner->partner_logo = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/partner/index.php');
+                    redirect('admin/pages/partner/edit.php?id=' . $id);
                     return;
                 }
             } else {
-                // Keep old foto
-                $this->partner->partner_logo = $old_foto;
+                // Keep old logo if no new file is uploaded
+                $this->partner->partner_logo = $old_logo;
             }
 
             if ($this->partner->update()) {
-                setFlashMessage('success', 'Data partner berhasil diupdate!');
+                setFlashMessage('success', 'Partner data successfully updated!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data partner!');
+                setFlashMessage('danger', 'Failed to update partner data!');
             }
 
             redirect('admin/pages/partner/index.php');
@@ -103,30 +117,30 @@ class PartnerController {
         
         // Get data first to delete file
         if ($this->partner->readOne()) {
-            $foto = $this->partner->partner_logo;
+            $logo = $this->partner->partner_logo;
             
             if ($this->partner->delete()) {
                 // Delete file
-                if ($foto) {
-                    deleteFile($foto, 'partner');
+                if ($logo) {
+                    deleteFile($logo, 'partner');
                 }
-                setFlashMessage('success', 'Data partner berhasil dihapus!');
+                setFlashMessage('success', 'Partner data successfully deleted!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data partner!');
+                setFlashMessage('danger', 'Failed to delete partner data!');
             }
         } else {
-            setFlashMessage('danger', 'Data partner tidak ditemukan!');
+            setFlashMessage('danger', 'Partner data not found!');
         }
 
         redirect('admin/pages/partner/index.php');
     }
 
-    // Get all partner
+    // Get all partner (Needed by getAll.php for DataTables)
     public function getAll() {
         return $this->partner->readAll();
     }
 
-    // Get partner by ID
+    // Get partner by ID (Needed for Edit/Update page)
     public function getById($id) {
         $this->partner->id = $id;
         if ($this->partner->readOne()) {
@@ -139,19 +153,4 @@ class PartnerController {
         }
         return null;
     }
-
-    // Get paginated partner
-    public function getPaginated($page = 1, $limit = 10) {
-        $total = $this->partner->countAll();
-        $pagination = paginate($total, $limit, $page);
-        
-        $partnerList = $this->partner->readPaginated($limit, $pagination['offset']);
-        
-        return [
-            'data' => $partnerList,
-            'pagination' => $pagination,
-            'total' => $total
-        ];
-    }
 }
-?>

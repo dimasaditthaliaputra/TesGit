@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: admin/pages/partner/delete.php
- * FUNGSI: Menghapus data partner
+ * FUNCTION: Deletes partner data
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
@@ -12,9 +12,11 @@ $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
 if ($id > 0) {
     $controller = new PartnerController();
+    // Call the delete method on the controller
     $controller->delete($id);
 } else {
-    setFlashMessage('danger', 'ID Partner tidak valid!');
+    // If ID is not valid or missing
+    setFlashMessage('danger', 'Invalid Partner ID!');
     redirect('admin/pages/partner/index.php');
 }
 ?>
