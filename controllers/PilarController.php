@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: controllers/PilarController.php
  * FUNCTION: Controller to handle pilar CRUD operations
@@ -9,33 +10,36 @@ require_once __DIR__ . '/../includes/database.php';
 require_once __DIR__ . '/../models/Pilar.php';
 require_once __DIR__ . '/../helpers/functions.php';
 
-class PilarController {
+class PilarController
+{
     private $db;
     private $pilar;
 
-    public function __construct() {
+    public function __construct()
+    {
         $database = new Database();
         $this->db = $database->getConnection();
         $this->pilar = new Pilar($this->db);
     }
 
     // Handle Create
-    public function create() {
+    public function create()
+    {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->pilar->title = sanitize($_POST['title']);
             $this->pilar->description = sanitize($_POST['description']);
 
             // Handle file upload
             if (isset($_FILES['icon_image']) && $_FILES['icon_image']['error'] === 0) {
-                // File size validation (2MB is 2097152 bytes) is handled by frontend, but good to check on server too
-                if ($_FILES['icon_image']['size'] > 2097152) {
-                    setFlashMessage('danger', 'File size is too large! Maximum 2MB.');
-                    redirect('admin/pages/pilar/create.php'); 
+                // File size validation (500KB is 524288 bytes) is handled by frontend, but good to check on server too
+                if ($_FILES['icon_image']['size'] > 524288) {
+                    setFlashMessage('danger', 'File size is too large! Maximum 500KB.');
+                    redirect('admin/pages/pilar/create.php');
                     return;
                 }
-                
+
                 $upload = uploadFile($_FILES['icon_image'], 'pilar', ['jpg', 'jpeg', 'png']);
-                
+
                 if ($upload['success']) {
                     $this->pilar->icon_image = $upload['filename'];
                 } else {
@@ -58,10 +62,11 @@ class PilarController {
     }
 
     // Handle Update
-    public function update($id) {
+    public function update($id)
+    {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->pilar->id = $id;
-            
+
             // Get old data
             if (!$this->pilar->readOne()) {
                 setFlashMessage('danger', 'Pilar data not found!');
@@ -76,15 +81,15 @@ class PilarController {
 
             // Handle file upload
             if (isset($_FILES['icon_image']) && $_FILES['icon_image']['error'] === 0) {
-                 // File size validation (2MB is 2097152 bytes)
-                if ($_FILES['icon_image']['size'] > 2097152) {
-                    setFlashMessage('danger', 'File size is too large! Maximum 2MB.');
+                // File size validation (500KB is 524288 bytes)
+                if ($_FILES['icon_image']['size'] > 524288) {
+                    setFlashMessage('danger', 'File size is too large! Maximum 500KB.');
                     redirect('admin/pages/pilar/edit.php?id=' . $id);
                     return;
                 }
-                
+
                 $upload = uploadFile($_FILES['icon_image'], 'pilar', ['jpg', 'jpeg', 'png']);
-                
+
                 if ($upload['success']) {
                     // Delete old file
                     if ($old_image) {
@@ -112,13 +117,14 @@ class PilarController {
     }
 
     // Handle Delete
-    public function delete($id) {
+    public function delete($id)
+    {
         $this->pilar->id = $id;
-        
+
         // Get data first to delete file
         if ($this->pilar->readOne()) {
             $image = $this->pilar->icon_image;
-            
+
             if ($this->pilar->delete()) {
                 // Delete file
                 if ($image) {
@@ -136,12 +142,14 @@ class PilarController {
     }
 
     // Get all pilar (Needed by getAll.php for DataTables)
-    public function getAll() {
+    public function getAll()
+    {
         return $this->pilar->readAll();
     }
 
     // Get pilar by ID (Needed for Edit/Update page)
-    public function getById($id) {
+    public function getById($id)
+    {
         $this->pilar->id = $id;
         if ($this->pilar->readOne()) {
             return [

@@ -103,7 +103,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             id="media_type"
                             name="media_type"
                             accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah foto.</small>
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB. Kosongkan jika tidak ingin mengubah foto.</small>
                     </div>
 
                     <div class="mb-3">
@@ -148,9 +148,9 @@ $additional_js = '
     document.getElementById("media_type").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
-            // Check file size (2MB)
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
+            // Check file size (500KB)
+            if (file.size > 524288) {
+                alert("Ukuran file terlalu besar! Maksimal 500KB");
                 e.target.value = "";
                 return;
             }

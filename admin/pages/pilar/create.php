@@ -95,7 +95,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     document.getElementById("icon_image").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
-            // Check file size (2MB)
+            // Check file size (500KB)
             if (file.size > 524288) {
                 alert("File size is too large! Maximum 500KB");
                 e.target.value = "";
