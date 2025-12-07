@@ -88,7 +88,7 @@ $flash = getFlashMessage();
                 <div class="sidebar-menu">
                     <ul class="menu">
                         <li class="sidebar-title">Menu Utama</li>
-
+                        
                         <li class="sidebar-item <?php echo (basename($_SERVER['PHP_SELF']) == 'dashboard.php') ? 'active' : ''; ?>">
                             <a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php" class="sidebar-link">
                                 <i class="bi bi-grid-fill"></i>
@@ -96,6 +96,76 @@ $flash = getFlashMessage();
                             </a>
                         </li>
 
+                        <?php
+                        // Array keyword untuk Gallery Data
+                        $articles_keywords = [
+                            'publisharticles',
+                            'memberarticles',
+                        ];
+        
+                        $is_articles_active = '';
+                        foreach ($articles_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_articles_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
+                        
+                        <li class="sidebar-item has-sub <?php echo $is_articles_active; ?>">
+                            <a href="#" class='sidebar-link'>
+                                <i class="bi bi-collection-fill"></i>
+                                <span>Articles</span>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'publisharticles') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/publisharticles/index.php" class="submenu-link">
+                                        <span>Project Articles</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'memberarticles') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/memberarticles/index.php" class="submenu-link">
+                                        <span>Member Articles</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <?php
+                        // Array keyword untuk Gallery Data
+                        $gallery_keywords = [
+                            'video',
+                            'image',
+                        ];
+        
+                        $is_gallery_active = '';
+                        foreach ($gallery_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_gallery_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
+                        
+                        <li class="sidebar-item has-sub <?php echo $is_gallery_active; ?>">
+                            <a href="#" class='sidebar-link'>
+                                <i class="bi bi-collection-fill"></i>
+                                <span>Gallery</span>
+                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'video') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/video/index.php" class="submenu-link">
+                                        <span>Video</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'image') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/image/index.php" class="submenu-link">
+                                        <span>Image</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        
                         <?php
                         // Array keyword untuk Content Management
                         $content_keywords = [
@@ -112,8 +182,7 @@ $flash = getFlashMessage();
                             'member',
                             'content',
                             'facilities',
-                            'room',
-                            'publisharticles'
+                            'room'
                         ];
 
                         $is_content_active = '';
@@ -208,33 +277,10 @@ $flash = getFlashMessage();
                                         <span>Room</span>
                                     </a>
                                 </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'publisharticles') !== false || strpos($_SERVER['PHP_SELF'], 'room') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/publisharticles/index.php" class="submenu-link">
-                                        <span>Publish Articles</span>
-                                    </a>
-                                </li>
                             </ul>
                         </li>
 
-                        <li class="sidebar-item has-sub <?php echo (strpos($_SERVER['PHP_SELF'], 'video') !== false || strpos($_SERVER['PHP_SELF'], 'image') !== false) ? 'active' : ''; ?>">
-                            <a href="#" class='sidebar-link'>
-                                <i class="bi bi-collection-fill"></i>
-                                <span>Gallery</span>
-                            </a>
-                            <ul class="submenu">
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'video') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/video/index.php" class="submenu-link">
-                                        <span>Video</span>
-                                    </a>
-                                </li>
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'image') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/image/index.php" class="submenu-link">
-                                        <span>Image</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
+                        
 
                         <!-- TRANSACTIONAL DATA -->
                         <?php
