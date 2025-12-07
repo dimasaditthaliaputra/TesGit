@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: controllers/StaffController.php
- * FUNGSI: Controller untuk menangani operasi CRUD facilities
+ * FILE: controllers/FacilitiesController.php
+ * PURPOSE: Controller for handling facilities CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -12,6 +12,7 @@ require_once __DIR__ . '/../helpers/functions.php';
 class FacilitiesController {
     private $db;
     private $facilities;
+    private $upload_dir = 'facilities'; // Upload directory for images
 
     public function __construct() {
         $database = new Database();
@@ -24,18 +25,18 @@ class FacilitiesController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->facilities->facility_name = sanitize($_POST['facility_name']);
             $this->facilities->quantity = sanitize($_POST['quantity']);
-            $this->facilities->image_facility = sanitize($_POST['image_facility']);
             $this->facilities->description = sanitize($_POST['description']);
-
-            // Handle file upload
+            
+            // Handle file upload (Max 500KB based on form scripts)
             if (isset($_FILES['image_facility']) && $_FILES['image_facility']['error'] === 0) {
-                $upload = uploadFile($_FILES['image_facility'], 'facilities', ['jpg', 'jpeg', 'png']);
+                // Assuming uploadFile takes max file size as optional 4th argument (524288 bytes = 500KB)
+                $upload = uploadFile($_FILES['image_facility'], $this->upload_dir, ['jpg', 'jpeg', 'png'], 524288);
                 
                 if ($upload['success']) {
                     $this->facilities->image_facility = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/facilities/index.php');
+                    redirect('admin/pages/facilities/create.php'); // Redirect back to create page on error
                     return;
                 }
             } else {
@@ -43,9 +44,9 @@ class FacilitiesController {
             }
 
             if ($this->facilities->create()) {
-                setFlashMessage('success', 'Data facilities berhasil ditambahkan!');
+                setFlashMessage('success', 'Facility data successfully added!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan data facilities!');
+                setFlashMessage('danger', 'Failed to add facility data!');
             }
 
             redirect('admin/pages/facilities/index.php');
@@ -59,42 +60,41 @@ class FacilitiesController {
             
             // Get old data
             if (!$this->facilities->readOne()) {
-                setFlashMessage('danger', 'Data facilities tidak ditemukan!');
+                setFlashMessage('danger', 'Facility data not found!');
                 redirect('admin/pages/facilities/index.php');
                 return;
             }
 
-            $old_foto = $this->facilities->image_facility;
+            $old_image = $this->facilities->image_facility;
 
             $this->facilities->facility_name = sanitize($_POST['facility_name']);
             $this->facilities->quantity = sanitize($_POST['quantity']);
-            $this->facilities->image_facility = sanitize($_POST['image_facility']);
             $this->facilities->description = sanitize($_POST['description']);
-
+            
             // Handle file upload
             if (isset($_FILES['image_facility']) && $_FILES['image_facility']['error'] === 0) {
-                $upload = uploadFile($_FILES['image_facility'], 'facilities', ['jpg', 'jpeg', 'png']);
+                $upload = uploadFile($_FILES['image_facility'], $this->upload_dir, ['jpg', 'jpeg', 'png'], 524288);
                 
                 if ($upload['success']) {
                     // Delete old file
-                    if ($old_foto) {
-                        deleteFile($old_foto, 'facilities');
+                    if ($old_image) {
+                        deleteFile($old_image, $this->upload_dir);
                     }
                     $this->facilities->image_facility = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/facilities/index.php');
+                    redirect('admin/pages/facilities/edit.php?id=' . $id); // Redirect back to edit page on error
                     return;
                 }
             } else {
-                // Keep old foto
-                $this->facilities->image_facility = $old_foto;
+                // Keep old image
+                $this->facilities->image_facility = $old_image;
             }
 
             if ($this->facilities->update()) {
-                setFlashMessage('success', 'Data facilities berhasil diupdate!');
+                setFlashMessage('success', 'Facility data successfully updated!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data facilities!');
+                setFlashMessage('danger', 'Failed to update facility data!');
             }
 
             redirect('admin/pages/facilities/index.php');
@@ -107,19 +107,19 @@ class FacilitiesController {
         
         // Get data first to delete file
         if ($this->facilities->readOne()) {
-            $foto = $this->facilities->image_facility;
+            $image_to_delete = $this->facilities->image_facility;
             
             if ($this->facilities->delete()) {
                 // Delete file
-                if ($foto) {
-                    deleteFile($foto, 'facilities');
+                if ($image_to_delete) {
+                    deleteFile($image_to_delete, $this->upload_dir);
                 }
-                setFlashMessage('success', 'Data facilities berhasil dihapus!');
+                setFlashMessage('success', 'Facility data successfully deleted!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data facilities!');
+                setFlashMessage('danger', 'Failed to delete facility data!');
             }
         } else {
-            setFlashMessage('danger', 'Data facilities tidak ditemukan!');
+            setFlashMessage('danger', 'Facility data not found!');
         }
 
         redirect('admin/pages/facilities/index.php');
@@ -127,7 +127,8 @@ class FacilitiesController {
 
     // Get all facilities
     public function getAll() {
-        return $this->facilities->readAll();
+        $stmt = $this->facilities->readAll();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // Get facilities by ID
@@ -135,7 +136,7 @@ class FacilitiesController {
         $this->facilities->id_facility = $id;
         if ($this->facilities->readOne()) {
             return [
-                'id' => $this->facilities->id_facility,
+                'id_facility' => $this->facilities->id_facility,
                 'facility_name' => $this->facilities->facility_name,
                 'quantity' => $this->facilities->quantity,
                 'image_facility' => $this->facilities->image_facility,
@@ -143,20 +144,6 @@ class FacilitiesController {
             ];
         }
         return null;
-    }
-
-    // Get paginated facilities
-    public function getPaginated($page = 1, $limit = 10) {
-        $total = $this->facilities->countAll();
-        $pagination = paginate($total, $limit, $page);
-        
-        $facilityList = $this->facilities->readPaginated($limit, $pagination['offset']);
-        
-        return [
-            'data' => $facilityList,
-            'pagination' => $pagination,
-            'total' => $total
-        ];
     }
 }
 ?>

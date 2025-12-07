@@ -23,7 +23,7 @@ foreach ($data as $facility) {
         $photo = '
         <div class="bg-secondary text-white d-flex align-items-center justify-content-center mx-auto" 
              style="width:60px;height:60px;border-radius:4px;">
-            <i class="fas fa-user fa-2x"></i>
+            <i class="fas fa-toolbox fa-2x"></i>
         </div>
     ';
     }
