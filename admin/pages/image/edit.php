@@ -166,8 +166,8 @@ ob_start();
                     return;
                 }
 
-                if (file.size > 2097152) {
-                    alert("Ukuran file terlalu besar! Maksimal 2MB");
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
                     e.target.value = "";
                     previewContainer.classList.add('d-none');
                     return;

@@ -120,15 +120,15 @@ ob_start();
     // Preview image before upload
     document.getElementById("icon_image").addEventListener("change", function(e) {
         const file = e.target.files[0];
-        
+
         if (file) {
-            // Check file size (2MB)
+            // Check file size (500KB)
             if (file.size > 524288) {
                 alert("File size is too large! Maximum 500KB");
                 e.target.value = "";
                 return;
             }
-        
+
             const validTypes = ["image/jpeg", "image/jpg", "image/png"];
             if (!validTypes.includes(file.type)) {
                 alert("Invalid file format! Use JPG, JPEG, or PNG");

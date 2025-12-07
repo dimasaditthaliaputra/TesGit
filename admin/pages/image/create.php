@@ -83,7 +83,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             name="image"
                             required
                             accept="image/png, image/jpeg, image/jpg, image/webp, image/gif">
-                        <div class="form-text">Allowed formats: jpg, jpeg, png, webp, gif. Max size recommended: 2MB.</div>
+                        <div class="form-text">Allowed formats: jpg, jpeg, png, webp, gif. Max size recommended: 500KB.</div>
 
                         <div class="mt-3 p-2 border rounded bg-light d-none" id="preview-container">
                             <p class="mb-2 text-muted small">Preview:</p>
@@ -136,8 +136,8 @@ ob_start();
                     return;
                 }
 
-                if (file.size > 2097152) {
-                    alert("Ukuran file terlalu besar! Maksimal 2MB");
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
                     e.target.value = "";
                     previewContainer.classList.add('d-none');
                     return;
