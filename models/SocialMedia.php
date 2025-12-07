@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: models/SocialMedia.php
- * FUNGSI: Model untuk mengelola data social media
+ * PURPOSE: Model for managing social media platform data
  */
 
 class SocialMedia {
@@ -17,14 +17,42 @@ class SocialMedia {
         $this->conn = $db;
     }
 
-    public function getAllSocial() {
+    /**
+     * Retrieves all social media entries.
+     * @return PDOStatement Returns a PDOStatement object containing the results.
+     */
+    public function readAll() {
         $query = "SELECT * FROM " . $this->table . " ORDER BY name ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC); // Mengembalikan array untuk looping
+        return $stmt;
     }
 
-    // Create
+    /**
+     * Reads a single social media entry by ID.
+     * @return bool True if record is found, false otherwise.
+     */
+    public function readOne() {
+        $query = "SELECT id, name, icon, image FROM " . $this->table . " WHERE id = :id LIMIT 1";
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':id', $this->id);
+        $stmt->execute();
+
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($row) {
+            $this->name = $row['name'];
+            $this->icon = $row['icon'];
+            $this->image = $row['image'];
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Creates a new social media entry.
+     * @return bool True on success, false on failure.
+     */
     public function create() {
         $query = "INSERT INTO " . $this->table . " 
                   (name, icon, image) 
@@ -33,13 +61,11 @@ class SocialMedia {
 
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
+        // Sanitize and bind
         $this->name = htmlspecialchars(strip_tags($this->name));
         $this->icon = htmlspecialchars(strip_tags($this->icon));
         $this->image = htmlspecialchars(strip_tags($this->image));
         
-
-        // Bind values
         $stmt->bindParam(':name', $this->name);
         $stmt->bindParam(':icon', $this->icon);
         $stmt->bindParam(':image', $this->image);
@@ -53,42 +79,10 @@ class SocialMedia {
         return false;
     }
 
-    // Read all
-    public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY name ASC";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        return $stmt;
-    }
-
-    // Count all
-    public function countAll() {
-        $query = "SELECT COUNT(*) as total FROM " . $this->table;
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        $row = $stmt->fetch();
-        return $row['total'];
-    }
-
-    // Read one
-    public function readOne() {
-        $query = "SELECT * FROM " . $this->table . " WHERE id = :id LIMIT 1";
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':id', $this->id);
-        $stmt->execute();
-
-        $row = $stmt->fetch();
-
-        if ($row) {
-            $this->name = $row['name'];
-            $this->icon = $row['icon'];
-            $this->image = $row['image'];
-            return true;
-        }
-        return false;
-    }
-
-    // Update
+    /**
+     * Updates an existing social media entry.
+     * @return bool True on success, false on failure.
+     */
     public function update() {
         $query = "UPDATE " . $this->table . " 
                   SET name = :name,
@@ -98,13 +92,12 @@ class SocialMedia {
 
         $stmt = $this->conn->prepare($query);
 
-        // Sanitize
+        // Sanitize and bind
         $this->id = htmlspecialchars(strip_tags($this->id));
         $this->name = htmlspecialchars(strip_tags($this->name));
         $this->icon = htmlspecialchars(strip_tags($this->icon));
         $this->image = htmlspecialchars(strip_tags($this->image));
 
-        // Bind values
         $stmt->bindParam(':id', $this->id);
         $stmt->bindParam(':name', $this->name);
         $stmt->bindParam(':icon', $this->icon);
@@ -117,7 +110,10 @@ class SocialMedia {
         return false;
     }
 
-    // Delete
+    /**
+     * Deletes a social media entry by ID.
+     * @return bool True on success, false on failure.
+     */
     public function delete() {
         $query = "DELETE FROM " . $this->table . " WHERE id = :id";
         $stmt = $this->conn->prepare($query);

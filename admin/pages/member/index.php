@@ -88,7 +88,8 @@ ob_start();
                 {
                     data: "profile_image",
                     orderable: false,
-                    searchable: false
+                    searchable: false,
+                    className: "text-center"
                 },
                 {
                     data: "name",
@@ -103,7 +104,15 @@ ob_start();
                 {
                     data: "status",
                     orderable: true,
-                    searchable: true
+                    searchable: true,
+                    className: "text-center",
+                    render: function(data, type, row) {
+                        if (data == 'Active') {
+                            return `<span class="badge bg-success">${data}</span>`;
+                        } else {
+                            return `<span class="badge bg-danger">${data}</span>`;
+                        }
+                    }
                 },
                 {
                     data: "join_date",
