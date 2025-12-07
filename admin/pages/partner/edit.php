@@ -2,7 +2,7 @@
 
 /**
  * FILE: admin/pages/partner/edit.php
- * FUNGSI: Halaman form untuk mengedit partner
+ * FUNCTION: Form page to edit a partner
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $partner = $controller->getById($id);
 
 if (!$partner) {
-    setFlashMessage('danger', 'Data partner tidak ditemukan!');
+    setFlashMessage('danger', 'Partner data not found!');
     redirect('admin/pages/partner/index.php');
 }
 
@@ -35,7 +35,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Edit Partner</h3>
-                <p class="text-subtitle text-muted">Edit data partner</p>
+                <p class="text-subtitle text-muted">Edit partner data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -52,62 +52,62 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <section class="section">
         <div class="card border">
             <div class="card-header">
-                <h5 class="card-title">Form Edit Partner</h5>
+                <h5 class="card-title">Edit Partner Form</h5>
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="nama_partner" class="form-label">Nama Partner <span class="text-danger">*</span></label>
+                                <label for="partner_name" class="form-label">Partner Name <span class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control"
-                                    id="nama_partner"
-                                    name="nama_partner"
-                                    value="<?php echo htmlspecialchars($partner['nama_partner']); ?>"
+                                    id="partner_name"
+                                    name="partner_name"
+                                    value="<?php echo htmlspecialchars($partner['partner_name']); ?>"
                                     required
-                                    placeholder="Masukkan nama partner">
+                                    placeholder="Enter partner name">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="link_partner" class="form-label">URL <span class="text-danger">*</span></label>
+                                <label for="url" class="form-label">URL <span class="text-danger">*</span></label>
                                 <input type="text"
                                     class="form-control"
-                                    id="link_partner"
-                                    name="link_partner"
-                                    value="<?php echo htmlspecialchars($partner['link_partner']); ?>"
+                                    id="url"
+                                    name="url"
+                                    value="<?php echo htmlspecialchars($partner['url']); ?>"
                                     required
-                                    placeholder="Contoh: Kepala Lab, Dosen, Peneliti">
+                                    placeholder="Example: https://example.com">
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label for="logo_partner" class="form-label">Foto Partner <span class="text-danger">*</span></label>
+                        <label for="partner_logo" class="form-label">Partner Logo</label>
 
-                        <?php if ($partner['logo_partner']): ?>
+                        <?php if ($partner['partner_logo']): ?>
                             <div class="mb-2">
-                                <img src="<?php echo UPLOAD_URL . 'partner/' . $partner['logo_partner']; ?>"
+                                <img src="<?php echo UPLOAD_URL . 'partner/' . $partner['partner_logo']; ?>"
                                     alt="Current Photo"
                                     class="img-thumbnail"
                                     style="max-width: 200px;">
-                                <p class="text-muted small mt-1">Foto saat ini</p>
+                                <p class="text-muted small mt-1">Current Logo</p>
                             </div>
                         <?php endif; ?>
 
                         <input type="file"
                             class="form-control"
-                            id="logo_partner"
-                            name="logo_partner"
+                            id="partner_logo"
+                            name="partner_logo"
                             accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah foto.</small>
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB. Leave blank if you don't want to change the logo.</small>
                     </div>
 
                     <div class="d-flex justify-content-between">
                         <a href="<?php echo ADMIN_URL; ?>pages/partner/index.php" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left"></i> Kembali
+                            <i class="fas fa-arrow-left"></i> Back
                         </a>
                         <button type="submit" class="btn btn-primary">
                             <i class="fas fa-save"></i> Update Data
@@ -123,12 +123,12 @@ include __DIR__ . '/../../../includes/admin_header.php';
 $additional_js = '
 <script>
     // Preview image before upload
-    document.getElementById("logo_partner").addEventListener("change", function(e) {
+    document.getElementById("partner_logo").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
-            // Check file size (2MB)
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
+            // Check file size (500KB)
+            if (file.size > 524288) { // 500KB in bytes
+                alert("File size is too large! Maximum 500KB");
                 e.target.value = "";
                 return;
             }
@@ -136,7 +136,7 @@ $additional_js = '
             // Check file type
             const validTypes = ["image/jpeg", "image/jpg", "image/png"];
             if (!validTypes.includes(file.type)) {
-                alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                alert("Invalid file format! Use JPG, JPEG, or PNG");
                 e.target.value = "";
                 return;
             }
