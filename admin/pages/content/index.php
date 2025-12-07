@@ -48,7 +48,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             <tr>
                                 <th width="5%" class="text-center">No</th>
                                 <th>Title</th>
-                                <th>Theme</th>
+                                <th>Key</th>
                                 <th>Description</th>
                                 <th width="10%" class="text-center">Image</th>
                                 <th>Last Update</th>
@@ -75,8 +75,8 @@ ob_start();
             "autoWidth": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/content/getAll.php'; ?>",
             "columns": [{
-                    data: "id",
-                    orderable: true,
+                    data: "id_content",
+                    orderable: false,
                     searchable: false,
                     className: "text-center",
                     render: function(data, type, row, meta) {
@@ -90,8 +90,8 @@ ob_start();
                 },
                 {
                     data: "content_key",
-                    orderable: false,
-                    searchable: false,
+                    orderable: true,
+                    searchable: true,
                     render: function(data) {
                         return `<strong>${data}</strong>`;
                     }
@@ -110,8 +110,8 @@ ob_start();
                 },
                 {
                     data: "last_updated",
-                    orderable: false,
-                    searchable: false
+                    orderable: true,
+                    searchable: false 
                 },
                 {
                     data: null,
@@ -121,15 +121,15 @@ ob_start();
                     render: function(data, type, row) {
                         return `
                             <div class="btn-group" role="group">
-                                <a href="<?php echo ADMIN_URL; ?>pages/member/edit.php?id=${row.id}" 
+                                <a href="<?php echo ADMIN_URL; ?>pages/content/edit.php?id=${row.id_content}" 
                                    class="btn btn-sm btn-warning" 
                                    title="Edit">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
-                                <a href="<?php echo ADMIN_URL; ?>pages/member/delete.php?id=${row.id}" 
+                                <a href="<?php echo ADMIN_URL; ?>pages/content/delete.php?id_content=${row.id_content}" 
                                    class="btn btn-sm btn-danger" 
                                    title="Delete"
-                                   onclick="return confirm('Are you sure you want to delete this member?')">
+                                   onclick="return confirm('Are you sure you want to delete this content?')">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
@@ -143,8 +143,8 @@ ob_start();
                 "info": "Showing _START_ to _END_ of _TOTAL_ entries",
                 "infoEmpty": "Showing 0 to 0 of 0 entries",
                 "infoFiltered": "(filtered from _MAX_ total entries)",
-                "zeroRecords": "No member data available",
-                "emptyTable": "No member data available",
+                "zeroRecords": "No content data available",
+                "emptyTable": "No content data available",
                 "paginate": {
                     "first": "First",
                     "last": "Last",
