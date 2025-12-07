@@ -6,17 +6,17 @@
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/RuanganController.php';
+require_once __DIR__ . '/../../../controllers/RoomController.php';
 
-$controller = new RuanganController();
+$controller = new RoomController();
 
 $data = $controller->getAll();
 
 $roomList = [];
 foreach ($data as $room) {
-     if ($room['image_room'] && file_exists(UPLOAD_DIR . 'room/' . $room ['image_room'])) {
-        $photo = '<img src="' . UPLOAD_URL . 'room/' . $room  ['image_room'] . '" 
-             alt="' . htmlspecialchars($room ['room_name']) . '" 
+    if ($room['image_room'] && file_exists(UPLOAD_DIR . 'room/' . $room['image_room'])) {
+        $photo = '<img src="' . UPLOAD_URL . 'room/' . $room['image_room'] . '" 
+             alt="' . htmlspecialchars($room['room_name']) . '" 
              class="img-thumbnail"
              style="width:60px;height:60px;object-fit:cover;">
     ';
