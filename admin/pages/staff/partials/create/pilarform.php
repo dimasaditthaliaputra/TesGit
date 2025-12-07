@@ -1,12 +1,12 @@
 <?php
 require_once __DIR__ . '/../../../../../includes/config.php';
 require_once __DIR__ . '/../../../../../includes/database.php';
-require_once __DIR__ . '/../../../../../models/Pilars.php';
+require_once __DIR__ . '/../../../../../models/Pilar.php';
 require_once __DIR__ . '/../../../../../models/SocialMedia.php';
 
 $database = new Database();
 $db = $database->getConnection();
-$pillarsModel = new Pilars($db);
+$pillarsModel = new Pilar($db);
 // Membaca data Pillars
 $stmtPillars = $pillarsModel->readAll();
 

@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: admin/pages/socialmedia/getAll.php
- * FUNCTION: Get all socia media data for DataTables
+ * FUNCTION: Get all social media data for DataTables
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
@@ -13,8 +13,9 @@ $data = $controller->getAll();
 
 $socialmediaList = [];
 foreach ($data as $socialmedia) {
-    if ($socialmedia['image'] && file_exists(UPLOAD_DIR . 'socialmedia/' . $socialmedia    ['image'])) {
-        $photo = '<img src="' . UPLOAD_URL . 'socialmedia/' . $socialmedia  ['image'] . '" 
+    if ($socialmedia['image'] && file_exists(UPLOAD_DIR . 'socialmedia/' . $socialmedia 
+    ['image'])) {
+        $photo = '<img src="' . UPLOAD_URL . 'socialmedia/' . $socialmedia ['image'] . '" 
              alt="' . htmlspecialchars($socialmedia ['name']) . '" 
              class="img-thumbnail"
              style="width:60px;height:60px;object-fit:cover;">
