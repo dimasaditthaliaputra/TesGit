@@ -1,25 +1,25 @@
 <?php
 
 /**
- * FILE: admin/pages/pilars/index.php
+ * FILE: admin/pages/pilar/index.php
  * FUNCTION: Page to display list of pillars with DataTables
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 
-$page_title = 'Pillars Data';
+$page_title = 'Pilar Data';
 $use_datatables = true;
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
 
 <style>
-    #table-pillars img {
+    #table-pilar img {
         cursor: pointer;
         transition: transform 0.2s;
         border-radius: 5px;
     }
-    #table-pillars img:hover {
+    #table-pilar img:hover {
         transform: scale(1.05);
         opacity: 0.8;
     }
@@ -29,14 +29,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Pillars Data</h3>
-                <p class="text-subtitle text-muted">Manage Lab pillars data</p>
+                <h3>Pilar Data</h3>
+                <p class="text-subtitle text-muted">Manage Lab pilar data</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Pillars</li>
+                        <li class="breadcrumb-item active" aria-current="page">Pilar</li>
                     </ol>
                 </nav>
             </div>
@@ -47,15 +47,15 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="card border">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Pillars List</h5>
-                    <a href="<?php echo ADMIN_URL; ?>pages/pilars/create.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Add Pillars
+                    <h5 class="card-title">Pilar List</h5>
+                    <a href="<?php echo ADMIN_URL; ?>pages/pilar/create.php" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Pilar
                     </a>
                 </div>
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped table-bordered" id="table-pillars">
+                    <table class="table table-striped table-bordered" id="table-pilar">
                         <thead>
                             <tr>
                                 <th width="5%" class="text-center">No</th>
@@ -94,10 +94,10 @@ ob_start();
 
 <script>
     $(document).ready(function() {
-        $("#table-pillars").DataTable({
+        $("#table-pilar").DataTable({
             "processing": true,
             "serverSide": false,
-            "ajax": "<?php echo ADMIN_URL . 'pages/pilars/getAll.php'; ?>",
+            "ajax": "<?php echo ADMIN_URL . 'pages/pilar/getAll.php'; ?>",
             "columns": [{
                     data: null,
                     name: "order",
@@ -139,15 +139,15 @@ ob_start();
                     render: function(data, type, row) {
                         return `
                             <div class="btn-group" role="group">
-                                <a href="<?php echo ADMIN_URL; ?>pages/pilars/edit.php?id=${row.id}" 
+                                <a href="<?php echo ADMIN_URL; ?>pages/pilar/edit.php?id=${row.id}" 
                                    class="btn btn-sm btn-warning" 
                                    title="Edit">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
-                                <a href="<?php echo ADMIN_URL; ?>pages/pilars/delete.php?id=${row.id}" 
+                                <a href="<?php echo ADMIN_URL; ?>pages/pilar/delete.php?id=${row.id}" 
                                    class="btn btn-sm btn-danger" 
                                    title="Delete"
-                                   onclick="return confirm('Are you sure you want to delete this pillar?')">
+                                   onclick="return confirm('Are you sure you want to delete this pilar?')">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
@@ -161,8 +161,8 @@ ob_start();
                 "info": "Showing _START_ to _END_ of _TOTAL_ entries",
                 "infoEmpty": "Showing 0 to 0 of 0 entries",
                 "infoFiltered": "(filtered from _MAX_ total entries)",
-                "zeroRecords": "No pillars data available",
-                "emptyTable": "No pillars data available",
+                "zeroRecords": "No pilar data available",
+                "emptyTable": "No pilar data available",
                 "paginate": {
                     "first": "First",
                     "last": "Last",
@@ -172,7 +172,7 @@ ob_start();
             }
         });
 
-        $('#table-pillars').on('click', 'img', function() {
+        $('#table-pilar').on('click', 'img', function() {
             var src = $(this).attr('src');
             var alt = $(this).attr('alt') || 'Image Preview';
 
