@@ -221,4 +221,22 @@ document.addEventListener("DOMContentLoaded", function () {
         // Inisialisasi awal
         updateButtonState();
     }
+
+    // Tangani perubahan teks pada tombol Show/Hide Details
+    const wipSection = document.getElementById('work-in-progress');
+    if (wipSection) {
+        wipSection.addEventListener('shown.bs.collapse', function (event) {
+            const button = document.querySelector(`[data-bs-target="#${event.target.id}"]`);
+            if (button) {
+                button.innerHTML = `Hide details <span class="arrow">&rarr;</span>`;
+            }
+        });
+
+        wipSection.addEventListener('hidden.bs.collapse', function (event) {
+            const button = document.querySelector(`[data-bs-target="#${event.target.id}"]`);
+            if (button) {
+                button.innerHTML = `Show details <span class="arrow">&rarr;</span>`;
+            }
+        });
+    }
 });
