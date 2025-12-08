@@ -445,7 +445,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
             <h1 class="display-4 fw-bold mb-3"><?php echo htmlspecialchars($profile_data['content_title']); ?></h1>
             <div class="row justify-content-center">
                 <div class="col-md-8">
-                    <p class="lead text-light opacity-75">Memberdayakan masa depan pendidikan melalui riset berbasis data.</p>
+                    <p class="lead text-light opacity-75">Empowering the future of education through data-driven research.</p>
                 </div>
             </div>
         </div>
@@ -484,8 +484,37 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                                 </div>
                             <?php endforeach;
                         else: ?>
-                            <p class="text-center text-muted">Data misi belum tersedia.</p>
+                            <p class="text-center text-muted">Mission data not yet available.</p>
                         <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="display-6 section-title-blue fw-bold">Our Research Road Map</h2>
+                <p class="text-muted">Research direction and strategy that we will implement in the laboratory.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card border-0 shadow-lg p-4 text-center">
+                        <?php 
+                            // Nama file gambar road map
+                            $roadmap_img_filename = 'research-roadmap.png'; // Asumsi nama file
+                            $roadmap_img_src = BASE_URL . 'uploads/about_content/' . $roadmap_img_filename;
+                        ?>
+                        
+                        <img src="<?php echo $roadmap_img_src; ?>" 
+                             alt="Research Road Map" 
+                             class="img-fluid rounded" 
+                             style="max-height: 600px; object-fit: contain;">
+                             
+                        <p class="mt-4 text-secondary text-start">
+                            We are aiming to build a complete Support system based on the learning behavior of the students. Start from the Learning application, Learning analytics, Multi Modal Learning Analytics, AI in Education, Adaptive Support System, Gamification, and Management Learning Monitoring System.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -496,7 +525,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
         <div class="container">
             <div class="text-center mb-5">
                 <h2 class="display-6 section-title-blue fw-bold">Pillars</h2>
-                <p class="text-muted">Teknologi inti yang menopang riset kami</p>
+                <p class="text-muted">Core technology that supports our research</p>
             </div>
             <div class="row g-4 justify-content-center" id="pillarContainer">
                 <?php if (count($pillars) > 0): foreach ($pillars as $index => $pillar): ?>
@@ -529,7 +558,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                         </div>
                     <?php endforeach;
                 else: ?>
-                    <p class="text-center text-muted">Data pilar belum tersedia.</p>
+                    <p class="text-center text-muted">Pillar data not yet available.</p>
                 <?php endif; ?>
             </div>
         </div>
@@ -582,7 +611,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                     <?php endforeach;
                 else: ?>
                     <div class="col-12 text-center">
-                        <p class="text-muted">Data anggota tim belum tersedia.</p>
+                        <p class="text-muted">Team member data not yet available.</p>
                     </div>
                 <?php endif; ?>
             </div>
@@ -593,7 +622,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
         <div class="container py-4">
             <div class="text-center mb-5">
                 <h2 class="display-6 section-title-blue fw-bold">Latest News</h2>
-                <p class="text-muted">Kabar terbaru dari Laboratorium</p>
+                <p class="text-muted">Latest news from the Laboratory</p>
             </div>
             <div class="row g-4 justify-content-center">
                 <?php if (count($latest_news) > 0): foreach ($latest_news as $news): ?>
@@ -616,7 +645,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                     <?php endforeach;
                 else: ?>
                     <div class="col-12 text-center">
-                        <p class="text-muted">Belum ada berita terbaru.</p>
+                        <p class="text-muted">No latest news available.</p>
                     </div>
                 <?php endif; ?>
             </div>
