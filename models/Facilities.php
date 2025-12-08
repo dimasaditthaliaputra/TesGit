@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: models/Staff.php
- * FUNGSI: Model untuk mengelola data staff
+ * FILE: models/Facilities.php
+ * PURPOSE: Model for managing lab facilities data
  */
 
 class Facilities {
@@ -50,33 +50,10 @@ class Facilities {
 
     // Read all
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY id_facility DESC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY facility_name ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;
-    }
-
-    // Read all with pagination
-    public function readPaginated($limit, $offset) {
-        $query = "SELECT * FROM " . $this->table . " 
-                  ORDER BY id_facility DESC 
-                  LIMIT :limit OFFSET :offset";
-        
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':limit', $limit, PDO::PARAM_INT);
-        $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);
-        $stmt->execute();
-        
-        return $stmt;
-    }
-
-    // Count all
-    public function countAll() {
-        $query = "SELECT COUNT(*) as total FROM " . $this->table;
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        $row = $stmt->fetch();
-        return $row['total'];
     }
 
     // Read one
@@ -144,21 +121,6 @@ class Facilities {
         }
 
         return false;
-    }
-
-    // Search
-    public function search($keyword) {
-        $query = "SELECT * FROM " . $this->table . " 
-                  WHERE facility_name ILIKE :keyword 
-                     OR quantity ILIKE :keyword
-                  ORDER BY id_facility DESC";
-        
-        $stmt = $this->conn->prepare($query);
-        $keyword = "%{$keyword}%";
-        $stmt->bindParam(':keyword', $keyword);
-        $stmt->execute();
-        
-        return $stmt;
     }
 }
 ?>

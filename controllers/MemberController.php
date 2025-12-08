@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: controllers/StaffController.php
- * FUNGSI: Controller untuk menangani operasi CRUD member
+ * FILE: controllers/MemberController.php
+ * PURPOSE: Controller for handling member CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -12,6 +12,7 @@ require_once __DIR__ . '/../helpers/functions.php';
 class MemberController {
     private $db;
     private $member;
+    private $upload_dir = 'member';
 
     public function __construct() {
         $database = new Database();
@@ -25,20 +26,18 @@ class MemberController {
             $this->member->name = sanitize($_POST['name']);
             $this->member->email = sanitize($_POST['email']);
             $this->member->phone = sanitize($_POST['phone']);
-            $this->member->profile_image = sanitize($_POST['profile_image']);
             $this->member->join_date = sanitize($_POST['join_date']);
             $this->member->status = sanitize($_POST['status']);
-            $this->member->user_id = sanitize($_POST['user_id']);
 
             // Handle file upload
             if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === 0) {
-                $upload = uploadFile($_FILES['profile_image'], 'member', ['jpg', 'jpeg', 'png']);
+                $upload = uploadFile($_FILES['profile_image'], $this->upload_dir, ['jpg', 'jpeg', 'png']);
                 
                 if ($upload['success']) {
                     $this->member->profile_image = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/member/index.php');
+                    redirect('admin/pages/member/create.php'); 
                     return;
                 }
             } else {
@@ -46,9 +45,9 @@ class MemberController {
             }
 
             if ($this->member->create()) {
-                setFlashMessage('success', 'Data member berhasil ditambahkan!');
+                setFlashMessage('success', 'Member data successfully added!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan data member!');
+                setFlashMessage('danger', 'Failed to add member data!');
             }
 
             redirect('admin/pages/member/index.php');
@@ -58,49 +57,47 @@ class MemberController {
     // Handle Update
     public function update($id) {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->member->id = $id;
+            $this->member->id = (int)$id; 
             
             // Get old data
             if (!$this->member->readOne()) {
-                setFlashMessage('danger', 'Data member tidak ditemukan!');
+                setFlashMessage('danger', 'Member data not found!');
                 redirect('admin/pages/member/index.php');
                 return;
             }
 
-            $old_foto = $this->member->profile_image;
+            $old_image = $this->member->profile_image;
 
             $this->member->name = sanitize($_POST['name']);
             $this->member->email = sanitize($_POST['email']);
             $this->member->phone = sanitize($_POST['phone']);
-            $this->member->profile_image = sanitize($_POST['profile_image']);
             $this->member->join_date = sanitize($_POST['join_date']);
             $this->member->status = sanitize($_POST['status']);
-            $this->member->user_id = sanitize($_POST['user_id']);
 
             // Handle file upload
             if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === 0) {
-                $upload = uploadFile($_FILES['profile_image'], 'member', ['jpg', 'jpeg', 'png']);
+                $upload = uploadFile($_FILES['profile_image'], $this->upload_dir, ['jpg', 'jpeg', 'png']);
                 
                 if ($upload['success']) {
                     // Delete old file
-                    if ($old_foto) {
-                        deleteFile($old_foto, 'member');
+                    if ($old_image) {
+                        deleteFile($old_image, $this->upload_dir);
                     }
                     $this->member->profile_image = $upload['filename'];
                 } else {
                     setFlashMessage('danger', $upload['message']);
-                    redirect('admin/pages/member/index.php');
+                    redirect('admin/pages/member/edit.php?id=' . $id);
                     return;
                 }
             } else {
-                // Keep old foto
-                $this->member->profile_image = $old_foto;
+                // Keep old image
+                $this->member->profile_image = $old_image;
             }
 
             if ($this->member->update()) {
-                setFlashMessage('success', 'Data member berhasil diupdate!');
+                setFlashMessage('success', 'Member data successfully updated!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data member!');
+                setFlashMessage('danger', 'Failed to update member data!');
             }
 
             redirect('admin/pages/member/index.php');
@@ -109,31 +106,32 @@ class MemberController {
 
     // Handle Delete
     public function delete($id) {
-        $this->member->id = $id;
+        $this->member->id = (int)$id; 
         
         // Get data first to delete file
         if ($this->member->readOne()) {
-            $foto = $this->member->profile_image;
+            $image_to_delete = $this->member->profile_image;
             
             if ($this->member->delete()) {
                 // Delete file
-                if ($foto) {
-                    deleteFile($foto, 'member');
+                if ($image_to_delete) {
+                    deleteFile($image_to_delete, $this->upload_dir);
                 }
-                setFlashMessage('success', 'Data member berhasil dihapus!');
+                setFlashMessage('success', 'Member data successfully deleted!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data member!');
+                setFlashMessage('danger', 'Failed to delete member data!');
             }
         } else {
-            setFlashMessage('danger', 'Data member tidak ditemukan!');
+            setFlashMessage('danger', 'Member data not found!');
         }
 
         redirect('admin/pages/member/index.php');
     }
 
-    // Get all member
+    // Get all member data (used for DataTables AJAX)
     public function getAll() {
-        return $this->member->readAll();
+        $stmt = $this->member->readAll();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     // Get member by ID
@@ -147,25 +145,10 @@ class MemberController {
                 'phone' => $this->member->phone,
                 'profile_image' => $this->member->profile_image,
                 'join_date' => $this->member->join_date,
-                'status' => $this->member->status,
-                'user' => $this->member->user_id
+                'status' => $this->member->status
             ];
         }
         return null;
-    }
-
-    // Get paginated member
-    public function getPaginated($page = 1, $limit = 10) {
-        $total = $this->member->countAll();
-        $pagination = paginate($total, $limit, $page);
-        
-        $memberList = $this->member->readPaginated($limit, $pagination['offset']);
-        
-        return [
-            'data' => $memberList,
-            'pagination' => $pagination,
-            'total' => $total
-        ];
     }
 }
 ?>

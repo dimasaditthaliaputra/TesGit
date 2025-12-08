@@ -50,7 +50,7 @@ class Contact {
 
     // Read all contact messages
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY date_submitted DESC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY submit_date DESC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;

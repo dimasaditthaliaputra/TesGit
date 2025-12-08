@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: models/Partner.php
- * FUNGSI: Model untuk mengelola data partner
+ * FUNCTION: Model to manage partner data
  */
 
 class Partner {
@@ -45,39 +45,16 @@ class Partner {
         return false;
     }
 
-    // Read all
+    // Read all (Used by getAll.php for DataTables population)
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY id DESC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY partner_name ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
         return $result;
     }
 
-    // Read all with pagination
-    public function readPaginated($limit, $offset) {
-        $query = "SELECT * FROM " . $this->table . " 
-                  ORDER BY id DESC 
-                  LIMIT :limit OFFSET :offset";
-        
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':limit', $limit, PDO::PARAM_INT);
-        $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);
-        $stmt->execute();
-        
-        return $stmt;
-    }
-
-    // Count all
-    public function countAll() {
-        $query = "SELECT COUNT(*) as total FROM " . $this->table;
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        $row = $stmt->fetch() ?? 0;
-        return $row['total'];
-    }
-
-    // Read one
+    // Read one (Used by Edit/Update and Delete logic)
     public function readOne() {
         $query = "SELECT * FROM " . $this->table . " WHERE id = :id LIMIT 1";
         $stmt = $this->conn->prepare($query);
@@ -139,21 +116,4 @@ class Partner {
 
         return false;
     }
-
-    // Search
-    public function search($keyword) {
-        $query = "SELECT * FROM " . $this->table . " 
-                  WHERE partner_name ILIKE :keyword 
-                     OR partner_logo ILIKE :keyword 
-                     OR url ILIKE :keyword
-                  ORDER BY id DESC";
-        
-        $stmt = $this->conn->prepare($query);
-        $keyword = "%{$keyword}%";
-        $stmt->bindParam(':keyword', $keyword);
-        $stmt->execute();
-        
-        return $stmt;
-    }
 }
-?>

@@ -36,7 +36,7 @@ class AuthController {
                     $_SESSION['is_loggedin'] = true;
                     $_SESSION['id']        = $this->user->id_users;
                     $_SESSION['username']       = $this->user->username;
-                    $_SESSION['role_id']        = $this->user->role_id;
+                    $_SESSION['role_id']        = $this->user->id_roles;
                     $_SESSION['role']      = $this->user->role_name;
 
                     setFlashMessage('success', 'Login berhasil!');

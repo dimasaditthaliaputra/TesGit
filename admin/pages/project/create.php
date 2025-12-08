@@ -1,18 +1,17 @@
 <?php
 /**
  * FILE: admin/pages/project/create.php
- * FUNGSI: Halaman form untuk menambah project baru
+ * FUNCTION: Form page to add a new project
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/ProjectController.php';
 
-$page_title = 'Tambah Project';
+$page_title = 'Add Project';
 $controller = new ProjectController();
 
-// Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $controller->create();
+    $controller->create(); // Handle POST submission and redirection
 }
 
 include __DIR__ . '/../../../includes/admin_header.php';
@@ -22,15 +21,15 @@ include __DIR__ . '/../../../includes/admin_header.php';
     <div class="page-title">
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Tambah Project</h3>
-                <p class="text-subtitle text-muted">Tambah data project / portfolio baru</p>
+                <h3>Add Project</h3>
+                <p class="text-subtitle text-muted">Add a new project or portfolio item.</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
                         <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/project/index.php">Project</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Tambah</li>
+                        <li class="breadcrumb-item active" aria-current="page">Add</li>
                     </ol>
                 </nav>
             </div>
@@ -38,23 +37,23 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
-                <h5 class="card-title">Form Tambah Project</h5>
+                <h5 class="card-title">Project Form</h5>
             </div>
             <div class="card-body">
-                <form action="" method="POST" enctype="multipart/form-data">
+                <form action="" method="POST">
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="project_title" class="form-label">Judul Project <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="project_title" name="project_title" required placeholder="Contoh: VIAT-MAP">
+                                <label for="project_title" class="form-label">Project Title <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="project_title" name="project_title" required placeholder="e.g., VIAT-MAP">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="category" class="form-label">Kategori</label>
-                                <input type="text" class="form-control" id="category" name="category" placeholder="Contoh: Mobile App, Research">
+                                <label for="category" class="form-label">Category</label>
+                                <input type="text" class="form-control" id="category" name="category" placeholder="e.g., Mobile App, Research">
                             </div>
                         </div>
                     </div>
@@ -62,13 +61,13 @@ include __DIR__ . '/../../../includes/admin_header.php';
                     <div class="row">
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <label for="start_date" class="form-label">Tanggal Mulai <span class="text-danger">*</span></label>
+                                <label for="start_date" class="form-label">Start Date <span class="text-danger">*</span></label>
                                 <input type="date" class="form-control" id="start_date" name="start_date" required>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="mb-3">
-                                <label for="end_date" class="form-label">Tanggal Selesai</label>
+                                <label for="end_date" class="form-label">End Date</label>
                                 <input type="date" class="form-control" id="end_date" name="end_date">
                             </div>
                         </div>
@@ -76,29 +75,23 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             <div class="form-check mt-3">
                                 <input class="form-check-input" type="checkbox" id="is_present" name="is_present" value="1">
                                 <label class="form-check-label" for="is_present">
-                                    Masih Berlangsung (Present)
+                                    Currently Ongoing (Present)
                                 </label>
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label for="gambar_project" class="form-label">Gambar Project</label>
-                        <input type="file" class="form-control" id="gambar_project" name="gambar_project" accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="short_description" class="form-label">Deskripsi Singkat <span class="text-danger">*</span></label>
-                        <textarea class="form-control" id="short_description" name="short_description" rows="5" required placeholder="Deskripsi tentang project..."></textarea>
+                        <label for="short_description" class="form-label">Short Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="short_description" name="short_description" rows="5" required placeholder="Brief description of the project..."></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">
                         <a href="<?php echo ADMIN_URL; ?>pages/project/index.php" class="btn btn-secondary">
-                            <i class="fas fa-arrow-left"></i> Kembali
+                            <i class="fas fa-arrow-left"></i> Back
                         </a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-save"></i> Simpan Data
+                            <i class="fas fa-save"></i> Save Data
                         </button>
                     </div>
                 </form>
@@ -108,27 +101,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
+// JS Script to toggle End Date based on "Is Present" checkbox
 $additional_js = '
 <script>
-    // Preview image
-    document.getElementById("gambar_project").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
-                e.target.value = "";
-                return;
-            }
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
-                e.target.value = "";
-                return;
-            }
-        }
-    });
-
-    // Toggle End Date if Is Present is checked
     const isPresentCheckbox = document.getElementById("is_present");
     const endDateInput = document.getElementById("end_date");
 

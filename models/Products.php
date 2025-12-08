@@ -53,7 +53,7 @@ class Products {
 
     // Read all
     public function readAll() {
-        $query = "SELECT * FROM " . $this->table . " ORDER BY id DESC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY product_name ASC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;

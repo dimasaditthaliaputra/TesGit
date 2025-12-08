@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: controllers/StaffController.php
- * FUNGSI: Controller untuk menangani operasi CRUD products
+ * FILE: controllers/ProductsController.php
+ * FUNCTION: Controller to handle product CRUD operations (Translated to English)
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -24,7 +24,10 @@ class ProductsController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->products->product_name = sanitize($_POST['product_name']);
             $this->products->description = sanitize($_POST['description']);
-            $this->products->image_name = sanitize($_POST['image_name']);
+            // FIX: The field 'image_name' is not present in $_POST; it comes from $_FILES. 
+            // Setting it here without checking $_FILES is safer, assuming empty string means no upload.
+            // The image_name property will be overwritten later if a file is uploaded.
+            $this->products->image_name = ''; 
             $this->products->release_date = sanitize($_POST['release_date']);
             $this->products->product_link = sanitize($_POST['product_link']);
 
@@ -39,14 +42,12 @@ class ProductsController {
                     redirect('admin/pages/products/index.php');
                     return;
                 }
-            } else {
-                $this->products->image_name = '';
             }
 
             if ($this->products->create()) {
-                setFlashMessage('success', 'Data products berhasil ditambahkan!');
+                setFlashMessage('success', 'Product data successfully added!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan data products!');
+                setFlashMessage('danger', 'Failed to add product data!');
             }
 
             redirect('admin/pages/products/index.php');
@@ -60,18 +61,21 @@ class ProductsController {
             
             // Get old data
             if (!$this->products->readOne()) {
-                setFlashMessage('danger', 'Data products tidak ditemukan!');
+                setFlashMessage('danger', 'Product data not found!');
                 redirect('admin/pages/products/index.php');
                 return;
             }
 
-            $old_foto = $this->products->image_name;
-
+            $old_image_name = $this->products->image_name;
+            
+            // FIX: Do NOT set $this->products->image_name = sanitize($_POST['image_name']) here. 
+            // $_POST['image_name'] is always empty for a file input. Setting it here would delete the old value.
+            
             $this->products->product_name = sanitize($_POST['product_name']);
             $this->products->description = sanitize($_POST['description']);
-            $this->products->image_name = sanitize($_POST['image_name']);
             $this->products->release_date = sanitize($_POST['release_date']);
             $this->products->product_link = sanitize($_POST['product_link']);
+            // NOTE: We keep $this->products->image_name as $old_image_name for now.
 
             // Handle file upload
             if (isset($_FILES['image_name']) && $_FILES['image_name']['error'] === 0) {
@@ -79,8 +83,8 @@ class ProductsController {
                 
                 if ($upload['success']) {
                     // Delete old file
-                    if ($old_foto) {
-                        deleteFile($old_foto, 'products');
+                    if ($old_image_name) {
+                        deleteFile($old_image_name, 'products');
                     }
                     $this->products->image_name = $upload['filename'];
                 } else {
@@ -89,14 +93,14 @@ class ProductsController {
                     return;
                 }
             } else {
-                // Keep old foto
-                $this->products->image_name = $old_foto;
+                // Keep old image name if no new file was uploaded
+                $this->products->image_name = $old_image_name;
             }
 
             if ($this->products->update()) {
-                setFlashMessage('success', 'Data products berhasil diupdate!');
+                setFlashMessage('success', 'Product data successfully updated!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data products!');
+                setFlashMessage('danger', 'Failed to update product data!');
             }
 
             redirect('admin/pages/products/index.php');
@@ -109,19 +113,19 @@ class ProductsController {
         
         // Get data first to delete file
         if ($this->products->readOne()) {
-            $foto = $this->products->image_name;
+            $image_name = $this->products->image_name;
             
             if ($this->products->delete()) {
                 // Delete file
-                if ($foto) {
-                    deleteFile($foto, 'products');
+                if ($image_name) {
+                    deleteFile($image_name, 'products');
                 }
-                setFlashMessage('success', 'Data products berhasil dihapus!');
+                setFlashMessage('success', 'Product data successfully deleted!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data products!');
+                setFlashMessage('danger', 'Failed to delete product data!');
             }
         } else {
-            setFlashMessage('danger', 'Data products tidak ditemukan!');
+            setFlashMessage('danger', 'Product data not found!');
         }
 
         redirect('admin/pages/products/index.php');
@@ -147,19 +151,4 @@ class ProductsController {
         }
         return null;
     }
-
-    // Get paginated products
-    public function getPaginated($page = 1, $limit = 10) {
-        $total = $this->products->countAll();
-        $pagination = paginate($total, $limit, $page);
-        
-        $productList = $this->products->readPaginated($limit, $pagination['offset']);
-        
-        return [
-            'data' => $productList,
-            'pagination' => $pagination,
-            'total' => $total
-        ];
-    }
 }
-?>

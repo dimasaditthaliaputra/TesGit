@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/create.php
  * FUNGSI: Halaman form untuk menambah staff baru
@@ -38,7 +39,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <h5 class="card-title">Form Tambah Galery</h5>
             </div>
@@ -48,24 +49,24 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="title" class="form-label">Nama Galery <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="title" 
-                                       name="title" 
-                                       required
-                                       placeholder="Masukkan nama galery">
+                                <input type="text"
+                                    class="form-control"
+                                    id="title"
+                                    name="title"
+                                    required
+                                    placeholder="Masukkan nama galery">
                             </div>
                         </div>
 
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="upload_date" class="form-label">Tanggal Posting <span class="text-danger">*</span></label>
-                                <input type="date" 
-                                       class="form-control" 
-                                       id="upload_date" 
-                                       name="upload_date" 
-                                       required
-                                       placeholder="Masukkan tanggal posting">
+                                <input type="date"
+                                    class="form-control"
+                                    id="upload_date"
+                                    name="upload_date"
+                                    required
+                                    placeholder="Masukkan tanggal posting">
                             </div>
                         </div>
 
@@ -74,32 +75,32 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="mb-3">
                         <label for="image_type" class="form-label">Gambar Galery</label>
-                        <input type="file" 
-                               class="form-control" 
-                               id="image_type" 
-                               name="image_type" 
-                               accept="image/jpeg,image/png,image/jpg">
-                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB</small>
+                        <input type="file"
+                            class="form-control"
+                            id="image_type"
+                            name="image_type"
+                            accept="image/jpeg,image/png,image/jpg">
+                        <small class="text-muted">Format: JPG, JPEG, PNG. Max: 500KB</small>
                     </div>
 
                     <div class="mb-3">
-                                <label for="media_name" class="form-label">Judul Galery <span class="text-danger">*</span></label>
-                                <input type="text" 
-                                       class="form-control" 
-                                       id="media_name" 
-                                       name="media_name" 
-                                       required
-                                       placeholder="Masukkan judul galery">
-                            </div>
+                        <label for="media_name" class="form-label">Judul Galery <span class="text-danger">*</span></label>
+                        <input type="text"
+                            class="form-control"
+                            id="media_name"
+                            name="media_name"
+                            required
+                            placeholder="Masukkan judul galery">
+                    </div>
 
                     <div class="mb-3">
-                    <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
-                    <textarea class="form-control" 
-                                id="description" 
-                                name="description" 
-                                rows="5" 
-                                required
-                                placeholder="Tuliskan description singkat galery"></textarea>
+                        <label for="description" class="form-label">Deskripsi <span class="text-danger">*</span></label>
+                        <textarea class="form-control"
+                            id="description"
+                            name="description"
+                            rows="5"
+                            required
+                            placeholder="Tuliskan description singkat galery"></textarea>
                     </div>
 
                     <div class="d-flex justify-content-between">
@@ -123,9 +124,9 @@ $additional_js = '
     document.getElementById("image_type").addEventListener("change", function(e) {
         const file = e.target.files[0];
         if (file) {
-            // Check file size (2MB)
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
+            // Check file size (500KB)
+            if (file.size > 524288) {
+                alert("Ukuran file terlalu besar! Maksimal 500KB");
                 e.target.value = "";
                 return;
             }
