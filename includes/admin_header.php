@@ -312,8 +312,8 @@ $flash = getFlashMessage();
                                 </li>
 
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/booking/manage.php" class="submenu-link">
-                                        <span>Room Bookings</span>
+                                    <a href="<?php echo ADMIN_URL; ?>pages/booking/index.php" class="submenu-link">
+                                        <span>Booking</span>
                                     </a>
                                 </li>
 
