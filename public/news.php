@@ -147,7 +147,7 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <div class="row justify-content-center">
                 <div class="col-md-8">
                     <p class="lead opacity-75" style="font-size: 1.1rem;">
-                        Informasi terbaru seputar kegiatan, riset, dan pencapaian Laboratorium InLET.
+                        Latest information about activities, research, and achievements of InLET Laboratory.
                     </p>
                 </div>
             </div>
@@ -204,7 +204,7 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <?php endforeach; ?>
                 <?php else: ?>
                     <div class="col-12 text-center py-5">
-                        <p class="text-muted">Belum ada berita yang dipublikasikan.</p>
+                        <p class="text-muted"> No news has been published yet.</p>
                     </div>
                 <?php endif; ?>
             </div>

@@ -25,17 +25,16 @@ $stmt->bindParam(':id', $id);
 $stmt->execute();
 $news = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// Jika berita tidak ditemukan
+// Translated: Jika berita tidak ditemukan
 if (!$news) {
-    die("<div style='text-align:center; padding:50px;'><h2>Berita Tidak Ditemukan</h2><a href='news.php'>Kembali ke News</a></div>");
+    die("<div style='text-align:center; padding:50px;'><h2>News Not Found</h2><a href='news.php'>Back to News</a></div>");
 }
 
 $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
 ?>
 
 <!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="en"> <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?></title>
@@ -128,19 +127,13 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
             
             <?php if (!empty($news['image_name'])): ?>
             <div class="news-image-wrapper">
-                <img src="<?php echo BASE_URL . 'assets/images/news/' . $news['image_name']; ?>" 
+                <img src="<?php echo BASE_URL . 'uploads/news/' . $news['image_name']; ?>" 
                      alt="<?php echo htmlspecialchars($news['title']); ?>">
             </div>
             <?php endif; ?>
 
             <div class="news-content mb-5">
                 <?php echo nl2br(htmlspecialchars($news['content'])); ?>
-            </div>
-
-            <div class="border-top pt-4">
-                <a href="news.php" class="btn-back">
-                    <i class="bi bi-arrow-left"></i> Back to News
-                </a>
             </div>
 
         </div>
