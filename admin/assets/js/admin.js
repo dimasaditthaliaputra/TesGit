@@ -4,35 +4,35 @@
  */
 
 // Sidebar Toggle
-document.addEventListener("DOMContentLoaded", function () {
-  const burgerBtn = document.querySelector(".burger-btn");
-  const sidebar = document.getElementById("sidebar");
-  const sidebarHide = document.querySelector(".sidebar-hide");
+// document.addEventListener("DOMContentLoaded", function () {
+//   const burgerBtn = document.querySelector(".burger-btn");
+//   const sidebar = document.getElementById("sidebar");
+//   const sidebarHide = document.querySelector(".sidebar-hide");
 
-  if (burgerBtn) {
-    burgerBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      sidebar.classList.toggle("active");
-    });
-  }
+//   if (burgerBtn) {
+//     burgerBtn.addEventListener("click", function (e) {
+//       e.preventDefault();
+//       sidebar.classList.toggle("active");
+//     });
+//   }
 
-  if (sidebarHide) {
-    sidebarHide.addEventListener("click", function (e) {
-      e.preventDefault();
-      sidebar.classList.remove("active");
-    });
-  }
+//   if (sidebarHide) {
+//     sidebarHide.addEventListener("click", function (e) {
+//       e.preventDefault();
+//       sidebar.classList.remove("active");
+//     });
+//   }
 
-  // Close sidebar when clicking outside on mobile
-  document.addEventListener("click", function (event) {
-    const isClickInsideSidebar = sidebar.contains(event.target);
-    const isClickOnBurger = burgerBtn && burgerBtn.contains(event.target);
+//   // Close sidebar when clicking outside on mobile
+//   document.addEventListener("click", function (event) {
+//     const isClickInsideSidebar = sidebar.contains(event.target);
+//     const isClickOnBurger = burgerBtn && burgerBtn.contains(event.target);
 
-    if (!isClickInsideSidebar && !isClickOnBurger && window.innerWidth < 1200) {
-      sidebar.classList.remove("active");
-    }
-  });
-});
+//     if (!isClickInsideSidebar && !isClickOnBurger && window.innerWidth < 1200) {
+//       sidebar.classList.remove("active");
+//     }
+//   });
+// });
 
 // Auto dismiss alerts after 5 seconds
 document.addEventListener("DOMContentLoaded", function () {

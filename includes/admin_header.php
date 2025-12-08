@@ -1,75 +1,73 @@
 <?php
-/**
- * FILE: includes/admin_header.php
- * FUNGSI: Header template untuk halaman admin dengan Mazer template
- */
+if (!isset($_SESSION['is_loggedin']) || $_SESSION['is_loggedin'] !== true) {
+    header('Location: ' . ADMIN_URL . 'pages/auth/login.php');
+    exit;
+}
 
-require_once __DIR__ . '/../helpers/functions.php'; 
+if ($_SESSION['role'] !== 'admin') {
+    header('Location: ' . PUBLIC_URL . '403.php');
+    exit;
+}
+
+require_once __DIR__ . '/../helpers/functions.php';
 // Get flash message
 $flash = getFlashMessage();
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/logo/logo.svg">
     <title><?php echo isset($page_title) ? $page_title . ' - ' : ''; ?>Admin Lab InLET</title>
-    
-    <!-- Font Google - HARUS DI ATAS SEBELUM CSS LAIN -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Open+Sans:wght@400;700&family=Poppins:wght@400;700&family=Montserrat:wght@400;700&family=Lato:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
-    
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/app.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/extensions/datatables.net-bs5/css/dataTables.bootstrap5.min.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/table-datatable-jquery.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/compiled/css/iconly.css">
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/extensions/sweetalert2/sweetalert2.min.css">
-    <link rel="stylesheet" href="../../../assets/mazer/extensions/summernote/summernote-lite.css">
-    <link rel="stylesheet" crossorigin href="../../../assets/mazer/compiled/css/form-editor-summernote.css">
-    <link rel="stylesheet" crossorigin href="../../../assets/mazer/compiled/css/app.css">
-    <link rel="stylesheet" crossorigin href="../../../assets/mazer/compiled/css/app-dark.css">
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?php echo ADMIN_URL; ?>assets/css/admin.css">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- CSS untuk memastikan font tersedia di Summernote -->
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/compiled/css/app.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/compiled/css/iconly.css">
+
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/datatables.net-bs5/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/compiled/css/table-datatable-jquery.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/choices.js/public/assets/styles/choices.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/sweetalert2/sweetalert2.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/select2/dist/css/select2.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/select2/dist/css/select2-bootstrap-5-theme.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/@fortawesome/fontawesome-free/css/all.min.css">
+
+    <link rel="stylesheet" href="<?= ADMIN_URL ?>assets/css/admin.css">
+
     <style>
-        /* Pastikan font Google tersedia untuk Summernote */
         .note-editor .note-editable {
             font-family: 'Roboto', sans-serif;
         }
-        
-        /* Definisikan semua font yang akan digunakan */
+
         .note-editor .note-editable[style*="font-family: 'Roboto'"] {
             font-family: 'Roboto', sans-serif !important;
         }
+
         .note-editor .note-editable[style*="font-family: 'Open Sans'"] {
             font-family: 'Open Sans', sans-serif !important;
         }
+
         .note-editor .note-editable[style*="font-family: 'Poppins'"] {
             font-family: 'Poppins', sans-serif !important;
         }
+
         .note-editor .note-editable[style*="font-family: 'Montserrat'"] {
             font-family: 'Montserrat', sans-serif !important;
         }
+
         .note-editor .note-editable[style*="font-family: 'Lato'"] {
             font-family: 'Lato', sans-serif !important;
         }
+
         .note-editor .note-editable[style*="font-family: 'Inter'"] {
             font-family: 'Inter', sans-serif !important;
         }
     </style>
-    
+
     <?php if (isset($additional_css)) echo $additional_css; ?>
 </head>
+
 <body>
     <div id="app">
         <div id="sidebar">
@@ -86,7 +84,7 @@ $flash = getFlashMessage();
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="sidebar-menu">
                     <ul class="menu">
                         <li class="sidebar-title">Menu Utama</li>
@@ -98,116 +96,287 @@ $flash = getFlashMessage();
                             </a>
                         </li>
 
-                    <li class="sidebar-item has-sub">
+                        <?php
+                        // Array keyword untuk Gallery Data
+                        $articles_keywords = [
+                            'publisharticles',
+                            'memberarticles',
+                        ];
+        
+                        $is_articles_active = '';
+                        foreach ($articles_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_articles_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
+                        
+                        <li class="sidebar-item has-sub <?php echo $is_articles_active; ?>">
                             <a href="#" class='sidebar-link'>
-                                <i class="bi-database"></i>
-                                    <span>Content Management</span>
+                                <i class="bi bi-newspaper"></i>
+                                <span>Articles</span>
                             </a>
-                        <ul class="submenu">
-
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'staff') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/staff/index.php" class="submenu-link">
-                                <span>Staff</span>
-                            </a>
-                        </li>
-                        
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'news') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/news/index.php" class="submenu-link">
-                                <span>News</span>
-                            </a>
-                        </li>
-                        
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'hardware') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/alat/index.php" class="submenu-link">
-                                <span>Equipment</span>
-                            </a>
-                        </li>
-                        
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'products') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/products/index.php" class="submenu-link">
-                                <span>Product</span>
-                            </a>
-                        </li>
-                        
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'partners') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/partner/index.php" class="submenu-link">
-                                <span>Partners</span>
-                            </a>
-                        </li>
-                        
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'pilars') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/pilars/index.php" class="submenu-link">
-                                <span>Pilars</span>
-                            </a>
+                            <ul class="submenu">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'publisharticles') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/publisharticles/index.php" class="submenu-link">
+                                        <span>Project Articles</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'memberarticles') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/memberarticles/index.php" class="submenu-link">
+                                        <span>Member Articles</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
 
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'project') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/project/index.php" class="submenu-link">
-                                <span>Project</span>
-                            </a>
-                        </li>
-
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'member') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/member/index.php" class="submenu-link">
-                                <span>Member</span>
-                            </a>
-                        </li>
-
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'content') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/content/index.php" class="submenu-link">
-                                <span>Content</span>
-                            </a>
-                        </li>
-
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'galery') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/galery/index.php" class="submenu-link">
+                        <?php
+                        // Array keyword untuk Gallery Data
+                        $gallery_keywords = [
+                            'video',
+                            'image',
+                        ];
+        
+                        $is_gallery_active = '';
+                        foreach ($gallery_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_gallery_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
+                        
+                        <li class="sidebar-item has-sub <?php echo $is_gallery_active; ?>">
+                            <a href="#" class='sidebar-link'>
+                                <i class="bi bi-collection-fill"></i>
                                 <span>Gallery</span>
                             </a>
+                            <ul class="submenu">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'video') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/video/index.php" class="submenu-link">
+                                        <span>Video</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'image') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/image/index.php" class="submenu-link">
+                                        <span>Image</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        
+                        <?php
+                        // Array keyword untuk Content Management
+                        $content_keywords = [
+                            'staff',
+                            'news',
+                            'equipments', // Handle both naming conventions
+                            'products',
+                            'partners',
+                            'partner',
+                            'pilar',
+                            'subpilars',
+                            'socialmedia',
+                            'project',
+                            'member',
+                            'content',
+                            'facilities',
+                            'room'
+                        ];
+
+                        $is_content_active = '';
+                        foreach ($content_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_content_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
+                        <li class="sidebar-item has-sub <?php echo $is_content_active; ?>">
+                            <a href="#" class='sidebar-link'>
+                                <i class="bi-database"></i>
+                                <span>Content Management</span>
+                            </a>
+                            <ul class="submenu">
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'staff') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/staff/index.php" class="submenu-link">
+                                        <span>Staff</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'news') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/news/index.php" class="submenu-link">
+                                        <span>News</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'equipments') !== false || strpos($_SERVER['PHP_SELF'], 'equipments') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/equipments/index.php" class="submenu-link">
+                                        <span>Equipments</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'products') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/products/index.php" class="submenu-link">
+                                        <span>Products</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'partners') !== false || strpos($_SERVER['PHP_SELF'], 'partner') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/partner/index.php" class="submenu-link">
+                                        <span>Partners</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'pilar') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/pilar/index.php" class="submenu-link">
+                                        <span>Pillars</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'subpilars') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/subpilars/index.php" class="submenu-link">
+                                        <span>Sub Pillars</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'socialmedia') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/socialmedia/index.php" class="submenu-link">
+                                        <span>Social Media</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'project') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/project/index.php" class="submenu-link">
+                                        <span>Project</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'member') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/member/index.php" class="submenu-link">
+                                        <span>Member</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'content') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/content/index.php" class="submenu-link">
+                                        <span>Content</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'facilities') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/facilities/index.php" class="submenu-link">
+                                        <span>Facilities</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'room') !== false || strpos($_SERVER['PHP_SELF'], 'room') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/room/index.php" class="submenu-link">
+                                        <span>Room</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
 
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'facilities') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/facilities/index.php" class="submenu-link">
-                                <span>Facilities</span>
-                            </a>
-                        </li>
+                        
 
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'ruangan') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/ruang/index.php" class="submenu-link">
-                                <span>Room</span>
-                            </a>
-                        </li>
-                        </ul>
-                    </li>
-                        <li class="sidebar-item has-sub">
+                        <!-- TRANSACTIONAL DATA -->
+                        <?php
+                        // Array keyword untuk Transactional Data
+                        $transactional_keywords = [
+                            'contact',
+                            'booking',
+                        ];
+
+                        $is_trans_active = '';
+                        foreach ($transactional_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_trans_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
+                        <li class="sidebar-item has-sub <?php echo $is_trans_active; ?>">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi bi-building"></i>
-                                    <span>Transactional Data</span>
+                                <span>Transactional Data</span>
                             </a>
-                        <ul class="submenu">
-                       
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'contact') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/contact/index.php" class="submenu-link">
-                                <span>Guest Book</span>
+                            <ul class="submenu">
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'contact') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/contact/index.php" class="submenu-link">
+                                        <span>Guest Book</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/booking/manage.php" class="submenu-link">
+                                        <span>Room Bookings</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/booking/status.php" class="submenu-link">
+                                        <span>Status Status</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li class="sidebar-title">Configuration</li>
+
+                        <li class="sidebar-item <?php echo (basename($_SERVER['PHP_SELF']) == 'institution') ? 'active' : ''; ?>">
+                            <a href="<?php echo ADMIN_URL; ?>pages/institution/index.php" class="sidebar-link">
+                                <i class="bi bi-sliders2-vertical"></i>
+                                <span>Site Settings</span>
                             </a>
                         </li>
 
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/booking/manage.php" class="submenu-link">
-                                <span>Room Bookings</span>
-                            </a>
-                        </li>
+                        <!-- USER MANAGEMENT -->
+                        <?php
+                        // Array keyword untuk User Management
+                        $user_keywords = [
+                            'roles',
+                            'users',
+                        ];
 
-                        <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/booking/status.php" class="submenu-link">
-                                <span>Status Status</span>
-                            </a>
-                        </li>
+                        $is_user_active = '';
+                        foreach ($user_keywords as $keyword) {
+                            if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
+                                $is_user_active = 'active';
+                                break;
+                            }
+                        }
+                        ?>
 
-                        </ul>
+                        
+
+                        <li class="sidebar-item has-sub <?php echo $is_user_active; ?>">
+                            <a href="#" class='sidebar-link'>
+                                <i class="bi bi-gear"></i>
+                                <span>User Management</span>
+                            </a>
+                            <ul class="submenu">
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'roles') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/roles/index.php" class="submenu-link">
+                                        <span>Roles</span>
+                                    </a>
+                                </li>
+
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'users') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/users/index.php" class="submenu-link">
+                                        <span>Users</span>
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
 
                         <li class="sidebar-title">Others</li>
-                        
+
                         <li class="sidebar-item">
                             <a href="<?php echo BASE_URL; ?>" class="sidebar-link" target="_blank">
                                 <i class="bi bi-globe"></i>
@@ -224,21 +393,15 @@ $flash = getFlashMessage();
                 </div>
             </div>
         </div>
-        
+
         <!-- Main Content -->
         <div id="main">
-            <header class="mb-3">
-                <a href="#" class="burger-btn d-block d-xl-none">
-                    <i class="fas fa-bars"></i>
-                </a>
-            </header>
-
-            <!-- Flash Message -->
+            <?php include __DIR__ . '/admin_navbar.php'; ?>
             <?php if ($flash): ?>
-            <div class="alert alert-<?php echo $flash['type']; ?> alert-dismissible fade show" role="alert">
-                <?php echo $flash['message']; ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
+                <div class="alert alert-<?php echo $flash['type']; ?> alert-dismissible fade show m-4" role="alert">
+                    <?php echo $flash['message']; ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
             <?php endif; ?>
 
             <div class="page-content">

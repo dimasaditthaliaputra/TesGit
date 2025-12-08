@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/staff/edit.php
  * FUNGSI: Halaman form untuk mengedit staff
@@ -9,79 +10,24 @@ require_once __DIR__ . '/../../../controllers/StaffController.php';
 
 $page_title = 'Edit Staff';
 $controller = new StaffController();
+$staff_id = $_GET['id'] ?? null;
 
-if (isset($_GET['action']) && $_GET['action'] == 'save_pilar') {
-    $controller->saveStaffPilars();
-    exit;
-}
-
-if (isset($_GET['action']) && $_GET['action'] == 'delete_sosmed' && isset($_GET['social_sosmed'])) {
-    $controller->deleteSosmed($_GET['social_sosmed'], $_GET['id']);
-    exit;
-}
-if (isset($_GET['action']) && $_GET['action'] == 'add_sosmed') {
-    $controller->addSosmed();
-    exit;
+if (!$staff_id) {
+    setFlashMessage('error', 'ID Staff tidak ditemukan.');
+    header('Location: ' . ADMIN_URL . 'pages/staff/index.php');
 }
 
-if (isset($_GET['action']) && $_GET['action'] == 'delete_publication' && isset($_GET['publication_id'])) {
-    $controller->deletePublication($_GET['publication_id'], $_GET['id']);
-    exit;
-}
-if (isset($_GET['action']) && $_GET['action'] == 'add_publication') {
-    $controller->addPublication();
-    exit;
+$staffData = $controller->getById($staff_id);
+
+if (!$staffData) {
+    setFlashMessage('error', 'Data Staff tidak ditemukan.');
+    header('Location: ' . ADMIN_URL . 'pages/staff/index.php');
 }
 
-if (isset($_GET['action']) && $_GET['action'] == 'delete_education' && isset($_GET['education_id'])) {
-    $controller->deleteEducation($_GET['education_id'], $_GET['id']);
-    exit;
-}
-if (isset($_GET['action']) && $_GET['action'] == 'add_education') {
-    $controller->addEducation();
-    exit;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $controller->update($staff_id);
 }
 
-if (isset($_GET['action']) && $_GET['action'] == 'delete_course' && isset($_GET['course_id'])) {
-    $controller->deleteCourse($_GET['course_id'], $_GET['id']);
-    exit;
-}
-if (isset($_GET['action']) && $_GET['action'] == 'add_course') {
-    $controller->addCourse();
-    exit;
-}
-
-if (isset($_GET['action']) && $_GET['action'] == 'delete_cert' && isset($_GET['cert_id'])) {
-    $controller->deleteCertification($_GET['cert_id'], $_GET['id']);
-    exit;
-}
-if (isset($_GET['action']) && $_GET['action'] == 'add_cert') {
-    $controller->addCertification();
-    exit;
-}
-// Handle Update Data Utama
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && !isset($_GET['action'])) {
-    $controller->update($_GET['id']);
-}
-
-// Get Data (Staff + Certifications)
-$id = (int)$_GET['id'];
-$data = $controller->getById($id);
-
-if (!$data) {
-    setFlashMessage('danger', 'Data tidak ditemukan!');
-    redirect('admin/pages/staff/index.php');
-}
-
-
-$staff = $data['staff_data']; // Data Utama
-$certifications = $data['certifications'];
-$courses = $data['courses'];
-$educations = $data['educations'];
-$publications = $data['publications'];
-$social_medias = $data['social_medias'];
-$all_pilars = $data['all_pilars']; 
-$my_pilars = $data['my_pilars'];
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -89,547 +35,471 @@ include __DIR__ . '/../../../includes/admin_header.php';
 <div class="page-heading">
     <div class="page-title">
         <div class="row">
-            <div class="col-12 col-md-6">
-                <h3>Edit Staff: <?= htmlspecialchars($staff['name']) ?></h3>
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Add Staff</h3>
+                <p class="text-subtitle text-muted">Add new staff data</p>
             </div>
-            <div class="col-12 col-md-6 text-end">
-                <a href="<?= ADMIN_URL ?>pages/staff/index.php" class="btn btn-secondary">Kembali</a>
+            <div class="col-12 col-md-6 order-md-2 order-first">
+                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="<?php echo ADMIN_URL; ?>pages/staff/index.php">Staff</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Tambah</li>
+                    </ol>
+                </nav>
             </div>
         </div>
     </div>
 
-    <section class="section mt-4">
-        <?php if ($flash = getFlashMessage()): ?>
-            <div class="alert alert-<?= $flash['type'] ?>"><?= $flash['message'] ?></div>
-        <?php endif; ?>
-
-        <ul class="nav nav-tabs" id="staffTab" role="tablist">
-            <li class="nav-item">
-                <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button">Data Profil</button>
-            </li>
-            <li class="nav-item">
-                <button class="nav-link" id="cert-tab" data-bs-toggle="tab" data-bs-target="#cert" type="button">Sertifikasi</button>
-            </li>
-            <li class="nav-item">
-                <button class="nav-link" id="cours-tab" data-bs-toggle="tab" data-bs-target="#course" type="button">Course</button>
-            </li>
-            <li class="nav-item">
-                <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education" type="button">Education</button>
-            </li>
-            <li class="nav-item">
-                <button class="nav-link" id="publication-tab" data-bs-toggle="tab" data-bs-target="#publication" type="button">Publikasi</button>
-            </li>
-            <li class="nav-item">
-                <button class="nav-link" id="sosmed-tab" data-bs-toggle="tab" data-bs-target="#sosmed" type="button">Sosial Media</button>
-            </li>
-            <li class="nav-item">
-                <button class="nav-link" id="pilar-tab" data-bs-toggle="tab" data-bs-target="#pilar" type="button">Pilar Keilmuan</button>
-            </li>
-            </ul>
-
-        <div class="tab-content mt-3" id="staffTabContent">
-            
-            <div class="tab-pane fade show active" id="profile" role="tabpanel">
-                <div class="card">
-                    <div class="card-body">
-                        <form action="" method="POST" enctype="multipart/form-data">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label>Nama</label>
-                                        <input type="text" class="form-control" name="name" value="<?= htmlspecialchars($staff['name']) ?>">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label>NIP</label>
-                                        <input type="number" class="form-control" name="nip" value="<?= htmlspecialchars($staff['nip']) ?>">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="mb-3">
-                                        <label>Jabatan</label>
-                                        <input type="text" class="form-control" name="jabatan" value="<?= htmlspecialchars($staff['position']) ?>">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label>NIDN</label>
-                                        <input type="number" class="form-control" name="nidn" value="<?= htmlspecialchars($staff['nidn']) ?>">
-                                    </div>
-                                </div>
-                                    <div class="mb-3">
-                                        <label>Email</label>
-                                        <input type="text" class="form-control" name="email" value="<?= htmlspecialchars($staff['email']) ?>">
-                                    </div>
-                                    <div class="mb-3"> 
-                                        <label for="bio" class="form-label">Bio <span class="text-danger">*</span></label>
-                                        <textarea class="form-control" id="bio" name="bio" rows="5"></textarea>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label for="profile_image" class="form-label">Profile Staff</label><?php if ($staff['profile_image']): ?>
-                                        <div class="mb-2"><img src="<?php echo UPLOAD_URL . 'staff/' . $staff['profile_image']; ?>" alt="Current Photo" class="img-thumbnail" style="max-width: 200px;">
-                                        <p class="text-muted small mt-1">Gambar saat ini</p>
-                                    </div>
-                                    <?php endif; ?>
-                        
-                                    <input type="file"class="form-control" id="profile_image" name="profile_image"accept="image/jpeg,image/png,image/jpg">
-                                    <small class="text-muted">Format: JPG, JPEG, PNG. Max: 2MB. Kosongkan jika tidak ingin mengubah foto.</small>
-                                    </div>
-                             </div>
-                             <button type="submit" class="btn btn-primary mt-3">Update Profil</button>
-                        </form>
-                    </div>
-                </div>
+    <section class="section">
+        <div class="card border">
+            <div class="card-header">
+                <h5 class="card-title">Form Add Staff</h5>
             </div>
-
-            <div class="tab-pane fade" id="cert" role="tabpanel">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="card-title mb-0">Daftar Sertifikasi</h5>
-                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addCertModal">
-                            <i class="fas fa-plus"></i> Tambah Sertifikat
+            <div class="card-body">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="biodata-tab" data-bs-toggle="tab" data-bs-target="#biodata" type="button" role="tab" aria-controls="biodata" aria-selected="true">Biodata</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pillars-tab" data-bs-toggle="tab" data-bs-target="#pillars" type="button" role="tab" aria-controls="pillars" aria-selected="false">Pillars</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="details-tab" data-bs-toggle="tab" data-bs-target="#details" type="button" role="tab" aria-controls="details" aria-selected="false">Details</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="publications-tab" data-bs-toggle="tab" data-bs-target="#publications" type="button" role="tab" aria-controls="publications" aria-selected="false">Publications</button>
+                    </li>
+                </ul>
+                <form action="" method="POST" enctype="multipart/form-data">
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="biodata" role="tabpanel" aria-labelledby="biodata-tab">
+                            <?php include __DIR__ . '/partials/edit/biodataform.php' ?>
+                        </div>
+                        <div class="tab-pane fade" id="pillars" role="tabpanel" aria-labelledby="pillars-tab">
+                            <?php include __DIR__ . '/partials/edit/pilarform.php' ?>
+                        </div>
+                        <div class="tab-pane fade" id="details" role="tabpanel" aria-labelledby="details-tab">
+                            <?php include __DIR__ . '/partials/edit/detailsform.php' ?>
+                        </div>
+                        <div class="tab-pane fade" id="publications" role="tabpanel" aria-labelledby="publications-tab">
+                            <?php include __DIR__ . '/partials/edit/publicationsform.php' ?>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <a href="<?php echo ADMIN_URL; ?>pages/staff/index.php" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Submit Data
                         </button>
                     </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th>Nama Sertifikat</th>
-                                        <th>Penerbit (Issuer)</th>
-                                        <th>Tahun</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php while($row = $certifications->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['certificate_name']) ?></td>
-                                        <td><?= htmlspecialchars($row['issuer']) ?></td>
-                                        <td><?= htmlspecialchars($row['year']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_cert&cert_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus sertifikat ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <?php endwhile; ?>
-                                    <?php if($certifications->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data sertifikasi.</td></tr>
-                                    <?php endif; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+                </form>
             </div>
-
-            <div class="tab-pane fade" id="course" role="tabpanel">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="card-title mb-0">Daftar Course</h5>
-                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addCourseModal">
-                            <i class="fas fa-plus"></i> Tambah Course
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th>Nama Pembelaran</th>
-                                        <th>Semester</th>
-                                        <th>Aksi</th>
-                                </thead>
-                                <tbody>
-                                    <?php while($row = $courses->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['course_name']) ?></td>
-                                        <td><?= htmlspecialchars($row['semester']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_course&course_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus mata kuliah ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <?php endwhile; ?>
-                                    <?php if($courses->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data mata kuliah.</td></tr>
-                                    <?php endif; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tab-pane fade" id="education" role="tabpanel">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="card-title mb-0">Daftar Pendidikan</h5>
-                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addEducationModal">
-                            <i class="fas fa-plus"></i> Tambah Pendidikan
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th>Degre</th>
-                                        <th>Major</th>
-                                        <th>Institution</th>
-                                        <th>Year Start</th>
-                                        <th>Year End</th>
-                                </thead>
-                                <tbody>
-                                    <?php while($row = $educations->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['degree']) ?></td>
-                                        <td><?= htmlspecialchars($row['major']) ?></td>
-                                        <td><?= htmlspecialchars($row['institution']) ?></td>
-                                        <td><?= htmlspecialchars($row['year_start']) ?></td>
-                                        <td><?= htmlspecialchars($row['year_end']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_education&education_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus pendidikan ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <?php endwhile; ?>
-                                    <?php if($educations->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data pendidikan.</td></tr>
-                                    <?php endif; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tab-pane fade" id="publication" role="tabpanel">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="card-title mb-0">Daftar Publikasi</h5>
-                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addPublicationModal">
-                            <i class="fas fa-plus"></i> Tambah Publikasi
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th>Judul</th>
-                                        <th>Tahun</th>
-                                        <th>Cititation</th>
-                                        <th>Url</th>
-                                </thead>
-                                <tbody>
-                                    <?php while($row = $publications->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['title']) ?></td>
-                                        <td><?= htmlspecialchars($row['year']) ?></td>
-                                        <td><?= htmlspecialchars($row['citations']) ?></td>
-                                        <td><?= htmlspecialchars($row['url']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_publication&publication_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus publikasi ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <?php endwhile; ?>
-                                    <?php if($publications->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data publikasi.</td></tr>
-                                    <?php endif; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tab-pane fade" id="sosmed" role="tabpanel">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5 class="card-title mb-0">Daftar Sosial Media</h5>
-                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addSosmedModal">
-                            <i class="fas fa-plus"></i> Tambah Sosial Media
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th>Platform</th>
-                                        <th>Url</th>
-                                </thead>
-                                <tbody>
-                                    <?php while($row = $social_medias->fetch(PDO::FETCH_ASSOC)): ?>
-                                    <tr>
-                                        <td><?= htmlspecialchars($row['platform']) ?></td>
-                                        <td><?= htmlspecialchars($row['url']) ?></td>
-                                        <td>
-                                            <a href="?id=<?= $staff['id'] ?>&action=delete_sosmed&sosmed_id=<?= $row['id'] ?>" 
-                                               class="btn btn-danger btn-sm" 
-                                               onclick="return confirm('Hapus sodial media ini?')">
-                                               <i class="fas fa-trash"></i>
-                                            </a>
-                                        </td>
-                                    </tr>
-                                    <?php endwhile; ?>
-                                    <?php if($social_medias->rowCount() == 0): ?>
-                                        <tr><td colspan="4" class="text-center">Belum ada data sosial media.</td></tr>
-                                    <?php endif; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="tab-pane fade" id="pilar" role="tabpanel">
-    <div class="card">
-        <div class="card-header">
-            <h5 class="card-title mb-0">Pilar Keilmuan Staff</h5>
-        </div>
-        <div class="card-body">
-            <form action="?action=save_pilar" method="POST">
-                <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                
-                <div class="row">
-                    <?php foreach ($all_pilars as $pilar): ?>
-                        <?php 
-                            // Cek apakah ID pilar ini ada di array milik staff
-                            $checked = in_array($pilar['id'], $my_pilars) ? 'checked' : ''; 
-                        ?>
-                        <div class="col-md-6 mb-2">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" 
-                                       name="pilar_ids[]" 
-                                       value="<?= $pilar['id'] ?>" 
-                                       id="pilar_<?= $pilar['id'] ?>" 
-                                       <?= $checked ?>>
-                                <label class="form-check-label" for="pilar_<?= $pilar['id'] ?>">
-                                    <?= htmlspecialchars($pilar['title']) ?> </label>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-
-                <div class="mt-3">
-                    <button type="submit" class="btn btn-primary">Simpan Perubahan Pilar</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-            
-
         </div>
     </section>
 </div>
 
-<div class="modal fade" id="addCertModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form action="?action=add_cert" method="POST">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Sertifikat Baru</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Nama Sertifikat</label>
-                        <input type="text" class="form-control" name="certificate_name" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Penerbit (Issuer)</label>
-                        <input type="text" class="form-control" name="issuer" required>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Tahun</label>
-                        <input type="number" class="form-control" name="year" required>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="addCourseModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form action="?action=add_course" method="POST">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Mata Kuliah</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Nama Mata Kuliah</label>
-                        <input type="text" class="form-control" name="course_name" required placeholder="Contoh: Pemrograman Web">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Semester</label>
-                        <input type="text" class="form-control" name="semester" required placeholder="Contoh: Ganjil 2024/2025">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="addEducationModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form action="?action=add_publication" method="POST">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Pendidikan</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Jenjang</label>
-                        <input type="text" class="form-control" name="degree" required placeholder="Contoh: Pemrograman Web">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Major</label>
-                        <input type="text" class="form-control" name="major" required placeholder="Contoh: Ganjil 2024/2025">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Institusi</label>
-                        <input type="text" class="form-control" name="institution" required placeholder="Contoh: Ganjil 2024/2025">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Tahun Mulai</label>
-                        <input type="date" class="form-control" name="year_start" required placeholder="Contoh: Ganjil 2024/2025">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Tahun Selesai</label>
-                        <input type="date" class="form-control" name="year_end" required placeholder="Contoh: Ganjil 2024/2025">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="addPublicationModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form action="?action=add_publication" method="POST">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Publikasi</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Judul</label>
-                        <input type="text" class="form-control" name="title" required placeholder="Contoh: Pemrograman Web">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Tahun</label>
-                        <input type="date" class="form-control" name="year" required placeholder="Contoh: Ganjil 2024/2025">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Citation</label>
-                        <input type="text" class="form-control" name="citations" required placeholder="Contoh: Ganjil 2024/2025">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">url</label>
-                        <input type="text" class="form-control" name="url" required placeholder="Contoh: Ganjil 2024/2025">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" id="addSosmedModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form action="?action=add_sosmed" method="POST">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Sosial Media</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="hidden" name="staff_id" value="<?= $staff['id'] ?>">
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Platform</label>
-                        <input type="text" class="form-control" name="platform" required placeholder="Contoh: Pemrograman Web">
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Url</label>
-                        <input type="text" class="form-control" name="url" required placeholder="Contoh: Ganjil 2024/2025">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-primary">Simpan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
 <?php
-$additional_js = '
+ob_start();
+?>
+
 <script>
-    // Preview image before upload
-    document.getElementById("profile_image").addEventListener("change", function(e) {
-        const file = e.target.files[0];
-        if (file) {
-            // Check file size (2MB)
-            if (file.size > 2097152) {
-                alert("Ukuran file terlalu besar! Maksimal 2MB");
-                e.target.value = "";
-                return;
+    $(document).ready(function() {
+        const element = document.getElementById('id_pillars');
+
+        if (element) {
+            new Choices(element, {
+                delimiter: ',',
+                editItems: true,
+                maxItemCount: -1,
+                removeItemButton: true,
+                allowHTML: true,
+            });
+            console.log("Choices.js Multiple Select for #id_pillars initialized.");
+        }
+
+        $('.social-checkbox').on('change', function() {
+            const $checkbox = $(this);
+            const socialId = $checkbox.data('social-id');
+            const socialName = $checkbox.data('social-name');
+            const inputContainerId = $checkbox.data('input-container-id');
+            const $container = $('#' + inputContainerId);
+
+            if ($checkbox.is(':checked')) {
+                $container.empty();
+
+                const inputHtml = `
+                    <label for="social_url_${socialId}" class="form-label visually-hidden">${socialName} URL</label>
+                    <input type="url" 
+                           class="form-control" 
+                           id="social_url_${socialId}" 
+                           name="social_url[${socialId}]" 
+                           placeholder="Masukkan URL ${socialName}">
+                `;
+
+                $container.html(inputHtml).removeClass('d-none').hide().slideDown(200);
+            } else {
+                $container.slideUp(200, function() {
+                    $(this).empty().addClass('d-none');
+                });
             }
-            
-            // Check file type
-            const validTypes = ["image/jpeg", "image/jpg", "image/png"];
-            if (!validTypes.includes(file.type)) {
-                alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
-                e.target.value = "";
-                return;
+        });
+
+        let certificationIndex = 1;
+
+        function updateCertificationIndices() {
+            $('#certifications-container .certification-item').each(function(index) {
+                const $item = $(this);
+
+                $item.find('.card-title').text('Certification ' + (index + 1));
+
+                $item.find('input').each(function() {
+                    const $input = $(this);
+                    const newName = $input.attr('name').replace(/\[\d+\]/, '[' + index + ']');
+                    $input.attr('name', newName);
+                });
+
+                if (index > 0 || $('#certifications-container .certification-item').length > 1) {
+                    $item.find('.remove-certification').removeClass('d-none');
+                } else {
+                    $item.find('.remove-certification').addClass('d-none');
+                }
+            });
+            certificationIndex = $('#certifications-container .certification-item').length;
+        }
+
+        $('#add-certification').on('click', function() {
+            const $originalItem = $('#certifications-container .certification-item:first');
+            const $newItem = $originalItem.clone();
+
+            $newItem.find('input').each(function() {
+                const $input = $(this);
+                const newName = $input.attr('name').replace(/\[\d+\]/, '[' + certificationIndex + ']');
+                $input.attr('name', newName).val('');
+            });
+
+            $newItem.find('.card-title').text('Certification ' + (certificationIndex + 1));
+            $newItem.find('.remove-certification').removeClass('d-none').attr('aria-label', 'Hapus Certification ' + (certificationIndex + 1));
+
+            setupYearInputFiltering($newItem.find('input[name*="certifications"][name*="[year]"]'));
+
+            $('#certifications-container').append($newItem);
+            certificationIndex++;
+
+            $('html, body').animate({
+                scrollTop: $newItem.offset().top - 100
+            }, 500);
+        });
+
+        $('#certifications-container').on('click', '.remove-certification', function() {
+            if ($('#certifications-container .certification-item').length > 1) {
+                $(this).closest('.certification-item').remove();
+                updateCertificationIndices();
+            }
+        });
+
+        const MAX_EDUCATION_LEVEL = 3;
+        const DEGREE_LABELS = ['S1', 'S2', 'S3'];
+
+        function updateEducationIndices() {
+            const $items = $('#educations-container .education-item');
+            const currentCount = $items.length;
+
+            $items.each(function(index) {
+                const $item = $(this);
+                const degreeLabel = DEGREE_LABELS[index];
+
+                $item.find('.card-title').text(degreeLabel);
+                $item.find('input[name*="[degree]"]').val(degreeLabel);
+
+                $item.find('input, label').each(function() {
+                    const $el = $(this);
+                    if ($el.is('input')) {
+                        const newName = $el.attr('name').replace(/\[\d+\]/, '[' + index + ']');
+                        $el.attr('name', newName);
+
+                        if ($el.attr('id')) {
+                            const newId = $el.attr('id').replace(/\d+$/, index);
+                            $el.attr('id', newId);
+                            $el.prev('label').attr('for', newId);
+                        }
+                    } else if ($el.is('label') && $el.attr('for')) {
+                        const newFor = $el.attr('for').replace(/\d+$/, index);
+                        $el.attr('for', newFor);
+                    }
+                });
+
+                // LOGIKA BARU: Tombol Hapus hanya ditampilkan di item level tertinggi (indeks terakhir > 0)
+                if (index === currentCount - 1 && index > 0) {
+                    $item.find('.remove-education').removeClass('d-none');
+                } else {
+                    $item.find('.remove-education').addClass('d-none');
+                }
+            });
+
+            if (currentCount >= MAX_EDUCATION_LEVEL) {
+                $('#add-education').prop('disabled', true).text('Max Limits Reached (' + MAX_EDUCATION_LEVEL + ' Educations)');
+            } else {
+                $('#add-education').prop('disabled', false).html('<i class="fas fa-plus"></i> Add More Educations');
             }
         }
+
+        function setupYearInputFiltering(selector) {
+            $(selector).on('input', function() {
+                let value = $(this).val();
+
+                value = value.replace(/[^0-9]/g, '');
+
+                if (value.length > 4) {
+                    value = value.substring(0, 4);
+                }
+
+                $(this).val(value);
+            });
+        }
+
+        function setupNumberInputFiltering(selector, maxLength) {
+            $(selector).on('input', function() {
+                let value = $(this).val();
+
+                value = value.replace(/[^0-9]/g, '');
+
+                if (value.length > maxLength) {
+                    value = value.substring(0, maxLength);
+                }
+
+                $(this).val(value);
+            })
+        }
+
+        setupYearInputFiltering('input[name*="publications"][name*="[year]"]');
+        setupYearInputFiltering('input[name*="certifications"][name*="[year]"]');
+        setupYearInputFiltering('input[name*="educations"][name*="[year_start]"], input[name*="educations"][name*="[year_end]"]');
+        setupNumberInputFiltering('#nip', 18);
+        setupNumberInputFiltering('#nidn', 10);
+
+        $('#add-education').on('click', function() {
+            const currentCount = $('#educations-container .education-item').length;
+
+            if (currentCount >= MAX_EDUCATION_LEVEL) {
+                return;
+            }
+
+            const $originalItem = $('#educations-container .education-item:first');
+            const $newItem = $(`
+                <div class="education-item card border p-3 mb-3" data-level="${currentCount}">
+                    ${$originalItem.html()}
+                </div>
+            `);
+            $newItem.find('input').val('');
+
+            $('#educations-container').append($newItem);
+
+            setupYearInputFiltering($newItem.find('input[name*="[year_start]"], input[name*="[year_end]"]'));
+            updateEducationIndices();
+
+            $('html, body').animate({
+                scrollTop: $newItem.offset().top - 100
+            }, 500);
+        });
+
+        // PERBAIKAN LOGIKA HAPUS: Hanya menghapus elemen terakhir (level tertinggi)
+        $('#educations-container').on('click', '.remove-education', function() {
+            const $items = $('#educations-container .education-item');
+            const currentCount = $items.length;
+
+            if (currentCount > 1) {
+                $items.last().remove();
+                updateEducationIndices();
+            }
+        });
+
+        updateEducationIndices();
+
+        function setupCourseManagement(containerId, buttonId, semesterType) {
+            const $container = $('#' + containerId);
+            const $addButton = $('#' + buttonId);
+
+            const $templateItem = $container.find('.course-item:first');
+            $templateItem.find('.remove-course').addClass('d-none');
+
+            function updateCourseIndices() {
+                $container.find('.course-item').each(function(index) {
+                    const $item = $(this);
+                    $item.attr('data-index', index);
+
+                    $item.find('input').each(function() {
+                        const $input = $(this);
+                        const newName = $input.attr('name').replace(/\[\d+\]/, '[' + index + ']');
+                        $input.attr('name', newName);
+
+                        if ($input.attr('type') === 'hidden') {
+                            $input.val(semesterType);
+                        }
+                    });
+
+                    if (index > 0) {
+                        $item.find('.remove-course').removeClass('d-none');
+                    } else {
+                        $item.find('.remove-course').addClass('d-none');
+                    }
+                });
+            }
+
+            $addButton.on('click', function() {
+                let newIndex = $container.find('.course-item').length;
+                const $newItem = $templateItem.clone();
+                $newItem.find('input').val('');
+
+                $newItem.find('input').each(function() {
+                    const $input = $(this);
+                    const newName = $input.attr('name').replace(/\[0\]/, '[' + newIndex + ']');
+                    $input.attr('name', newName);
+
+                    if ($input.attr('type') === 'hidden') {
+                        $input.val(semesterType);
+                    }
+                });
+
+                $newItem.find('.remove-course').removeClass('d-none');
+                $container.append($newItem);
+                $newItem.find('.course-name-input').focus();
+            });
+
+            $container.on('click', '.remove-course', function() {
+                if ($container.find('.course-item').length > 1) {
+                    $(this).closest('.course-item').remove();
+                    updateCourseIndices();
+                } else {
+                    alert('Minimal harus ada satu Course input.');
+                    $container.find('.course-item:first input').val('');
+                }
+            });
+
+            updateCourseIndices();
+        }
+
+        setupCourseManagement('courses-odd-container', 'add-course-odd', 'odd');
+        setupCourseManagement('courses-even-container', 'add-course-even', 'even');
+
+        function updatePublicationIndices() {
+            const $items = $('#publications-container .publications-item');
+
+            $items.each(function(index) {
+                const $item = $(this);
+                const itemNumber = index + 1;
+
+                $item.find('.card-title').text('Publications ' + itemNumber);
+
+                $item.find('input').each(function() {
+                    const $input = $(this);
+                    const newName = $input.attr('name').replace(/\[\d+\]/, '[' + index + ']');
+                    $input.attr('name', newName);
+                });
+
+                if (index > 0) {
+                    $item.find('.remove-publications').removeClass('d-none');
+                } else {
+                    $item.find('.remove-publications').addClass('d-none');
+                }
+            });
+        }
+
+        $('#add-publications').on('click', function() {
+            const $originalItem = $('#publications-container .publications-item:first');
+            const $newItem = $originalItem.clone();
+            const newIndex = $('#publications-container .publications-item').length;
+
+            $newItem.find('input').each(function() {
+                const $input = $(this);
+                const newName = $input.attr('name').replace(/\[0\]/, '[' + newIndex + ']');
+                $input.attr('name', newName).val('');
+            });
+
+            $newItem.find('.card-title').text('Publications ' + (newIndex + 1));
+            $newItem.find('.remove-publications').removeClass('d-none');
+            $('#publications-container').append($newItem);
+
+            setupYearInputFiltering($newItem.find('input[name*="[year]"]'));
+
+            $('html, body').animate({
+                scrollTop: $newItem.offset().top - 100
+            }, 500);
+        });
+
+        $('#publications-container').on('click', '.remove-publications', function() {
+            if ($('#publications-container .publications-item').length > 1) {
+                $(this).closest('.publications-item').remove();
+                updatePublicationIndices();
+            }
+        });
+
+        updatePublicationIndices();
+
+        $('#profile_image').change(function(e) {
+            const file = e.target.files[0];
+            const container = $('#image-preview-container');
+            let img = $('#img-preview');
+            let caption = $('#img-caption');
+
+            if (file) {
+                if (file.size > 524288) {
+                    alert("Ukuran file terlalu besar! Maksimal 500KB");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const validTypes = ["image/jpeg", "image/jpg", "image/png"];
+                if (!validTypes.includes(file.type)) {
+                    alert("Format file tidak valid! Gunakan JPG, JPEG, atau PNG");
+                    $(this).val('');
+                    container.hide();
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    container.show();
+
+                    if (!img.length) {
+                        img = $('<img>')
+                            .attr('id', 'img-preview')
+                            .addClass('img-thumbnail')
+                            .css('max-width', '200px');
+                        container.append(img);
+
+                        caption = $('<p>')
+                            .attr('id', 'img-caption')
+                            .addClass('text-muted small mt-1');
+                        container.append(caption);
+                    }
+
+                    img.attr('src', e.target.result);
+                    caption.text('Preview Gambar Baru');
+                }
+                reader.readAsDataURL(file);
+            } else {
+                container.hide();
+                img.attr('src', '');
+            }
+        });
+
+        const $form = $('form');
+        const pillarsSelect = document.getElementById('id_pillars') ? new Choices(document.getElementById('id_pillars')) : null;
+
+        $form.on('submit', function(e) {
+            if (pillarsSelect) {
+                const selectedValues = pillarsSelect.getValue(true);
+                pillarsSelect.passedElement.element.value = Array.isArray(selectedValues) ? selectedValues.join(',') : selectedValues;
+            }
+        });
     });
 </script>
-';
+
+<?php
+$additional_js = ob_get_clean();
 
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

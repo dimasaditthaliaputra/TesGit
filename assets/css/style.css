@@ -315,14 +315,13 @@ body {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--primary-color); /* fallback biar gak putih */
+  background: none; /* fallback biar gak putih */
 }
 
 .hero-section::before{
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../logo/heroo.svg"); /* sesuaikan path */
   background-repeat: no-repeat;
 
   /* DESKTOP: penuh & rapi */
@@ -372,7 +371,9 @@ body {
   display: flex;
   align-items: center;
   overflow: visible; /* Ubah dari hidden ke visible */
-  background: var(--primary-color);
+  background: url("../logo/herooo.svg");
+  background-size: cover;
+  /* background: var(--primary-color); */
 }
 
 /* Floating Video Container */
