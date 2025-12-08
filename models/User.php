@@ -12,7 +12,7 @@ class User {
     public $id_users;
     public $username;
     public $password;
-    public $role_id;
+    public $id_roles;
     public $role_name; // Property tambahan dari hasil JOIN
 
     public function __construct($db) {
@@ -24,7 +24,7 @@ class User {
         // Query dengan JOIN untuk mengambil nama role sekalian
         $query = "SELECT u.*, r.role_name 
                   FROM " . $this->table . " u
-                  LEFT JOIN roles r ON u.role_id = r.id
+                  LEFT JOIN roles r ON u.id_roles = r.id
                   WHERE u.username = :username 
                   LIMIT 1";
 
@@ -42,7 +42,7 @@ class User {
             $this->id_users = $row['id'];
             $this->username = $row['username'];
             $this->password = $row['password'];
-            $this->role_id  = $row['role_id'];
+            $this->id_roles  = $row['id_roles'];
             $this->role_name = $row['role_name']; // 'admin' atau 'lab_member'
             return true;
         }

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/news/index.php
  * FUNCTION: Page to display list of news with DataTables
@@ -12,6 +13,19 @@ $use_datatables = true; // Flag untuk load DataTables
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
+
+<style>
+    #table-news img {
+        cursor: pointer;
+        transition: transform 0.2s;
+        border-radius: 5px;
+    }
+
+    #table-news img:hover {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+</style>
 
 <div class="page-heading">
     <div class="page-title">
@@ -32,7 +46,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
                     <h5 class="card-title">News List</h5>
@@ -43,16 +57,16 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-news">
+                    <table class="table table-striped table-bordered" id="table-news">
                         <thead>
                             <tr>
                                 <th width="5%">No</th>
-                                <th width="10%">Image</th>
+                                <th width="10%" class="text-center">Image</th>
                                 <th>Title</th>
                                 <th>Content</th>
                                 <th>Publish Date</th>
-                                <th>Status</th>
-                                <th>Author</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Author</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -65,6 +79,20 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </section>
 </div>
 
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imagePreviewLabel">Image Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="" id="previewImageTarget" class="img-fluid rounded" style="max-height: 80vh;" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+
 <?php
 ob_start();
 ?>
@@ -75,13 +103,12 @@ ob_start();
             "processing": true,
             "serverSide": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/news/getAll.php'; ?>",
-            "order": [[4, "desc"]], // Sort by publish date descending
-            "columns": [
-                {
+            "columns": [{
                     data: null,
                     name: "order",
-                    orderable: false,
+                    orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
@@ -91,20 +118,12 @@ ob_start();
                     name: "image_name",
                     orderable: false,
                     searchable: false,
-                    render: function(data, type, row) {
-                        if (data) {
-                            return `<img src="${data}" alt="Thumb" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
-                        } else {
-                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
-                                        <i class="fas fa-image fa-2x"></i>
-                                    </div>`;
-                        }
-                    }
+                    className: "text-center",
                 },
                 {
                     data: "title",
                     name: "title",
-                    orderable: true,
+                    orderable: false,
                     searchable: true,
                     render: function(data, type, row) {
                         return `<strong>${data}</strong>`;
@@ -119,14 +138,15 @@ ob_start();
                 {
                     data: "publish_date",
                     name: "publish_date",
-                    orderable: true,
-                    searchable: true
+                    orderable: false,
+                    searchable: false
                 },
                 {
                     data: "is_publish",
                     name: "is_publish",
-                    orderable: true,
+                    orderable: false,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row) {
                         if (data == 1) {
                             return '<span class="badge bg-success">Published</span>';
@@ -138,8 +158,9 @@ ob_start();
                 {
                     data: "created_by_name",
                     name: "created_by_name",
-                    orderable: true,
+                    orderable: false,
                     searchable: true,
+                    className: "text-center",
                     render: function(data, type, row) {
                         return `<span class="badge bg-info"><i class="fas fa-user"></i> ${data}</span>`;
                     }
@@ -156,13 +177,13 @@ ob_start();
                                 <a href="<?php echo ADMIN_URL; ?>pages/news/edit.php?id=${row.id}" 
                                    class="btn btn-sm btn-warning" 
                                    title="Edit">
-                                    <i class="fas fa-edit"></i>
+                                    <i class="bi bi-pencil-square"></i>
                                 </a>
                                 <a href="<?php echo ADMIN_URL; ?>pages/news/delete.php?id=${row.id}" 
                                    class="btn btn-sm btn-danger" 
                                    title="Delete"
                                    onclick="return confirm('Are you sure you want to delete this news?')">
-                                    <i class="fas fa-trash"></i>
+                                    <i class="bi bi-trash"></i>
                                 </a>
                             </div>
                         `;
@@ -184,6 +205,17 @@ ob_start();
                     "previous": "Previous"
                 }
             }
+        });
+
+        $('#table-news').on('click', 'img', function() {
+            var src = $(this).attr('src');
+            var alt = $(this).attr('alt') || 'Image Preview';
+
+            $('#previewImageTarget').attr('src', src);
+            $('#imagePreviewLabel').text(alt);
+
+            var myModal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
+            myModal.show();
         });
     });
 </script>

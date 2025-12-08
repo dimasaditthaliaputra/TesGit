@@ -1,18 +1,30 @@
 <?php
+
 /**
  * FILE: admin/pages/products/index.php
- * FUNCTION: Page to display list of products with DataTables
+ * FUNCTION: Page to display list of products with DataTables (Translated to English)
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
-require_once __DIR__ . '/../../../controllers/ProductsController.php';
 
 $page_title = 'Products Data';
 $use_datatables = true;
-$controller = new ProductsController();
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
+
+<style>
+    #table-products img {
+        cursor: pointer;
+        transition: transform 0.2s;
+        border-radius: 5px;
+    }
+
+    #table-products img:hover {
+        transform: scale(1.05);
+        opacity: 0.8;
+    }
+</style>
 
 <div class="page-heading">
     <div class="page-title">
@@ -33,10 +45,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 
     <section class="section">
-        <div class="card">
+        <div class="card border">
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
-                    <h5 class="card-title">Products List</h5>
+                    <h5 class="card-title">Product List</h5>
                     <a href="<?php echo ADMIN_URL; ?>pages/products/create.php" class="btn btn-primary">
                         <i class="fas fa-plus"></i> Add Product
                     </a>
@@ -44,15 +56,14 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <div class="table-responsive">
-                    <table class="table table-striped" id="table-products">
+                    <table class="table table-striped table-bordered" id="table-products">
                         <thead>
                             <tr>
-                                <th width="5%">No</th>
+                                <th width="5%" class="text-center">No</th>
                                 <th width="10%">Image</th>
                                 <th>Name</th>
                                 <th>Description</th>
-                                <th>Release Date</th>
-                                <th>Link</th>
+                                <th width="10%" class="text-center">Link</th>
                                 <th width="15%" class="text-center">Action</th>
                             </tr>
                         </thead>
@@ -65,6 +76,20 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </section>
 </div>
 
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imagePreviewLabel">Image Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="" id="previewImageTarget" class="img-fluid rounded" style="max-height: 80vh;" alt="Preview">
+            </div>
+        </div>
+    </div>
+</div>
+
 <?php
 ob_start();
 ?>
@@ -75,12 +100,11 @@ ob_start();
             "processing": true,
             "serverSide": false,
             "ajax": "<?php echo ADMIN_URL . 'pages/products/getAll.php'; ?>",
-            "order": [[4, "desc"]], // Sort by release date
-            "columns": [
-                {
+            "columns": [{
                     data: "id",
                     orderable: true,
                     searchable: false,
+                    className: "text-center",
                     render: function(data, type, row, meta) {
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
@@ -89,15 +113,7 @@ ob_start();
                     data: "image_name",
                     orderable: false,
                     searchable: false,
-                    render: function(data, type, row) {
-                        if (data) {
-                            return `<img src="${data}" alt="${row.product_name}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">`;
-                        } else {
-                            return `<div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
-                                        <i class="fas fa-box fa-2x"></i>
-                                    </div>`;
-                        }
-                    }
+                    className: "text-center"
                 },
                 {
                     data: "product_name",
@@ -110,24 +126,20 @@ ob_start();
                 {
                     data: "description",
                     orderable: false,
-                    searchable: true
+                    searchable: false
                 },
                 {
-                    data: "release_date",
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: "link_product",
+                    data: "product_link",
                     orderable: false,
                     searchable: false,
+                    className: "text-center",
                     render: function(data) {
                         if (data) {
                             return `<a href="${data}" target="_blank" class="text-primary">
-                                        <i class="fas fa-external-link-alt"></i> Visit
+                                        <i class="bi bi-link-45deg"></i> Visit
                                     </a>`;
                         }
-                        return '-';
+                        return ' ';
                     }
                 },
                 {
@@ -141,27 +153,28 @@ ob_start();
                                 <a href="<?php echo ADMIN_URL; ?>pages/products/edit.php?id=${row.id}" 
                                    class="btn btn-sm btn-warning" 
                                    title="Edit">
-                                    <i class="fas fa-edit"></i>
+                                    <i class="bi bi-pencil-square"></i>
                                 </a>
                                 <a href="<?php echo ADMIN_URL; ?>pages/products/delete.php?id=${row.id}" 
                                    class="btn btn-sm btn-danger" 
                                    title="Delete"
                                    onclick="return confirm('Are you sure you want to delete this product?')">
-                                    <i class="fas fa-trash"></i>
+                                    <i class="bi bi-trash"></i>
                                 </a>
                             </div>
                         `;
                     }
                 }
             ],
+            // Translation of DataTables language options
             "language": {
                 "search": "Search:",
                 "lengthMenu": "Show _MENU_ entries",
                 "info": "Showing _START_ to _END_ of _TOTAL_ entries",
                 "infoEmpty": "Showing 0 to 0 of 0 entries",
                 "infoFiltered": "(filtered from _MAX_ total entries)",
-                "zeroRecords": "No products data available",
-                "emptyTable": "No products data available",
+                "zeroRecords": "No product data available",
+                "emptyTable": "No product data available",
                 "paginate": {
                     "first": "First",
                     "last": "Last",
@@ -169,6 +182,17 @@ ob_start();
                     "previous": "Previous"
                 }
             }
+        });
+
+        $('#table-products').on('click', 'img', function() {
+            var src = $(this).attr('src');
+            var alt = $(this).attr('alt') || 'Image Preview';
+
+            $('#previewImageTarget').attr('src', src);
+            $('#imagePreviewLabel').text(alt);
+
+            var myModal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
+            myModal.show();
         });
     });
 </script>
