@@ -33,7 +33,7 @@ if (empty($code)) {
         
         <p class="small text-muted mb-4">Gunakan kode ini di menu "Cek Status" pada halaman layanan.</p>
         
-        <a href="service.php" class="btn btn-home">Kembali ke Beranda</a>
+        <a href="service_main.php" class="btn btn-home">Kembali ke Beranda</a>
     </div>
 </body>
 </html>
