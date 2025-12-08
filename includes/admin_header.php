@@ -1,4 +1,10 @@
 <?php
+
+require_once __DIR__ . '/../controllers/AuthController.php';
+
+$auth = new AuthController();
+$auth->checkRememberMeCookie();
+
 if (!isset($_SESSION['is_loggedin']) || $_SESSION['is_loggedin'] !== true) {
     header('Location: ' . ADMIN_URL . 'pages/auth/login.php');
     exit;
@@ -312,8 +318,8 @@ $flash = getFlashMessage();
                                 </li>
 
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/booking/manage.php" class="submenu-link">
-                                        <span>Room Bookings</span>
+                                    <a href="<?php echo ADMIN_URL; ?>pages/booking/index.php" class="submenu-link">
+                                        <span>Booking</span>
                                     </a>
                                 </li>
 
