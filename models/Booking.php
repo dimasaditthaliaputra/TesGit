@@ -1,118 +1,105 @@
 <?php
 /**
- * FILE: app/models/Booking.php
- * FUNGSI: Model untuk mengelola data booking (Sesuai Controller)
+ * FILE: models/Booking.php
+ * FUNCTION: Model for managing booking data and retrieving details
  */
 
 class Booking {
     private $conn;
+    private $table = 'booking';
+
+    public $id;
+    public $name;
+    public $phone_number;
+    public $institution;
+    public $activity_name;
+    public $room_id;
+    public $date_start;
+    public $time_start;
+    public $date_end;
+    public $time_end;
+    public $document_file;
+    public $booking_code;
+    public $status;
 
     public function __construct($db) {
         $this->conn = $db;
     }
 
-    // =================================================================
-    // BAGIAN RUANGAN (Tabel: tbl_booking_ruangan & lab_rooms)
-    // =================================================================
-
-    // 1. Ambil data berdasarkan status (Dipanggil oleh getManageData/getStatusData)
-    public function getRoomBookingsByStatus($status) {
-        $query = "SELECT b.*, r.room_name 
-                  FROM booking_ruangan b
-                  JOIN lab_rooms r ON b.id_room = r.id_room
-                  WHERE b.status_booking = :status
-                  ORDER BY b.tgl_mulai_pinjam DESC";
-        
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':status', $status);
-        $stmt->execute();
-        return $stmt;
-    }
-
-    // 2. Ambil riwayat (Selesai/Ditolak)
-    public function getRoomBookingHistory() {
-        $query = "SELECT b.*, r.room_name 
-                  FROM booking_ruangan b
-                  JOIN lab_rooms r ON b.id_room = r.id_room
-                  WHERE b.status_booking IN ('Ditolak', 'Selesai')
-                  ORDER BY b.tgl_mulai_pinjam DESC";
-        
+    // Read all bookings
+    public function readAll() {
+        $query = "SELECT 
+                    b.id,
+                    b.name,
+                    b.booking_code,
+                    b.institution,
+                    b.status,
+                    lr.room_name,
+                    (SELECT jsonb_agg(e.equipment_name ORDER BY e.equipment_name)
+                     FROM detail_booking db
+                     JOIN equipments e ON db.item_id = e.id
+                     WHERE db.booking_id = b.id) AS equipment_list
+                  FROM " . $this->table . " b
+                  JOIN lab_rooms lr ON b.room_id = lr.id_room
+                  ORDER BY b.id DESC";
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         return $stmt;
     }
 
-    // 3. Update Status Ruangan
-    public function updateStatusRuangan($id, $status) {
-        $query = "UPDATE booking_ruangan 
-                  SET status_booking = :status 
-                  WHERE id_booking_ruang = :id";
-        
+    // Read one booking by ID
+    public function readOne() {
+        $query = "SELECT * FROM " . $this->table . " WHERE id = :id LIMIT 1";
         $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':status', $status);
-        $stmt->bindParam(':id', $id);
-        
-        return $stmt->execute();
-    }
-
-    // =================================================================
-    // BAGIAN ALAT (Tabel: tbl_booking_alat & equipments)
-    // =================================================================
-
-    // 4. Ambil data berdasarkan status
-    public function getAlatBookingsByStatus($status) {
-        $query = "SELECT b.*, e.equipment_name 
-                  FROM booking_alat b
-                  JOIN equipments e ON b.id_equipment = e.id
-                  WHERE b.status_booking = :status
-                  ORDER BY b.tgl_pinjam DESC";
-        
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':status', $status);
+        $stmt->bindParam(':id', $this->id);
         $stmt->execute();
-        return $stmt;
-    }
 
-    // 5. Ambil riwayat alat
-    public function getAlatBookingHistory() {
-        $query = "SELECT b.*, e.equipment_name 
-                  FROM booking_alat b
-                  JOIN equipments e ON b.id_equipment = e.id
-                  WHERE b.status_booking IN ('Ditolak', 'Dikembalikan')
-                  ORDER BY b.tgl_pinjam DESC";
-        
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
-        return $stmt;
-    }
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // 6. Approve Alat (Menggunakan Stored Procedure untuk kurangi stok)
-    public function approveAlat($id) {
-        // SP ini mengembalikan text (misal: 'SUKSES' atau 'GAGAL: STOK...')
-        $query = "SELECT sp_approve_alat_booking(:id)";
-        $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':id', $id);
-        
-        if ($stmt->execute()) {
-            return $stmt->fetchColumn(); 
+        if ($row) {
+            $this->name = $row['name'];
+            $this->phone_number = $row['phone_number'];
+            $this->institution = $row['institution'];
+            $this->activity_name = $row['activity_name'];
+            $this->room_id = $row['room_id'];
+            $this->date_start = $row['date_start'];
+            $this->time_start = $row['time_start'];
+            $this->date_end = $row['date_end'];
+            $this->time_end = $row['time_end'];
+            $this->document_file = $row['document_file'];
+            $this->booking_code = $row['booking_code'];
+            $this->status = $row['status'];
+            return true;
         }
         return false;
     }
 
-    // 7. Reject Alat (Menggunakan Stored Procedure)
-    public function rejectAlat($id) {
-        $query = "SELECT sp_reject_alat_booking(:id)";
+    // Get detailed booking info using PostgreSQL function
+    public function getDetailsByCode($booking_code) {
+        // We use the function created in the database
+        $query = "SELECT * FROM get_booking_details_by_code(:booking_code)";
         $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':id', $id);
-        return $stmt->execute();
+        $stmt->bindParam(':booking_code', $booking_code);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
-
-    // 8. Return Alat (Menggunakan SP untuk kembalikan stok)
-    public function returnAlat($id) {
-        $query = "SELECT sp_return_alat_booking(:id)";
+    
+    // Update booking status
+    public function updateStatus($new_status) {
+        $query = "UPDATE " . $this->table . " SET status = :status WHERE id = :id";
         $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':id', $id);
-        return $stmt->execute();
+
+        // Sanitize and bind
+        $this->id = htmlspecialchars(strip_tags($this->id));
+        $new_status = htmlspecialchars(strip_tags($new_status));
+        
+        $stmt->bindParam(':id', $this->id);
+        $stmt->bindParam(':status', $new_status);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
     }
 }
 ?>
