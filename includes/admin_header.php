@@ -1,4 +1,10 @@
 <?php
+
+require_once __DIR__ . '/../controllers/AuthController.php';
+
+$auth = new AuthController();
+$auth->checkRememberMeCookie();
+
 if (!isset($_SESSION['is_loggedin']) || $_SESSION['is_loggedin'] !== true) {
     header('Location: ' . ADMIN_URL . 'pages/auth/login.php');
     exit;
