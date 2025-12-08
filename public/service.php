@@ -731,7 +731,7 @@ if (isset($_GET['track_code'])) {
 
                 <div class="top-section">
                     <div class="room-image-col">
-                        <?php $img_src = !empty($room['image_room']) ? BASE_URL . 'assets/images/rooms/' . $room['image_room'] : 'https://placehold.co/800x600?text=Lab+Room'; ?>
+                        <?php $img_src = !empty($room['image_room']) ? BASE_URL . 'uploads/rooms/' . $room['image_room'] : 'https://placehold.co/800x600?text=Lab+Room'; ?>
                         <img src="<?php echo $img_src; ?>" alt="Lab Room" class="room-image">
                     </div>
 
@@ -751,7 +751,7 @@ if (isset($_GET['track_code'])) {
                         </div>
 
                         <div class="operating-box">
-                            <h6 class="fw-bold text-dark mb-1">Jam Operasional</h6>
+                            <h6 class="fw-bold text-dark mb-1">Operating Hours</h6>
                             <p class="text-secondary small m-0"><?php echo htmlspecialchars($profile['operating_hours']); ?></p>
                         </div>
                     </div>
@@ -761,7 +761,7 @@ if (isset($_GET['track_code'])) {
                     <div class="calendar-card">
                         <div class="cal-header-title">
                             <i class="bi bi-calendar-week text-primary fs-5"></i>
-                            <span style="font-size: 1.1rem;">Jadwal Ketersediaan</span>
+                            <span style="font-size: 1.1rem;">Availability Schedule</span>
                         </div>
 
                         <div class="cal-layout">
@@ -772,13 +772,13 @@ if (isset($_GET['track_code'])) {
                                     <button onclick="changeMonth(1)"><i class="bi bi-chevron-right"></i></button>
                                 </div>
                                 <div class="cal-days">
-                                    <div>Mn</div>
-                                    <div>Sn</div>
-                                    <div>Sl</div>
-                                    <div>Rb</div>
-                                    <div>Km</div>
-                                    <div>Jm</div>
-                                    <div>Sb</div>
+                                    <div>Sun</div>
+                                    <div>Mon</div>
+                                    <div>Tue</div>
+                                    <div>Wed</div>
+                                    <div>Thu</div>
+                                    <div>Fri</div>
+                                    <div>Sat</div>
                                 </div>
                                 <div class="cal-grid" id="calendarGrid"></div>
                             </div>
@@ -786,7 +786,7 @@ if (isset($_GET['track_code'])) {
                             <div class="cal-right-col">
                                 <div class="text-uppercase text-muted small fw-bold mb-2" id="detailDateLabel">INFO TGL ...</div>
                                 <div class="sch-list" id="scheduleList">
-                                    <div class="no-sch">Pilih tanggal berwarna biru.</div>
+                                    <div class="no-sch">Select a blue date or an empty date to check availability.</div>
                                 </div>
                             </div>
                         </div>
@@ -812,7 +812,7 @@ if (isset($_GET['track_code'])) {
         let currYear = currDate.getFullYear();
 
         function renderCal() {
-            const mNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            const mNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
             document.getElementById("monthLabel").innerText = `${mNames[currMonth]} ${currYear}`;
 
             const fDay = new Date(currYear, currMonth, 1).getDay();
@@ -929,7 +929,7 @@ if (isset($_GET['track_code'])) {
             renderCal();
             // Reset tampilan kanan
             document.getElementById("scheduleList").innerHTML = '<div class="no-sch">Pilih tanggal berwarna biru atau tanggal kosong untuk cek ketersediaan.</div>';
-            document.getElementById("detailDateLabel").innerText = 'INFO TANGGAL';
+            document.getElementById("detailDateLabel").innerText = 'DATE INFO';
         }
 
         // Jalankan pertama kali

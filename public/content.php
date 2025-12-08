@@ -1,11 +1,10 @@
-<!-- Hero Section -->
 <section id="home" class="hero-section pt-5">
     <div class="container width-100">
         <div class="row align-items-center">
             <div class="col-12 col-xl-8 mx-auto min-vh-100 d-flex flex-column justify-content-center align-items-center text-center">
-                <button class="btn btn-small1 text-light rounded-pill">Politeknik Negeri Malang</button>
-                <h1 class="display-5 text-gradient p-3">Laboratorium<br>Information and Learning<br>Engineering Technology</h1>
-                <p class="text-light mb-5">Pusat riset dan inovasi sistem informasi untuk mendukung kegiatan akademik dan industri. Pusat riset dan inovasi sistem informasi untuk mendukung kegiatan akademik dan industri.</p>
+                <button class="btn btn-small1 text-light rounded-pill">State Polytechnic of Malang</button>
+                <h1 class="display-5 text-gradient p-3">Information and Learning<br>Engineering Technology Laboratory</h1>
+                <p class="text-light mb-5">A center for research and innovation in information systems to support academic and industrial activities.</p>
                 <div class="d-flex gap-3 justify-content-center flex-wrap">
                     <button class="btn btn-primary btn-lg me-3">Explore More
                         <i class="bi bi-arrow-right"></i>
@@ -18,7 +17,6 @@
         </div>
     </div>
 
-    <!-- Floating Video - Positioned Absolutely -->
     <div class="col-xl-10 mx-auto" id="video-content">
         <div class="video-wrapper">
             <iframe
@@ -31,13 +29,12 @@
     </div>
 </section>
 
-<!-- Smart Research Section -->
 <section id="research" class="research-section bg-light">
     <div class="container text-center">
         <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-box-seam-fill"></i> &nbsp;Lab Products & Equipments</button>
         <h1 style="font-size: 48px" class="fw-medium mb-2">Smart Research</h1>
         <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Real Innovation</h1>
-        <p class="text-muted mb-5">Platform dan aplikasi yang dikembangkan untuk mendukung pembelajaran<br>modern dan transformasi digital pendidikan</p>
+        <p class="text-muted mb-5">Platforms and applications developed to support modern learning<br>and digital transformation in education</p>
         <div class="row g-4">
             <?php
             try {
@@ -111,14 +108,13 @@
 </section>
 
 
-<!-- Pilar Sections -->
 <section id="pillars" class="pillars-section py-5 bg-white">
     <div class="container">
         <div class="text-center mb-5">
             <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-lightbulb-fill"></i> &nbsp;4 Main Pillars</button>
             <h1 style="font-size: 48px" class="fw-medium mb-2">Four Pillars</h1>
             <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">One Vision of Innovation</h1>
-            <p class="text-muted mb-5">Platform dan aplikasi yang dikembangkan untuk mendukung pembelajaran<br>modern dan transformasi digital pendidikan</p>
+            <p class="text-muted mb-5">Platforms and applications developed to support modern learning<br>and digital transformation in education</p>
         </div>
         <?php
         try {
@@ -156,24 +152,23 @@
     </div>
 </section>
 
-<!-- Work In Progress Section - Using foreach to fetch projects from database -->
 <section id="work-in-progress" class="wip-section py-5 bg-light">
     <div class="container">
         <div class="text-center mb-5">
             <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-code-square"></i>  Ongoing Development</button>
             <h1 style="font-size: 48px" class="fw-medium mb-2">Work in Progress</h1>
             <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Future Innovation</h1>
-            <p class="text-muted mb-5">Proyek-proyek penelitian dan pengembangan aplikasi yang sedang berjalan di lab kami.</p>
+            <p class="text-muted mb-5">Research and application development projects currently running in our lab.</p>
         </div>
 
         <div class="row g-4 justify-content-center">
             <?php
             // Flag untuk mengecek apakah ada proyek yang ditampilkan
             $has_wip_content = false;
-            
+
             if (count($projects_wip) > 0) {
                 foreach ($projects_wip as $project) {
-                    
+
                     // --- 1. AMBIL ARTIKEL TERKAIT ---
                     $sql_articles = "SELECT title, year FROM publish_articles WHERE project_id = :project_id LIMIT 1";
                     $stmt_articles = $db->prepare($sql_articles);
@@ -190,7 +185,7 @@
 
                     $has_articles = count($articles) > 0;
                     $has_members = count($members) > 0;
-                    
+
                     // ** KUNCI: Cek apakah proyek ini BENAR-BENAR KOSONG **
                     if (!$has_articles && !$has_members) {
                         continue; // Lewati proyek ini, tidak buat kartu (card)
@@ -224,7 +219,7 @@
                             </button>
 
                             <div class="collapse mt-4" id="details-<?php echo $project['id']; ?>">
-                                
+
                                 <?php if ($has_articles): ?>
                                     <h6 class="fw-bold mb-3 text-primary">Published articles:</h6>
                                     <div class="table-responsive mb-4">
@@ -301,13 +296,13 @@
                             </div>
                         </div>
                     </div>
-            <?php
+                <?php
                 } // Akhir dari foreach ($projects_wip)
-            } 
-            
+            }
+
             // Tampilkan pesan jika setelah filtering tidak ada konten sama sekali
             if (!$has_wip_content):
-            ?>
+                ?>
                 <div class="col-lg-10 text-center">
                     <p class="text-muted">No projects currently listed as "Work in Progress" with available details.</p>
                 </div>
@@ -316,10 +311,9 @@
     </div>
 </section>
 
-<!-- Collaboration Section - Using foreach to fetch partners from database -->
 <section class="collaboration-section py-5 bg-white">
     <div class="container text-center">
-        <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-handshake"></i>  Partnerships</button>
+        <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-handshake"></i>Partnerships</button>
         <h1 style="font-size: 48px" class="fw-medium mb-2">Powered by Collaboration</h1>
         <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Designed for Impact</h1>
         <p class="text-muted mb-5">Building partnerships with leading institutions worldwide</p>
@@ -343,7 +337,7 @@
                     echo '<a href="' . $link . '" target="_blank" class="collaboration-card w-100 text-decoration-none">';
 
                     // 1. Tampilkan Logo (Jika ada)
-                    echo '<div class="partner-logo-wrapper mb-3">'; // Kasih jarak bawah (mb-3)
+                    echo '<div class="partner-logo-wrapper mb-3">';
                     if ($img_src) {
                         echo '<img src="' . $img_src . '" alt="' . htmlspecialchars($partner['partner_name']) . '" class="img-fluid partner-logo">';
                     } else {
@@ -365,7 +359,6 @@
     </div>
 </section>
 
-<!-- News Section - Using foreach to fetch news from database -->
 <section id="news" class="news-section py-5 bg-light">
     <div class="container">
         <div class="text-center mb-5">
@@ -396,7 +389,7 @@
                                 <p class="card-text text-secondary">' . htmlspecialchars($excerpt) . '</p>
                             </div>
                             <div class="card-footer bg-white border-0">
-                                <a href="news-detail.php?id=' . $article['id'] . '" class="text-primary text-decoration-none">Read more →</a>
+                                <a href="news_detail.php?id=' . $article['id'] . '" class="text-primary text-decoration-none">Read more →</a>
                             </div>
                         </div>
                     </div>';
@@ -412,7 +405,6 @@
     </div>
 </section>
 
-<!-- Team Section - Using foreach to fetch staff from database -->
 <section id="team" class="team-section py-5 bg-white">
     <div class="container">
         <div class="text-center mb-5">
@@ -464,7 +456,7 @@
             <?php
                 }
             } else {
-                echo '<div class="w-100 text-center"><p class="text-muted">Belum ada data staff.</p></div>';
+                echo '<div class="w-100 text-center"><p class="text-muted">No staff data available.</p></div>';
             }
             ?>
         </div>
