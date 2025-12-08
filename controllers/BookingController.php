@@ -1,7 +1,9 @@
 <?php
 /**
  * FILE: controllers/BookingController.php
+ * FUNCTION: Controller for handling CRUD operations for booking data
  */
+
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/database.php';
 require_once __DIR__ . '/../models/Booking.php';
@@ -12,68 +14,37 @@ class BookingController {
     private $booking;
 
     public function __construct() {
-        // if (session_status() === PHP_SESSION_NONE) session_start();
-        // if (!isset($_SESSION['admin_loggedin']) || $_SESSION['admin_loggedin'] !== true) {
-        //     header('Location: ' . ADMIN_URL . 'pages/auth/login.php');
-        //     exit;
-        // }
         $database = new Database();
         $this->db = $database->getConnection();
         $this->booking = new Booking($this->db);
     }
 
-    // --- DATA GETTERS (Untuk dipanggil di View) ---
-
-    public function getManageData() {
-        return [
-            'ruang' => $this->booking->getRoomBookingsByStatus('Pending'),
-            'alat'  => $this->booking->getAlatBookingsByStatus('Pending')
-        ];
+    // Get all bookings for DataTable
+    public function getAll() {
+        return $this->booking->readAll();
     }
 
-    public function getStatusData() {
-        return [
-            'ruang_active'  => $this->booking->getRoomBookingsByStatus('Disetujui'),
-            'ruang_history' => $this->booking->getRoomBookingHistory(),
-            'alat_active'   => $this->booking->getAlatBookingsByStatus('Disetujui'),
-            'alat_history'  => $this->booking->getAlatBookingHistory()
-        ];
+    // Get one booking details by its code
+    public function getDetailsByCode($booking_code) {
+        return $this->booking->getDetailsByCode($booking_code);
     }
 
-    // --- ACTIONS (Sama seperti sebelumnya) ---
+    // Handle Status Update
+    public function updateStatus($id, $new_status) {
+        $this->booking->id = $id;
 
-    public function handleAction($action, $type, $id) {
-        $id = (int)$id;
-        if ($type == 'ruang') {
-            if ($action == 'approve') {
-                $this->booking->updateStatusRuangan($id, 'Disetujui');
-                setFlashMessage('success', 'Booking ruangan disetujui.');
-            } elseif ($action == 'reject') {
-                $this->booking->updateStatusRuangan($id, 'Ditolak');
-                setFlashMessage('success', 'Booking ruangan ditolak.');
-            } elseif ($action == 'complete') {
-                $this->booking->updateStatusRuangan($id, 'Selesai');
-                setFlashMessage('success', 'Peminjaman selesai.');
-                redirect('admin/pages/booking/status.php'); // Pindah ke status
-                return;
-            }
-            redirect('admin/pages/booking/manage.php');
-        } 
-        elseif ($type == 'alat') {
-            if ($action == 'approve') {
-                $res = $this->booking->approveAlat($id);
-                if (strpos($res, 'STOK') !== false) setFlashMessage('danger', $res);
-                else setFlashMessage('success', 'Booking alat disetujui.');
-            } elseif ($action == 'reject') {
-                $this->booking->rejectAlat($id);
-                setFlashMessage('success', 'Booking alat ditolak.');
-            } elseif ($action == 'return') {
-                $this->booking->returnAlat($id);
-                setFlashMessage('success', 'Alat dikembalikan.');
-                redirect('admin/pages/booking/status.php'); // Pindah ke status
-                return;
-            }
-            redirect('admin/pages/booking/manage.php');
+        if (!$this->booking->readOne()) {
+            setFlashMessage('danger', 'Booking data not found!');
+            redirect('admin/pages/booking/index.php');
+            return false;
+        }
+
+        if ($this->booking->updateStatus($new_status)) {
+            setFlashMessage('success', 'Booking status updated successfully!');
+            return true;
+        } else {
+            setFlashMessage('danger', 'Failed to update booking status!');
+            return false;
         }
     }
 }

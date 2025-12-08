@@ -110,15 +110,11 @@ class Room {
 
         $stmt = $this->conn->prepare($query);
 
-        // Bind values
         $stmt->bindParam(':room_name', $this->room_name);
         $stmt->bindParam(':location', $this->location);
         $stmt->bindParam(':capacity', $this->capacity);
         $stmt->bindParam(':image_room', $this->image_room);
         $stmt->bindParam(':is_accessible', $this->is_accessible);
-        
-        // --- INI YANG HILANG DAN PERLU DITAMBAHKAN ---
-        // ID harus di-bind karena digunakan di klausa WHERE
         $stmt->bindParam(':id_room', $this->id_room); 
 
         if ($stmt->execute()) {

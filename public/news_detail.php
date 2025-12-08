@@ -134,7 +134,7 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
             <?php endif; ?>
 
             <div class="news-content mb-5">
-                <?php echo nl2br(htmlspecialchars($news['content'])); ?>
+                <?php echo nl2br($news['content']); ?>
             </div>
 
             <div class="border-top pt-4">
