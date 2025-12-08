@@ -1,10 +1,10 @@
 <?php
+
 /**
  * FILE: public/profile.php
- * FUNGSI: Halaman Profile (Bersih, Tanpa Duplikat, All-in-One)
+ * FUNGSI: Halaman Profile (Fixed Fonts & Alignment)
  */
 
-// --- 1. SETUP & KONEKSI DATABASE ---
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/database.php';
 
@@ -12,56 +12,52 @@ $page_title = 'Profile - Lab InLET';
 $database = new Database();
 $db = $database->getConnection();
 
-// --- 2. LOGIKA: AMBIL DATA DARI DATABASE ---
-
-// A. Ambil Deskripsi Profil
+// --- 1. AMBIL DATA PROFILE ---
 $query_desc = "SELECT content_title, content_description FROM about_content WHERE content_key = 'description profile' LIMIT 1";
 $stmt_desc = $db->prepare($query_desc);
 $stmt_desc->execute();
-$profile_data = $stmt_desc->fetch(PDO::FETCH_ASSOC);
+$profile_data = $stmt_desc->fetch(PDO::FETCH_ASSOC) ?: ['content_title' => 'Our Profile', 'content_description' => 'Data profil belum tersedia.'];
 
-// Default jika data kosong
-if (!$profile_data) {
-    $profile_data = [
-        'content_title' => 'Our Profile',
-        'content_description' => 'Data profil belum tersedia di database.'
-    ];
-}
-
-// B. Ambil Visi
+// --- 2. VISION ---
 $query_vision = "SELECT content_description FROM about_content WHERE content_key = 'vision'";
 $stmt_vision = $db->prepare($query_vision);
 $stmt_vision->execute();
 $vision_data = $stmt_vision->fetch(PDO::FETCH_ASSOC);
 
-// C. Ambil Misi
+// --- 3. MISSION ---
 $query_mission = "SELECT content_description FROM about_content WHERE content_key = 'mission' ORDER BY id_content ASC";
 $stmt_mission = $db->prepare($query_mission);
 $stmt_mission->execute();
 $missions = $stmt_mission->fetchAll(PDO::FETCH_ASSOC);
 
-// D. Ambil 4 Pilar
+// --- 4. PILLARS ---
 $query_pilar = "SELECT title, description, icon_image FROM pilar ORDER BY id ASC";
 $stmt_pilar = $db->prepare($query_pilar);
 $stmt_pilar->execute();
 $pillars = $stmt_pilar->fetchAll(PDO::FETCH_ASSOC);
 
-// E. AMBIL GAMBAR STRUKTUR ORGANISASI (Dari tabel about_content)
+// --- 5. STRUCTURE ---
 $query_struct = "SELECT content_description FROM about_content WHERE content_key = 'structure_organization'";
 $stmt_struct = $db->prepare($query_struct);
 $stmt_struct->execute();
 $structure_data = $stmt_struct->fetch(PDO::FETCH_ASSOC);
 
-// F. Ambil Semua Staff (Untuk Team Grid Gallery)
-// (Sebenarnya bisa pakai variabel $all_staff tadi, tapi biar aman kita query ulang khusus grid)
+// --- 6. STAFF ---
 $query_all_staff = "SELECT id, name, position, profile_image FROM staff ORDER BY id ASC";
 $stmt_all_staff = $db->prepare($query_all_staff);
 $stmt_all_staff->execute();
 $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
+
+// --- 7. NEWS (TERBARU) ---
+$query_news = "SELECT id, title, content, image_name, publish_date FROM news WHERE is_publish = TRUE ORDER BY publish_date DESC LIMIT 3";
+$stmt_news = $db->prepare($query_news);
+$stmt_news->execute();
+$latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,35 +69,19 @@ $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        /* --- VARIABEL WARNA --- */
         :root {
-        --primary-color: #3967F8;
-        --primary-light: #5a7ee0;
-        --primary-dark: #2d4aa8;
-        --accent-color: #ff6b35;
-        --text-primary: #1a1a1a;
-        --text-secondary: #666666;
-        --text-light: #f5f7fa;
-        --text-gradient: linear-gradient(to bottom, #ffffff 0%, #cfe0ff 55%, #6f8fff 100%);
-        --bg-light: #f5f7fa;
-        --border-color: #3967F880;
-        --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --primary-color: #3967F8;
+            --primary-light: #5a7ee0;
+            --text-light: #f5f7fa;
+            --bg-light: #f5f7fa;
         }
 
-
-        /* =========================================
-        STYLE HALAMAN PROFILE (Menggunakan Variable)
-        ========================================= */
-
-        /* --- 1. HEADER BIRU (Hero) --- */
+        /* HERO & GENERAL */
         .profile-hero {
-            /* Menggunakan Variable Gradient Primary */
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
             color: var(--text-light);
-            padding-top: 6rem;
-            padding-bottom: 6rem;
-            position: relative;
-            overflow: hidden;
+            padding-top: 8rem;
+            padding-bottom: 5rem;
         }
 
         .badge-profile {
@@ -120,7 +100,6 @@ $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
             font-weight: 800;
         }
 
-        /* --- 2. VISI MISI (Kotak Angka) --- */
         .mission-badge {
             background-color: var(--primary-color);
             color: var(--text-light);
@@ -136,218 +115,326 @@ $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
-        .mission-text {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
+        /* --- PILLAR STYLE (UPDATED FONT SIZES) --- */
+        .pillar-col {
+            transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
-        /* --- 3. PILAR (Kotak Biru) --- */
-        .pillar-card {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+        .pillar-box {
+            position: relative;
+            background: #fff;
             border-radius: 20px;
-            aspect-ratio: 1/1;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            height: 350px;
+            transition: all 0.3s ease;
+        }
+
+        .pillar-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(57, 103, 248, 0.15);
+        }
+
+        .pillar-body {
+            position: absolute;
+            top: 0;
+            left: 80px;
+            right: 0;
+            bottom: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.5s ease 0.2s;
+        }
+
+        .pillar-box.active .pillar-body {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Font Pilar dikecilkan sedikit */
+        .pillar-desc {
+            font-size: 1rem;
+            /* Dikecilkan dari 1.1rem */
+            line-height: 1.6;
+            color: #555;
+            max-width: 900px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        .pillar-desc::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .pillar-desc::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .pillar-desc::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+        .pillar-lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            z-index: 10;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: width 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .pillar-box.active .pillar-lid {
+            width: 80px;
+            border-radius: 20px 0 0 20px;
+            cursor: default;
+        }
+
+        .lid-content {
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.3s ease;
+            width: 100%;
+        }
+
+        .pillar-box.active .lid-content {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .lid-icon {
+            height: 100px;
+            /* Logo dikecilkan dikit */
+            width: auto;
+            object-fit: contain;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+        }
+
+        /* JUDUL PILAR DIKECILKAN AGAR TIDAK WRAPPING/TURUN BARIS */
+        .lid-title {
+            font-size: 1.25rem;
+            /* Dikecilkan dari 1.5rem */
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .spine-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            white-space: nowrap;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.3s;
+        }
+
+        .pillar-box.active .spine-title {
+            opacity: 1;
+        }
+
+        .btn-close-pillar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #f0f0f0;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
-            position: relative;
-        }
-        .pillar-card:hover { transform: translateY(-5px); }
-
-        .star-icon {
-            font-size: 5rem;
-            background: linear-gradient(to bottom, #fbbf24, #d97706); /* Tetap kuning emas biar kontras */
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 5;
+            opacity: 0;
+            transform: scale(0);
         }
 
-        /* --- 4. STRUKTUR ORGANISASI (TREE) --- */
-        .org-tree ul { padding-top: 20px; position: relative; transition: all 0.5s; display: flex; justify-content: center; }
-        .org-tree li { float: left; text-align: center; list-style-type: none; position: relative; padding: 20px 5px 0 5px; transition: all 0.5s; }
-
-        /* Garis Tree (Tetap abu-abu netral agar rapi) */
-        .org-tree li::before, .org-tree li::after { content: ''; position: absolute; top: 0; right: 50%; border-top: 2px solid #ccc; width: 50%; height: 20px; }
-        .org-tree li::after { right: auto; left: 50%; border-left: 2px solid #ccc; }
-        .org-tree li:only-child::after, .org-tree li:only-child::before { display: none; }
-        .org-tree li:only-child { padding-top: 0; }
-        .org-tree li:first-child::before, .org-tree li:last-child::after { border: 0 none; }
-        .org-tree li:last-child::before { border-right: 2px solid #ccc; border-radius: 0 5px 0 0; }
-        .org-tree li:first-child::after { border-radius: 5px 0 0 0; }
-        .org-tree ul ul::before { content: ''; position: absolute; top: 0; left: 50%; border-left: 2px solid #ccc; width: 0; height: 20px; }
-
-        /* Member Card di Tree */
-        .member-card {
-            border: 1px solid #ddd; padding: 15px; text-decoration: none; color: var(--text-secondary);
-            display: inline-block; border-radius: 10px; background: #fff; transition: all 0.5s;
-            min-width: 180px; max-width: 200px; box-shadow: var(--shadow); position: relative; z-index: 10;
-        }
-        .member-card:hover {
-            background: var(--bg-light); 
-            border-color: var(--primary-color);
-            transform: translateY(-5px);
-        }
-        .member-card img {
-            width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
-            border: 3px solid var(--primary-color); margin-bottom: 10px;
-        }
-        .member-name { font-weight: 700; color: var(--text-primary); display: block; margin-bottom: 5px; }
-        .member-role { font-size: 0.85rem; color: var(--primary-color); font-weight: 600; text-transform: uppercase; }
-
-
-        /* --- 5. TEAM GRID & TOMBOL --- */
-        /* Tombol Explore More (Header) */
-        .btn-explore {
-            background-color: #ffffff;
-            color: var(--primary-color);
-            font-weight: 500;
-            border: 6px solid rgba(255, 255, 255, 0.3);
-            background-clip: padding-box;
-            border-radius: 8px;
-            padding: 10px 25px;
-            transition: all 0.3s ease;
-            display: inline-flex; align-items: center;
-        }
-        .btn-explore:hover {
-            background-color: var(--bg-light);
-            border-color: rgba(255, 255, 255, 0.5);
-            color: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-        .btn-explore i { margin-left: 8px; transition: transform 0.3s ease; }
-        .btn-explore:hover i { transform: translateX(5px); }
-
-        /* Tombol Learn More */
-        .btn-learn {
-            background-color: transparent;
-            color: var(--text-light);
-            font-weight: 500;
-            border: none; padding: 10px 20px;
-            transition: all 0.3s ease;
-            display: inline-flex; align-items: center;
-        }
-        .btn-learn:hover { color: #ffffff; transform: translateX(5px); }
-        .btn-learn i { margin-left: 8px; }
-
-        /* Staff Section Background */
-        .staff-section {
-            background-color: var(--bg-light);
+        .pillar-box.active .btn-close-pillar {
+            opacity: 1;
+            transform: scale(1);
         }
 
-        /* Staff Card */
+        /* STAFF CARD */
         .staff-card {
             background: #ffffff;
             border-radius: 20px;
             padding: 40px 20px;
             text-align: center;
-            border: 1px solid #f0f0f0;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
             height: 100%;
         }
+
         .staff-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(57, 103, 248, 0.15); /* Shadow biru halus */
         }
 
-        /* Foto Staff Bulat */
         .staff-img-wrapper {
-            width: 140px; height: 140px;
+            width: 140px;
+            height: 140px;
             margin: 0 auto 20px auto;
             border-radius: 50%;
-            
-            /* Gunakan warna primary buat background */
             background-color: var(--primary-color);
-            
-            /* Border putih di dalam (Jarak antara foto dan ring) */
-            box-shadow: inset 0 0 0 1px #ffffff;
-            
-            overflow: hidden; position: relative;
+            overflow: hidden;
         }
+
         .staff-img-wrapper img {
-            width: 100%; height: 100%;
-            object-fit: cover; display: block;
-            border: none; border-radius: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
-        /* Teks Staff */
-        .staff-role {
-            font-size: 0.7rem; color: var(--text-secondary);
-            text-transform: uppercase; letter-spacing: 1px;
-            font-weight: 600; margin-bottom: 8px; display: block;
-        }
         .staff-name {
-            font-size: 1.1rem; font-weight: 700;
+            font-size: 1.1rem;
+            font-weight: 700;
             color: var(--primary-color);
-            margin-bottom: 25px; line-height: 1.4; min-height: 3rem;
+            margin-bottom: 20px;
         }
 
-        /* Tombol Show Profile (Plus Icon) */
-        .btn-staff {
-            /* Style Secondary: Putih Text Biru */
-            background-color: #ffffff;
-            color: var(--primary-color);
-            border: 1px solid var(--border-color); /* Border transparan biru */
-            border-radius: 50px;
-            padding: 10px 28px;
-            font-size: 0.9rem;
+        .staff-role {
+            font-size: 0.75rem;
+            color: #666;
             font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .btn-staff {
+            background: #fff;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 50px;
+            padding: 8px 24px;
             text-decoration: none;
-            transition: all 0.3s ease;
-            display: inline-flex; align-items: center; gap: 8px;
-            box-shadow: var(--shadow);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            display: inline-block;
         }
 
         .btn-staff:hover {
-            background-color: var(--primary-color); /* Jadi Biru Solid */
-            color: #ffffff; /* Teks Putih */
-            border-color: var(--primary-color);
-            box-shadow: 0 8px 15px rgba(57, 103, 248, 0.3);
-            transform: translateY(-2px);
+            background: var(--primary-color);
+            color: #fff;
         }
 
-        /* Tombol Show Profile (Pill Biru) */
-        .btn-staff {
-        /* 1. Tampilan Dasar (Secondary Style) */
-        background-color: #ffffff;       /* Tetap Putih (Bukan var, biar kontras) */
-        color: var(--primary-color);     /* Menggunakan Biru #3967F8 */
-        border: 1px solid var(--border-color); /* Border transparan biru */
-        
-        /* 2. Bentuk & Ukuran */
-        border-radius: 15px;
-        padding: 10px 28px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        text-decoration: none;
-        
-        /* 3. Flexbox untuk Ikon di Kiri */
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        
-        /* 4. Efek & Transisi */
-        box-shadow: var(--shadow);       /* Menggunakan shadow standar */
-        transition: all 0.3s ease;
-    }
+        /* --- NEWS CARD STYLE (UPDATED: FONT KECIL & RATA) --- */
+        .news-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
 
-    /* Efek Hover (Saat mouse diarahkan) */
-    .btn-staff:hover {
-        background-color: var(--primary-color); /* Berubah jadi Biru Utama */
-        color: #ffffff;                         /* Teks jadi Putih */
-        border-color: var(--primary-color);
-        
-        transform: translateY(-3px);            /* Naik sedikit */
-        box-shadow: 0 8px 20px rgba(57, 103, 248, 0.3); /* Shadow biru */
-    }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(57, 103, 248, 0.15);
+        }
 
-    /* Ukuran Ikon Plus */
-    .btn-staff i {
-        font-size: 1rem;
-        font-weight: bold;
-    }
+        .news-card img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .news-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .news-date {
+            font-size: 0.75rem;
+            color: #888;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* UPDATE: Font Judul Berita Dikecilkan */
+        .news-title {
+            font-size: 1.1rem;
+            /* Sebelumnya 1.25rem */
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.4;
+            margin-bottom: 10px;
+
+            /* SAKTI: Paksa maksimal 2 baris, sisanya titik-titik (...) */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 3.1rem;
+            /* Jaga tinggi minimal biar rata walaupun cuma 1 baris */
+        }
+
+        /* UPDATE: Font Deskripsi Berita Dikecilkan */
+        .news-excerpt {
+            font-size: 0.9rem;
+            /* Sebelumnya 0.95rem */
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+
+            /* SAKTI: Paksa maksimal 3 baris */
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-read-more {
+            margin-top: auto;
+            /* Dorong tombol ke bawah */
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .btn-read-more:hover {
+            color: #2d4aa8;
+            transform: translateX(5px);
+        }
     </style>
 </head>
+
 <body>
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
@@ -355,14 +442,10 @@ $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
     <section class="profile-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
             <span class="badge-profile">Profile Laboratorium</span>
-            <h1 class="display-4 fw-bold mb-3">
-                <?php echo htmlspecialchars($profile_data['content_title']); ?>
-            </h1>
+            <h1 class="display-4 fw-bold mb-3"><?php echo htmlspecialchars($profile_data['content_title']); ?></h1>
             <div class="row justify-content-center">
                 <div class="col-md-8">
-                    <p class="lead text-light opacity-75">
-                        Memberdayakan masa depan pendidikan melalui riset berbasis data dan inovasi rekayasa pembelajaran.
-                    </p>
+                    <p class="lead text-light opacity-75">Memberdayakan masa depan pendidikan melalui riset berbasis data.</p>
                 </div>
             </div>
         </div>
@@ -374,9 +457,7 @@ $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
                 <div class="col-lg-10 text-center">
                     <h2 class="display-6 section-title-blue mb-4">What is an InLET laboratory?</h2>
                     <div class="text-secondary lh-lg">
-                        <p class="mb-0">
-                            <?php echo nl2br(htmlspecialchars($profile_data['content_description'])); ?>
-                        </p>
+                        <p class="mb-0"><?php echo nl2br(htmlspecialchars($profile_data['content_description'])); ?></p>
                     </div>
                 </div>
             </div>
@@ -388,26 +469,21 @@ $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
             <div class="row justify-content-center mb-5">
                 <div class="col-lg-8 text-center">
                     <h2 class="display-6 section-title-blue mb-3">Vision</h2>
-                    <p class="lead text-secondary">
-                        <?php echo $vision_data ? htmlspecialchars($vision_data['content_description']) : "Visi belum tersedia."; ?>
-                    </p>
+                    <p class="lead text-secondary"><?php echo $vision_data ? htmlspecialchars($vision_data['content_description']) : "Visi belum tersedia."; ?></p>
                 </div>
             </div>
             <div class="row justify-content-center">
                 <div class="col-lg-8">
                     <h2 class="display-6 section-title-blue mb-4 text-center">Mission</h2>
                     <div class="d-flex flex-column gap-4">
-                        <?php if (count($missions) > 0): ?>
-                            <?php $no = 1; ?>
-                            <?php foreach ($missions as $misi): ?>
+                        <?php if (count($missions) > 0): $no = 1;
+                            foreach ($missions as $misi): ?>
                                 <div class="d-flex align-items-start gap-3">
                                     <div class="mission-badge"><?php echo $no++; ?></div>
-                                    <div class="mission-text pt-2">
-                                        <?php echo htmlspecialchars($misi['content_description']); ?>
-                                    </div>
+                                    <div class="mission-text pt-2"><?php echo htmlspecialchars($misi['content_description']); ?></div>
                                 </div>
-                            <?php endforeach; ?>
-                        <?php else: ?>
+                            <?php endforeach;
+                        else: ?>
                             <p class="text-center text-muted">Data misi belum tersedia.</p>
                         <?php endif; ?>
                     </div>
@@ -419,28 +495,40 @@ $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
     <section class="py-5 mb-5 bg-white">
         <div class="container">
             <div class="text-center mb-5">
-                <h2 class="display-6 section-title-blue fw-bold">Core Pillars</h2>
+                <h2 class="display-6 section-title-blue fw-bold">Pillars</h2>
                 <p class="text-muted">Teknologi inti yang menopang riset kami</p>
             </div>
-            <div class="row g-4 justify-content-center">
-                <?php if (count($pillars) > 0): ?>
-                    <?php foreach ($pillars as $pillar): ?>
-                        <div class="col-md-3 col-sm-6">
-                            <div class="pillar-card shadow-sm mb-3">
-                                <?php if (!empty($pillar['icon_image'])): ?>
-                                    <img src="<?php echo BASE_URL; ?>assets/images/pilar/<?php echo htmlspecialchars($pillar['icon_image']); ?>" 
-                                         alt="<?php echo htmlspecialchars($pillar['title']); ?>" 
-                                         class="img-fluid p-4">
-                                <?php else: ?>
-                                    <i class="bi bi-stars star-icon"></i>
-                                <?php endif; ?>
+            <div class="row g-4 justify-content-center" id="pillarContainer">
+                <?php if (count($pillars) > 0): foreach ($pillars as $index => $pillar): ?>
+                        <div class="col-md-6 col-lg-3 pillar-col" id="col-pillar-<?php echo $index; ?>">
+                            <div class="pillar-box" id="box-pillar-<?php echo $index; ?>" onclick="togglePillar(<?php echo $index; ?>)">
+                                <div class="pillar-body">
+                                    <h3 class="fw-bold text-primary mb-3"><?php echo htmlspecialchars($pillar['title']); ?></h3>
+                                    <div class="pillar-desc">
+                                        <?php echo htmlspecialchars($pillar['description']); ?>
+                                    </div>
+                                    <button class="btn-close-pillar" onclick="event.stopPropagation(); togglePillar(<?php echo $index; ?>)">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                </div>
+                                <div class="pillar-lid">
+                                    <div class="lid-content">
+                                        <?php if (!empty($pillar['icon_image'])): ?>
+                                            <img src="<?php echo BASE_URL; ?>uploads/pilar/<?php echo htmlspecialchars($pillar['icon_image']); ?>" alt="Icon" class="lid-icon">
+                                        <?php else: ?>
+                                            <i class="bi bi-stars" style="font-size: 5rem; color: white; margin-bottom: 20px;"></i>
+                                        <?php endif; ?>
+                                        <h4 class="lid-title"><?php echo htmlspecialchars($pillar['title']); ?></h4>
+                                        <div class="mt-2 text-white-50 small border border-white rounded-pill px-3 py-1 d-inline-block">
+                                            <i class="bi bi-arrows-expand"></i> Tap to Expand
+                                        </div>
+                                    </div>
+                                    <div class="spine-title"><?php echo htmlspecialchars($pillar['title']); ?></div>
+                                </div>
                             </div>
-                            <h5 class="text-center mt-3 fw-bold text-primary">
-                                <?php echo htmlspecialchars($pillar['title']); ?>
-                            </h5>
                         </div>
-                    <?php endforeach; ?>
-                <?php else: ?>
+                    <?php endforeach;
+                else: ?>
                     <p class="text-center text-muted">Data pilar belum tersedia.</p>
                 <?php endif; ?>
             </div>
@@ -451,9 +539,7 @@ $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
         <div class="container">
             <div class="text-center mb-5">
                 <h2 class="display-6 section-title-blue fw-bold">Organizational Structure</h2>
-                <p class="text-muted">Struktur Organisasi Laboratorium InLET</p>
             </div>
-            
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <div class="card border-0 shadow-sm p-3 text-center">
@@ -475,55 +561,91 @@ $team_members = $stmt_all_staff->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </section>
 
-    <section class="py-5 staff-section">
-    <div class="container py-4">
-        <div class="text-center mb-5">
-            <h2 class="display-6 section-title-blue fw-bold">Our Team</h2>
-            <p class="text-muted">Orang-orang hebat di balik Laboratorium InLET</p>
-        </div>
-
-        <div class="row g-4 justify-content-center">
-            <?php if (isset($team_members) && count($team_members) > 0): ?>
-                <?php foreach ($team_members as $member): ?>
-                    <div class="col-md-6 col-lg-3">
-                        <div class="staff-card">
-                            
-                            <div class="staff-img-wrapper">
-                                <?php 
-                                    // Cek apakah ada foto di database
-                                    if (!empty($member['profile_image'])) {
-                                        $img_src = BASE_URL . 'assets/images/staff/' . $member['profile_image'];
-                                    } else {
-                                        // Kalau tidak ada, pakai Avatar inisial nama
-                                        $img_src = 'https://ui-avatars.com/api/?name=' . urlencode($member['name']) . '&background=random&size=200&color=fff';
-                                    }
-                                ?>
-                                <img src="<?php echo $img_src; ?>" alt="<?php echo htmlspecialchars($member['name']); ?>">
+    <section class="py-5 bg-light">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="display-6 section-title-blue fw-bold">Our Team</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <?php if (count($team_members) > 0): foreach ($team_members as $member): ?>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="staff-card">
+                                <div class="staff-img-wrapper">
+                                    <?php $img_src = !empty($member['profile_image']) ? BASE_URL . 'uploads/staff/' . htmlspecialchars($member['profile_image']) : 'https://ui-avatars.com/api/?name=' . urlencode($member['name']) . '&background=random&size=200&color=fff'; ?>
+                                    <img src="<?php echo $img_src; ?>" alt="<?php echo htmlspecialchars($member['name']); ?>">
+                                </div>
+                                <span class="staff-role"><?php echo htmlspecialchars($member['position']); ?></span>
+                                <h5 class="staff-name"><?php echo htmlspecialchars($member['name']); ?></h5>
+                                <a href="staff_detail.php?id=<?php echo $member['id']; ?>" class="btn-staff">Show Profile</a>
                             </div>
-
-                            <span class="staff-role">
-                                <?php echo htmlspecialchars($member['position']); ?>
-                            </span>
-
-                            <h5 class="staff-name">
-                                <?php echo htmlspecialchars($member['name']); ?>
-                            </h5>
-
-                            <a href="staff_detail.php?id=<?php echo $member['id']; ?>" class="btn-staff">
-                                <i class="bi bi-plus-lg" style="font-size: 0.8rem;"></i> Show Profile
-                            </a>
                         </div>
+                    <?php endforeach;
+                else: ?>
+                    <div class="col-12 text-center">
+                        <p class="text-muted">Data anggota tim belum tersedia.</p>
                     </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <div class="col-12 text-center">
-                    <p class="text-muted">Data anggota tim belum tersedia.</p>
-                </div>
-            <?php endif; ?>
+                <?php endif; ?>
+            </div>
         </div>
-    </div>
     </section>
-    <?php include __DIR__ . '/../includes/footer.php'; ?>
 
+    <section class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="display-6 section-title-blue fw-bold">Latest News</h2>
+                <p class="text-muted">Kabar terbaru dari Laboratorium</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <?php if (count($latest_news) > 0): foreach ($latest_news as $news): ?>
+                        <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+                            <div class="news-card w-100">
+                                <?php
+                                $news_img = !empty($news['image_name']) ? BASE_URL . 'uploads/news/' . $news['image_name'] : 'https://placehold.co/600x400?text=No+Image';
+                                $date = date('F d, Y', strtotime($news['publish_date']));
+                                $excerpt = substr(strip_tags($news['content']), 0, 100) . '...';
+                                ?>
+                                <img src="<?php echo $news_img; ?>" alt="<?php echo htmlspecialchars($news['title']); ?>">
+                                <div class="news-card-body">
+                                    <span class="news-date"><i class="bi bi-calendar3 me-1"></i> <?php echo $date; ?></span>
+                                    <h5 class="news-title"><?php echo htmlspecialchars($news['title']); ?></h5>
+                                    <p class="news-excerpt"><?php echo htmlspecialchars($excerpt); ?></p>
+                                    <a href="news_detail.php?id=<?php echo $news['id']; ?>" class="btn-read-more">Read More <i class="bi bi-arrow-right ms-2"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach;
+                else: ?>
+                    <div class="col-12 text-center">
+                        <p class="text-muted">Belum ada berita terbaru.</p>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+    
+    <?php include __DIR__ . '/../includes/contactUs.php'; ?>
+    <?php include __DIR__ . '/../includes/footer.php'; ?>
+    <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function togglePillar(index) {
+            const col = document.getElementById('col-pillar-' + index);
+            const box = document.getElementById('box-pillar-' + index);
+            const isOpen = box.classList.contains('active');
+
+            if (isOpen) {
+                box.classList.remove('active');
+                setTimeout(() => {
+                    col.className = 'col-md-6 col-lg-3 pillar-col';
+                }, 300);
+            } else {
+                col.className = 'col-12 pillar-col';
+                setTimeout(() => {
+                    box.classList.add('active');
+                }, 50);
+            }
+        }
+    </script>
 </body>
+
 </html>

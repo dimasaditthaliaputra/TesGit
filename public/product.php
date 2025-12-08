@@ -232,7 +232,8 @@ $equipments = $stmt_equip->fetchAll(PDO::FETCH_ASSOC);
 
         </div>
     </section>
-
+    
+    <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
 </body>

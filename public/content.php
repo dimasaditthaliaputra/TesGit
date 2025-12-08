@@ -60,11 +60,11 @@
                 FROM equipments
                 ORDER BY manufacture_year DESC
                 LIMIT 6)";
-                
+
                 $stmt = $db->prepare($sql);
                 $stmt->execute();
                 $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                
+
                 foreach ($items as $item) {
                     // Tentukan background image
                     $bg_style = "";
@@ -76,33 +76,32 @@
                         }
                         $bg_style = "background-image: url('$img_url');";
                     }
-                    
+
                     // Link untuk product
                     $link = (!empty($item['link']) && $item['type'] === 'Product') ? $item['link'] : '#';
                     $is_clickable = (!empty($item['link']) && $item['type'] === 'Product');
-                    
+
                     echo '<div class="col-lg-4 col-md-6">';
-                    
+
                     if ($is_clickable) {
                         echo '<a href="' . $link . '" target="_blank" class="item-card ' . (!empty($item['image_name']) ? 'item-card-bg' : '') . '" style="' . $bg_style . '">';
                     } else {
                         echo '<div class="item-card ' . (!empty($item['image_name']) ? 'item-card-bg' : '') . '" style="' . $bg_style . '">';
                     }
-                    
+
                     echo '<div class="item-content">
                             <h3 class="item-title">' . htmlspecialchars($item['name']) . '</h3>
                             <p class="item-desc">' . htmlspecialchars($item['description']) . '</p>
                           </div>';
-                    
+
                     if ($is_clickable) {
                         echo '</a>';
                     } else {
                         echo '</div>';
                     }
-                    
+
                     echo '</div>';
                 }
-                
             } catch (PDOException $e) {
                 echo '<div class="col-12"><p class="text-danger">Error: ' . $e->getMessage() . '</p></div>';
             }
@@ -113,7 +112,7 @@
 
 
 <!-- Pilar Sections -->
-<section id="pillars" class="pillars-section py-5 bg-light">
+<section id="pillars" class="pillars-section py-5 bg-white">
     <div class="container">
         <div class="text-center mb-5">
             <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-lightbulb-fill"></i> &nbsp;4 Main Pillars</button>
@@ -131,10 +130,10 @@
             $counter = 0;
             foreach ($features as $feature) {
                 $flexClass = ($counter % 2 == 1) ? 'flex-row-reverse' : '';
-                
+
                 // Path gambar icon
                 $iconPath = BASE_URL . 'uploads/pilar/' . htmlspecialchars($feature['icon_image']);
-                
+
                 echo '<div class="row align-items-center mb-5 pb-3 ' . $flexClass . '">
                     <div class="col-lg-8 mb-4 mb-lg-0">
                         <div class="pillar-text-content">
@@ -157,6 +156,166 @@
     </div>
 </section>
 
+<!-- Work In Progress Section - Using foreach to fetch projects from database -->
+<section id="work-in-progress" class="wip-section py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-code-square"></i>  Ongoing Development</button>
+            <h1 style="font-size: 48px" class="fw-medium mb-2">Work in Progress</h1>
+            <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Future Innovation</h1>
+            <p class="text-muted mb-5">Proyek-proyek penelitian dan pengembangan aplikasi yang sedang berjalan di lab kami.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <?php
+            // Flag untuk mengecek apakah ada proyek yang ditampilkan
+            $has_wip_content = false;
+            
+            if (count($projects_wip) > 0) {
+                foreach ($projects_wip as $project) {
+                    
+                    // --- 1. AMBIL ARTIKEL TERKAIT ---
+                    $sql_articles = "SELECT title, year FROM publish_articles WHERE project_id = :project_id LIMIT 1";
+                    $stmt_articles = $db->prepare($sql_articles);
+                    $stmt_articles->bindParam(':project_id', $project['id']);
+                    $stmt_articles->execute();
+                    $articles = $stmt_articles->fetchAll(PDO::FETCH_ASSOC);
+
+                    // --- 2. AMBIL ANGGOTA PROYEK & KONTRIBUSI ---
+                    $sql_members = "SELECT lm.name FROM projects_member pm JOIN lab_member lm ON pm.lab_member_id = lm.id WHERE pm.project_id = :project_id LIMIT 1";
+                    $stmt_members = $db->prepare($sql_members);
+                    $stmt_members->bindParam(':project_id', $project['id']);
+                    $stmt_members->execute();
+                    $members = $stmt_members->fetchAll(PDO::FETCH_ASSOC);
+
+                    $has_articles = count($articles) > 0;
+                    $has_members = count($members) > 0;
+                    
+                    // ** KUNCI: Cek apakah proyek ini BENAR-BENAR KOSONG **
+                    if (!$has_articles && !$has_members) {
+                        continue; // Lewati proyek ini, tidak buat kartu (card)
+                    }
+
+                    // Jika proyek ada isinya, set flag true
+                    $has_wip_content = true;
+
+                    // Format tanggal
+                    $start_year = date('Y', strtotime($project['start_date']));
+                    $duration = $start_year . " - Present";
+            ?>
+                    <div class="col-lg-10">
+                        <div class="card p-4 shadow-sm wip-card" id="project-<?php echo $project['id']; ?>">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="badge bg-light text-primary fw-bold p-2"><?php echo htmlspecialchars($project['category']); ?></span>
+                                <span class="small text-muted"><?php echo $duration; ?></span>
+                            </div>
+
+                            <h2 class="wip-title"><?php echo htmlspecialchars(strtoupper($project['project_title'])); ?></h2>
+                            <p class="wip-description text-secondary"><?php echo htmlspecialchars($project['short_description']); ?></p>
+
+                            <button
+                                class="btn-explore mt-3 align-self-start"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#details-<?php echo $project['id']; ?>"
+                                aria-expanded="false"
+                                aria-controls="details-<?php echo $project['id']; ?>">
+                                Show details <span class="arrow">&rarr;</span>
+                            </button>
+
+                            <div class="collapse mt-4" id="details-<?php echo $project['id']; ?>">
+                                
+                                <?php if ($has_articles): ?>
+                                    <h6 class="fw-bold mb-3 text-primary">Published articles:</h6>
+                                    <div class="table-responsive mb-4">
+                                        <table class="table table-striped table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 50px;">No</th>
+                                                    <th>Title</th>
+                                                    <th style="width: 80px;">Year</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php
+                                                // Ambil Artikel Terkait Proyek (Full List)
+                                                $sql_articles_full = "SELECT title, year FROM publish_articles WHERE project_id = :project_id ORDER BY year DESC, id DESC";
+                                                $stmt_articles_full = $db->prepare($sql_articles_full);
+                                                $stmt_articles_full->bindParam(':project_id', $project['id']);
+                                                $stmt_articles_full->execute();
+                                                $articles_full = $stmt_articles_full->fetchAll(PDO::FETCH_ASSOC);
+
+                                                foreach ($articles_full as $i => $article) {
+                                                    echo '<tr>
+                                                            <td>' . ($i + 1) . '</td>
+                                                            <td>' . htmlspecialchars($article['title']) . '</td>
+                                                            <td>' . htmlspecialchars($article['year']) . '</td>
+                                                          </tr>';
+                                                }
+                                                ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                <?php endif; ?>
+
+                                <?php if ($has_members): ?>
+                                    <h6 class="fw-bold mb-3 <?php echo ($has_articles) ? 'mt-4' : ''; ?> text-primary">Lab Member:</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 50px;">No</th>
+                                                    <th>Name</th>
+                                                    <th>Title</th>
+                                                    <th style="width: 80px;">Year</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php
+                                                // Ambil Anggota Proyek (Full List)
+                                                $sql_members_full = "SELECT lm.name, apm.title, apm.year 
+                                                                    FROM projects_member pm
+                                                                    JOIN lab_member lm ON pm.lab_member_id = lm.id
+                                                                    LEFT JOIN article_project_member apm ON pm.project_id = apm.project_id AND pm.lab_member_id = apm.lab_member_id
+                                                                    WHERE pm.project_id = :project_id
+                                                                    ORDER BY lm.name ASC";
+                                                $stmt_members_full = $db->prepare($sql_members_full);
+                                                $stmt_members_full->bindParam(':project_id', $project['id']);
+                                                $stmt_members_full->execute();
+                                                $members_full = $stmt_members_full->fetchAll(PDO::FETCH_ASSOC);
+
+                                                foreach ($members_full as $i => $member) {
+                                                    echo '<tr>
+                                                            <td>' . ($i + 1) . '</td>
+                                                            <td>' . htmlspecialchars($member['name']) . '</td>
+                                                            <td>' . htmlspecialchars($member['title'] ?? '-') . '</td>
+                                                            <td>' . htmlspecialchars($member['year'] ?? '-') . '</td>
+                                                          </tr>';
+                                                }
+                                                ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                <?php endif; ?>
+
+                            </div>
+                        </div>
+                    </div>
+            <?php
+                } // Akhir dari foreach ($projects_wip)
+            } 
+            
+            // Tampilkan pesan jika setelah filtering tidak ada konten sama sekali
+            if (!$has_wip_content):
+            ?>
+                <div class="col-lg-10 text-center">
+                    <p class="text-muted">No projects currently listed as "Work in Progress" with available details.</p>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</section>
+
 <!-- Collaboration Section - Using foreach to fetch partners from database -->
 <section class="collaboration-section py-5 bg-white">
     <div class="container text-center">
@@ -164,7 +323,7 @@
         <h1 style="font-size: 48px" class="fw-medium mb-2">Powered by Collaboration</h1>
         <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Designed for Impact</h1>
         <p class="text-muted mb-5">Building partnerships with leading institutions worldwide</p>
-        
+
         <div class="row g-4 justify-content-center">
             <?php
             try {
@@ -174,28 +333,28 @@
                 $partners = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 foreach ($partners as $partner) {
-                    $img_src = !empty($partner['partner_logo']) 
-                        ? BASE_URL . 'uploads/partner/' . htmlspecialchars($partner['partner_logo']) 
-                        : ''; 
+                    $img_src = !empty($partner['partner_logo'])
+                        ? BASE_URL . 'uploads/partner/' . htmlspecialchars($partner['partner_logo'])
+                        : '';
 
                     $link = !empty($partner['url']) ? htmlspecialchars($partner['url']) : '#';
-                    
+
                     echo '<div class="col-6 col-md-3 d-flex">';
-                        echo '<a href="' . $link . '" target="_blank" class="collaboration-card w-100 text-decoration-none">';
-                            
-                            // 1. Tampilkan Logo (Jika ada)
-                            echo '<div class="partner-logo-wrapper mb-3">'; // Kasih jarak bawah (mb-3)
-                            if ($img_src) {
-                                echo '<img src="' . $img_src . '" alt="' . htmlspecialchars($partner['partner_name']) . '" class="img-fluid partner-logo">';
-                            } else {
-                                echo '<span class="display-6 d-block">🏫</span>';
-                            }
-                            echo '</div>';
+                    echo '<a href="' . $link . '" target="_blank" class="collaboration-card w-100 text-decoration-none">';
 
-                            // 2. Tampilkan Nama (SELALU MUNCUL)
-                            echo '<h6 class="partner-name">' . htmlspecialchars($partner['partner_name']) . '</h6>';
+                    // 1. Tampilkan Logo (Jika ada)
+                    echo '<div class="partner-logo-wrapper mb-3">'; // Kasih jarak bawah (mb-3)
+                    if ($img_src) {
+                        echo '<img src="' . $img_src . '" alt="' . htmlspecialchars($partner['partner_name']) . '" class="img-fluid partner-logo">';
+                    } else {
+                        echo '<span class="display-6 d-block">🏫</span>';
+                    }
+                    echo '</div>';
 
-                        echo '</a>';
+                    // 2. Tampilkan Nama (SELALU MUNCUL)
+                    echo '<h6 class="partner-name">' . htmlspecialchars($partner['partner_name']) . '</h6>';
+
+                    echo '</a>';
                     echo '</div>';
                 }
             } catch (PDOException $e) {
@@ -248,7 +407,7 @@
             ?>
         </div>
         <div class="text-center mt-5">
-            <a href="news.php" class="btn btn-primary btn-lg">View All News</a>
+            <a href="news.php" class="btn btn-news btn-lg">View All News</a>
         </div>
     </div>
 </section>
@@ -264,43 +423,45 @@
         </div>
 
         <div class="carousel-wrapper" id="carouselWrapper">
-            <?php 
+            <?php
             if (!empty($staffs)) {
                 foreach ($staffs as $staff) {
-                    $img_src = !empty($staff['profile_image']) 
-                        ? BASE_URL . 'uploads/staff/' . htmlspecialchars($staff['profile_image']) 
+                    $img_src = !empty($staff['profile_image'])
+                        ? BASE_URL . 'uploads/staff/' . htmlspecialchars($staff['profile_image'])
                         : 'https://ui-avatars.com/api/?name=' . urlencode($staff['name']) . '&background=random&size=200&color=fff';
-                    ?>
-                    
-                    <div class="slider-item"> 
-                        <div class="card border-0 text-center h-100 team-card mx-2">
-                            
-                            <div class="team-image-wrapper mx-auto mt-4">
+            ?>
+
+                    <div class="slider-item">
+                        <div class="card border-0 text-center h-100 team-card mx-2 d-flex flex-column">
+
+                            <div class="team-image-wrapper mx-auto mt-4 flex-shrink-0">
                                 <img src="<?php echo $img_src; ?>" alt="<?php echo htmlspecialchars($staff['name']); ?>" class="team-image">
                             </div>
 
-                            <div class="card-body">
+                            <div class="card-body d-flex flex-column h-100">
+
                                 <h5 class="card-title fw-bold mt-4 staff-name-landing">
                                     <?php echo htmlspecialchars($staff['name']); ?>
                                 </h5>
-                                
+
                                 <p class="staff-role-landing fw-bold mb-2 text-muted">
                                     <?php echo htmlspecialchars($staff['position'] ?? '-'); ?>
                                 </p>
-                                
-                                <p class="card-text small text-secondary">
+
+                                <p class="card-text small text-secondary mb-3">
                                     <?php echo htmlspecialchars(substr($staff['bio'] ?? '', 0, 100)) . '...'; ?>
                                 </p>
-                                
-                                <div class="social-links mt-3">
+
+                                <div class="social-links mt-auto w-100 pt-2">
                                     <a href="staff-detail.php?id=<?php echo $staff['id']; ?>" class="profile-btn">
                                         <i class="bi bi-plus-lg"></i> Show Profile
                                     </a>
                                 </div>
+
                             </div>
                         </div>
                     </div>
-                    <?php 
+            <?php
                 }
             } else {
                 echo '<div class="w-100 text-center"><p class="text-muted">Belum ada data staff.</p></div>';
@@ -316,122 +477,6 @@
             <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
                 <i class="bi bi-chevron-right"></i>
             </button>
-        </div>
-    </div>
-</section>
-
-<!-- Contact Section -->
-<section id="contact" class="contact-section py-5 mb-5 bg-light">
-    <div class="container">
-        <!-- Toast Notification -->
-        <div class="position-fixed top-0 end-0 p-3" style="z-index: 9999;">
-            <div id="copyToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="background: var(--primary-color);">
-                <div class="d-flex">
-                    <div class="toast-body">
-                        <i class="bi bi-check-circle me-2"></i>
-                        <span id="toastMessage">Copied to clipboard!</span>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-                </div>
-            </div>
-        </div>
-
-        <div class="row align-items-stretch">
-            <div class="col-lg-7 mb-4 mb-lg-0 d-flex flex-column">
-                <h1 class="contact-title-main">Reach Out to Us</h1>
-                <h1 class="contact-title-accent">With Any Questions</h1>
-
-                <form class="contact-form flex-grow-1 d-flex flex-column" method="POST" action="process-contact.php">
-                    <div class="mb-3">
-                        <input type="text" class="contact-input" name="name" placeholder="Full Name" required>
-                    </div>
-                    <div class="mb-3">
-                        <input type="text" class="contact-input" name="institution" placeholder="Institution/Organization" required>
-                    </div>
-                    <div class="mb-3">
-                        <input type="email" class="contact-input" name="email" placeholder="Email Address" required>
-                    </div>
-                    <div class="mb-3">
-                        <input type="tel" class="contact-input" name="phone_number" placeholder="Phone Number" required>
-                    </div>
-                    <div class="mb-3 flex-grow-1 d-flex flex-column">
-                        <textarea class="contact-textarea flex-grow-1" name="message" placeholder="Message" style="min-height: 120px;" required></textarea>
-                    </div>
-                    <button type="submit" class="contact-btn-submit mt-auto">Send Message</button>
-                </form>
-            </div>
-
-            <div class="col-lg-5 d-flex">
-                <div class="contact-info-card w-100 d-flex flex-column">
-                    <?php
-                    try {
-                        $sql = "SELECT lab_name, address_street, address_city, address_postal_code, phone_number, email_contact, operating_hours FROM institution_profile WHERE id_profile = 1";
-                        $stmt = $db->prepare($sql);
-                        $stmt->execute();
-                        $institution = $stmt->fetch(PDO::FETCH_ASSOC);
-
-                        if ($institution) {
-                            echo '<div class="mb-4 pb-3" style="border-bottom: 1px solid var(--border-color2);">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <h5 class="contact-phone mb-0" style="font-size: 20px;">' . htmlspecialchars($institution['phone_number']) . '</h5>
-                                    <button type="button" onclick="copyToClipboard(\'' . htmlspecialchars($institution['phone_number']) . '\', \'Phone number\', event)" class="btn btn-sm copy-btn" title="Copy phone number">
-                                        <i class="bi bi-files me-2"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-4">
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <a href="mailto:' . htmlspecialchars($institution['email_contact']) . '" class="contact-email" style="font-size: 16px;">' . htmlspecialchars($institution['email_contact']) . '</a>
-                                    <button type="button" onclick="copyToClipboard(\'' . htmlspecialchars($institution['email_contact']) . '\', \'Email\', event)" class="btn btn-sm copy-btn" title="Copy email">
-                                        <i class="bi bi-files me-2"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-4">
-                                <div class="contact-map-container" style="height: 180px;">
-                                    <iframe 
-                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.3872!2d112.6130!3d-7.9463!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd629e6b8e6b881%3A0x8de2d7618a7b0b8!2sPoliteknik%20Negeri%20Malang%20-%20Gedung%20Teknik%20Sipil!5e0!3m2!1sen!2sid!4v1234567890"
-                                        width="100%" 
-                                        height="180" 
-                                        style="border:0;" 
-                                        allowfullscreen="" 
-                                        loading="lazy">
-                                    </iframe>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-4">
-                                <p class="contact-address mb-2" style="font-size: 16px;">Indonesia, ' . htmlspecialchars($institution['address_postal_code']) . '</p>
-                                <p class="contact-address mb-2" style="font-size: 16px;">' . htmlspecialchars($institution['address_city']) . '</p>
-                                <p class="contact-address mb-0" style="font-size: 16px;">' . htmlspecialchars($institution['address_street']) . '</p>
-                            </div>
-                            
-                            <div class="contact-hours-wrapper mb-4 pb-4">
-                                <p class="contact-hours mb-0" style="font-size: 14px;">' . htmlspecialchars($institution['operating_hours']) . '</p>
-                            </div>
-                            
-                            <div class="contact-footer mt-auto d-flex align-items-center justify-content-between">
-                                <div>
-                                    <p class="contact-footer-text mb-2" style="font-size: 14px;">Please feel free to contact us regarding any</p>
-                                    <p class="contact-footer-text mb-0" style="font-size: 14px;">questions or proposals you\'d like to discuss</p>
-                                </div>
-                                
-                                <div class="contact-icon">
-                                    <svg width="48" height="48" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M20 36C28.8366 36 36 28.8366 36 20C36 11.1634 28.8366 4 20 4C11.1634 4 4 11.1634 4 20C4 28.8366 11.1634 36 20 36Z" fill="#E8E8E8"/>
-                                        <path d="M14.5 20.5C14.5 20.5 16.5 24 20 24C23.5 24 25.5 20.5 25.5 20.5M15.5 15H15.51M24.5 15H24.51M20 34C27.732 34 34 27.732 34 20C34 12.268 27.732 6 20 6C12.268 6 6 12.268 6 20C6 27.732 12.268 34 20 34Z" class="contact-icon-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                    </svg>
-                                </div>
-                            </div>';
-                        }
-                    } catch (PDOException $e) {
-                        echo '<div class="alert alert-danger">Error loading institution info: ' . htmlspecialchars($e->getMessage()) . '</div>';
-                    }
-                    ?>
-                </div>
-            </div>
         </div>
     </div>
 </section>
