@@ -1,26 +1,36 @@
 <?php
-/**
- * FILE: public/index.php
- * FUNGSI: Landing page homepage
- */
-
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/database.php';
 
 $page_title = 'Laboratorium InLET';
 
-// Get data untuk homepage
 $database = new Database();
 $db = $database->getConnection();
 
-// Get latest news
-$stmt = $db->query("SELECT * FROM news ORDER BY publish_date DESC LIMIT 3");
-$latest_news = $stmt->fetchAll();
+// 1. Research (Products + Equipments)
+$sql_research = "(SELECT 'Product' AS type, product_name AS name, description, image_name, product_link AS link FROM products ORDER BY release_date DESC LIMIT 6)
+                UNION ALL
+                (SELECT 'Equipment' AS type, equipment_name AS name, description, image_name, NULL AS link FROM equipments ORDER BY manufacture_year DESC LIMIT 6)";
+$stmt = $db->prepare($sql_research);
+$stmt->execute();
+$research_items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Get staff
-$stmt = $db->query("SELECT * FROM staff");
-$staff_list = $stmt->fetchAll();
+// 2. Pillars
+$stmt = $db->query("SELECT * FROM pilar ORDER BY id");
+$pillars = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+// 3. Partners
+$stmt = $db->query("SELECT * FROM partner ORDER BY id");
+$partners = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// 4. News
+$stmt = $db->query("SELECT * FROM news WHERE is_publish = TRUE ORDER BY publish_date DESC LIMIT 3");
+$news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// 5. Staff (PENTING: Kita butuh data ini untuk slider)
+$stmt = $db->query("SELECT * FROM staff ORDER BY id ASC");
+$staffs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$total_staff = count($staffs); // Hitung jumlah untuk JS
 ?>
 
 <!DOCTYPE html>
@@ -35,38 +45,17 @@ $staff_list = $stmt->fetchAll();
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 </head>
 <body>
-    <?php
-        
-        include __DIR__ . '/../includes/navbar.php';
-
-        include __DIR__ . '/content.php';
-        
-        include __DIR__ . '/../includes/footer.php';
-    ?>
-    <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="<?php echo BASE_URL; ?>assets/js/main.js"></script>
+    <?php include __DIR__ . '/../includes/navbar.php'; ?>
+    
+    <?php include __DIR__ . '/content.php'; ?>
+    
+    <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <script>
-        let currentSlide = 0;
-        const totalSlides = document.querySelectorAll('.carousel-wrapper .carousel-item').length / 3;  // Jumlah slide berdasarkan 3 item per slide
-        const carouselWrapper = document.querySelector('.carousel-wrapper');
-
-        function nextSlide() {
-            // Geser ke slide berikutnya
-            currentSlide = (currentSlide + 1) % totalSlides;
-            updateSlidePosition();
-        }
-
-        function previousSlide() {
-            // Geser ke slide sebelumnya
-            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-            updateSlidePosition();
-        }
-
-        function updateSlidePosition() {
-            const offset = -(currentSlide * 100) / 3;  // Menghitung offset berdasarkan slide saat ini
-            carouselWrapper.style.transform = `translateX(${offset}%)`;
-        }
+        const totalStaff = <?php echo $total_staff; ?>;
     </script>
+
+    <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js"></script>
 </body>
 </html>

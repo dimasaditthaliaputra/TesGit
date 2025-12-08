@@ -154,82 +154,71 @@ function copyToClipboard(text, label, event) {
     });
 }
 
-    // 1. Dapatkan elemen DOM
-    const carouselWrapper = document.getElementById('carouselWrapper');
+// main.js - Bagian Slider
+
+document.addEventListener("DOMContentLoaded", function () {
+    const wrapper = document.getElementById('carouselWrapper');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
-    
-    // Total staff didapat dari PHP.
-    // Jika tidak ada data staff, totalStaff akan 0.
-    // Kita harus menentukan berapa item yang terlihat (slides per view)
-    
-    let itemsPerSlide = 3; 
-    let currentSlide = 0;
-    
-    // Fungsi untuk menghitung item per slide berdasarkan CSS media queries (ini penting!)
-    function updateItemsPerSlide() {
-        if (window.innerWidth <= 768) {
-            itemsPerSlide = 1; // max-width: 768px (Mobile)
-        } else if (window.innerWidth <= 992) {
-            itemsPerSlide = 2; // max-width: 992px (Tablet)
-        } else {
-            itemsPerSlide = 3; // Default (Desktop)
+
+    if (wrapper && prevBtn && nextBtn) {
+
+        function getScrollAmount() {
+            const item = wrapper.querySelector('.slider-item');
+            return item ? item.offsetWidth : 0;
         }
+
+        function updateButtonState() {
+            // Toleransi jarak (buffer) agar perhitungan tidak harus presisi pixel-perfect
+            const tolerance = 10; 
+
+            // Cek tombol Prev
+            if (wrapper.scrollLeft <= tolerance) {
+                prevBtn.style.opacity = "0.5";
+                prevBtn.style.cursor = "not-allowed";
+                prevBtn.disabled = true;
+            } else {
+                prevBtn.style.opacity = "1";
+                prevBtn.style.cursor = "pointer";
+                prevBtn.disabled = false;
+            }
+
+            // Cek tombol Next
+            // Math.ceil digunakan untuk membulatkan angka desimal pada layar resolusi tinggi
+            const maxScroll = Math.ceil(wrapper.scrollWidth);
+            const currentPosition = Math.ceil(wrapper.scrollLeft + wrapper.clientWidth);
+
+            if (currentPosition >= maxScroll - tolerance) {
+                nextBtn.style.opacity = "0.5";
+                nextBtn.style.cursor = "not-allowed";
+                nextBtn.disabled = true;
+            } else {
+                nextBtn.style.opacity = "1";
+                nextBtn.style.cursor = "pointer";
+                nextBtn.disabled = false;
+            }
+        }
+
+        // --- PERBAIKAN LOGIKA KLIK ---
+        
+        nextBtn.addEventListener('click', function() {
+            const amount = getScrollAmount();
+            wrapper.scrollBy({ left: amount, behavior: 'smooth' });
+            // Cek tombol SETELAH animasi scroll selesai (tunggu 500ms)
+            setTimeout(updateButtonState, 500); 
+        });
+
+        prevBtn.addEventListener('click', function() {
+            const amount = getScrollAmount();
+            wrapper.scrollBy({ left: -amount, behavior: 'smooth' });
+            // Cek tombol SETELAH animasi scroll selesai (tunggu 500ms)
+            setTimeout(updateButtonState, 500);
+        });
+
+        wrapper.addEventListener('scroll', updateButtonState);
+        window.addEventListener('resize', updateButtonState);
+
+        // Inisialisasi awal
+        updateButtonState();
     }
-    
-    // Fungsi untuk memperbarui tampilan slider
-    function updateCarousel() {
-        updateItemsPerSlide(); // Hitung ulang setiap kali geser/resize
-        
-        // Cek jika totalStaff belum didefinisikan (error PHP)
-        if (typeof totalStaff === 'undefined' || totalStaff === 0) {
-            prevBtn.disabled = true;
-            nextBtn.disabled = true;
-            return;
-        }
-
-        // Hitung total jumlah "slide" yang dapat digeser
-        const totalSlides = Math.ceil(totalStaff / itemsPerSlide); 
-        
-        // Pastikan currentSlide tidak melebihi batas
-        if (currentSlide >= totalSlides) {
-            currentSlide = totalSlides - 1;
-        }
-        if (currentSlide < 0) {
-            currentSlide = 0;
-        }
-
-        // Hitung persentase pergeseran. Misalnya, untuk 3 item: 0%, -33.333%, -66.666%
-        // Karena CSS .carousel-item sudah 33.333% (100% / 3), kita hanya perlu menggeser sesuai index slide
-        const translateX = -currentSlide * (100 / itemsPerSlide);
-        carouselWrapper.style.transform = `translateX(${translateX}%)`;
-
-        // Update status tombol navigasi
-        prevBtn.disabled = (currentSlide === 0);
-        nextBtn.disabled = (currentSlide >= totalSlides - 1);
-    }
-    
-    // Navigasi
-    window.previousSlide = function() {
-        if (currentSlide > 0) {
-            currentSlide--;
-            updateCarousel();
-        }
-    };
-
-    window.nextSlide = function() {
-        // Cek jika totalStaff belum didefinisikan
-        if (typeof totalStaff === 'undefined' || totalStaff === 0) return;
-        
-        updateItemsPerSlide();
-        const totalSlides = Math.ceil(totalStaff / itemsPerSlide);
-
-        if (currentSlide < totalSlides - 1) {
-            currentSlide++;
-            updateCarousel();
-        }
-    };
-
-    // Panggil saat load dan resize
-    window.addEventListener('load', updateCarousel);
-    window.addEventListener('resize', updateCarousel);
+});
