@@ -21,12 +21,13 @@ class Users
 
     public function create()
     {
-        $query = "INSERT INTO " . $this->table_name . " (username, password, email, id_roles) VALUES (:username, :password, :email, :id_roles)";
+        $query = "INSERT INTO " . $this->table_name . " (username, password, email, id_roles, id_member) VALUES (:username, :password, :email, :id_roles, :id_member)";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':username', $this->username);
         $stmt->bindParam(':password', $this->password);
         $stmt->bindParam(':email', $this->email);
         $stmt->bindParam(':id_roles', $this->id_roles);
+        $stmt->bindParam(':id_member', $this->id_member);
         return $stmt->execute();
     }
 
@@ -40,12 +41,13 @@ class Users
 
     public function update()
     {
-        $query = "UPDATE " . $this->table_name . " SET username = :username, password = :password, email = :email, id_roles = :id_roles WHERE id = :id";
+        $query = "UPDATE " . $this->table_name . " SET username = :username, password = :password, email = :email, id_roles = :id_roles, id_member = :id_member WHERE id = :id";
         $stmt = $this->conn->prepare($query);
         $stmt->bindParam(':username', $this->username);
         $stmt->bindParam(':password', $this->password);
         $stmt->bindParam(':email', $this->email);
         $stmt->bindParam(':id_roles', $this->id_roles);
+        $stmt->bindParam(':id_member', $this->id_member);
         $stmt->bindParam(':id', $this->id);
         return $stmt->execute();
     }
@@ -79,7 +81,7 @@ class Users
     public function getByUsername($username)
     {
         // Query dengan JOIN untuk mengambil nama role sekalian
-        $query = "SELECT u.*, r.role_name 
+        $query = "SELECT u.*, r.role_name
                   FROM " . $this->table_name . " u
                   LEFT JOIN roles r ON u.id_roles = r.id
                   WHERE u.username = :username 
@@ -97,7 +99,8 @@ class Users
             $this->id = $row['id'];
             $this->username = $row['username'];
             $this->password = $row['password'];
-            $this->id_roles  = $row['role_id'];
+            $this->id_roles  = $row['id_roles'];
+            $this->id_member = $row['id_member'];
             $this->role_name = $row['role_name'];
             return true;
         }
@@ -126,7 +129,9 @@ class Users
             $this->id           = $row['id'];
             $this->username     = $row['username'];
             $this->password     = $row['password'];
+            $this->email        = $row['email'];
             $this->id_roles     = $row['id_roles'];
+            $this->id_member    = $row['id_member'];
             $this->role_name    = $row['role_name']; // Pastikan ini tersedia
 
             return true;

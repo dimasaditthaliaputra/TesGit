@@ -1,7 +1,6 @@
 <?php
 /**
  * FILE: controllers/UsersController.php
- * FUNCTION: Controller to handle product CRUD operations (Translated to English)
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -19,32 +18,34 @@ class UsersController {
         $this->users = new Users($this->db);
     }
 
-    // Handle Create
     public function create() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->users->username = sanitize($_POST['username']);
             $this->users->password = sanitize($_POST['password']);
             $this->users->email = sanitize($_POST['email']);
             $this->users->id_roles = sanitize($_POST['id_roles']);
+            
+            // [NEW] Handle id_member. Allow null/empty if not selected.
+            $id_member = isset($_POST['id_member']) ? sanitize($_POST['id_member']) : null;
+            $this->users->id_member = ($id_member === "") ? null : $id_member;
 
             if ($this->users->create()) {
-                setFlashMessage('success', 'Users data successfully added!');
+                setFlashMessage('success', 'User successfully added!');
             } else {
-                setFlashMessage('danger', 'Failed to add product data!');
+                setFlashMessage('danger', 'Failed to add user!');
             }
 
             redirect('admin/pages/users/index.php');
         }
     }
 
-    // Handle Update
     public function update($id) {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->users->id = $id;
 
-            // Get old data
-            if (!$this->users->readOne()) {
-                setFlashMessage('danger', 'Users data not found!');
+            // Get old data check
+            if (!$this->users->getById($id)) {
+                setFlashMessage('danger', 'User not found!');
                 redirect('admin/pages/users/index.php');
                 return;
             }
@@ -53,46 +54,47 @@ class UsersController {
             $this->users->password = sanitize($_POST['password']);
             $this->users->email = sanitize($_POST['email']);
             $this->users->id_roles = sanitize($_POST['id_roles']);
+            
+            // [NEW] Handle id_member update
+            $id_member = isset($_POST['id_member']) ? sanitize($_POST['id_member']) : null;
+            $this->users->id_member = ($id_member === "") ? null : $id_member;
 
             if ($this->users->update()) {
-                setFlashMessage('success', 'Users data successfully updated!');
+                setFlashMessage('success', 'User successfully updated!');
             } else {
-                setFlashMessage('danger', 'Failed to update product data!');
+                setFlashMessage('danger', 'Failed to update user!');
             }
 
             redirect('admin/pages/users/index.php');
         }
     }
 
-    // Handle Delete
     public function delete($id) {
         $this->users->id = $id;
         if ($this->users->delete()) {
-            setFlashMessage('success', 'Users data successfully deleted!');
+            setFlashMessage('success', 'User successfully deleted!');
         } else {
-            setFlashMessage('danger', 'Failed to delete product data!');
+            setFlashMessage('danger', 'Failed to delete user!');
         }
-
         redirect('admin/pages/users/index.php');
     }
 
-    // Get all users
     public function getAll() {
         return $this->users->readAll();
     }
 
-    // Get users by ID
     public function getById($id) {
-        $this->users->id = $id;
-        if ($this->users->readOne()) {
+        if ($this->users->getById($id)) {
             return [
                 'id' => $this->users->id,
                 'username' => $this->users->username,
                 'password' => $this->users->password,
                 'email' => $this->users->email,
-                'id_roles' => $this->users->id_roles
+                'id_roles' => $this->users->id_roles,
+                'id_member' => $this->users->id_member // [NEW] Return id_member
             ];
         }
         return null;
     }
 }
+?>
