@@ -2,17 +2,19 @@
 
 /**
  * FILE: admin/pages/news/index.php
- * FUNCTION: Page to display list of news with DataTables
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/NewsController.php';
+require_once __DIR__ . '/../../../helpers/functions.php'; 
 
 $page_title = 'News Data';
-$use_datatables = true; // Flag untuk load DataTables
+$use_datatables = true;
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <style>
     #table-news img {
@@ -93,12 +95,55 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 </div>
 
+<!-- 3. Get type dan message dari controller -->
+<?php if ($flash): ?>
+    <div id="flash-data" 
+         data-type="<?php echo $flash['type']; ?>" 
+         data-message="<?php echo $flash['message']; ?>">
+    </div>
+<?php endif; ?>
+
 <?php
 ob_start();
 ?>
 
 <script>
-    $(document).ready(function() {
+    $(document).ready(function() {        
+        // 4. Menampilkan notifikasi dari flash message
+        const flashData = $('#flash-data');
+        if (flashData.length) {
+            const type = flashData.data('type');
+            const message = flashData.data('message');
+
+            let iconType = 'info';
+            let titleText = 'Notification';
+
+            if (type === 'success') {
+                iconType = 'success';
+                titleText = 'Berhasil!';
+            } else if (type === 'danger') {
+                iconType = 'error';
+                titleText = 'Gagal!';
+            } else if (type === 'warning') {
+                iconType = 'warning';
+                titleText = 'Peringatan!';
+            }
+
+            // Buat objek audio
+
+            // var audio = new Audio("<?php echo ADMIN_URL; ?>assets/mazer/static/sound/alert.mp3");
+
+            // audio.play();
+
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: message,
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+
         $("#table-news").DataTable({
             "processing": true,
             "serverSide": false,
@@ -113,55 +158,17 @@ ob_start();
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
                 },
-                {
-                    data: "image_name",
-                    name: "image_name",
-                    orderable: false,
-                    searchable: false,
-                    className: "text-center",
-                },
-                {
-                    data: "title",
-                    name: "title",
-                    orderable: false,
-                    searchable: true,
-                    render: function(data, type, row) {
-                        return `<strong>${data}</strong>`;
+                { data: "image_name", name: "image_name", orderable: false, searchable: false, className: "text-center" },
+                { data: "title", name: "title", orderable: false, searchable: true, render: function(data) { return `<strong>${data}</strong>`; } },
+                { data: "content", name: "content", orderable: false, searchable: true },
+                { data: "publish_date", name: "publish_date", orderable: false, searchable: false },
+                { data: "is_publish", name: "is_publish", orderable: false, searchable: false, className: "text-center", 
+                    render: function(data) {
+                        return (data == 1) ? '<span class="badge bg-success">Published</span>' : '<span class="badge bg-warning text-dark">Draft</span>';
                     }
                 },
-                {
-                    data: "content",
-                    name: "content",
-                    orderable: false,
-                    searchable: true
-                },
-                {
-                    data: "publish_date",
-                    name: "publish_date",
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: "is_publish",
-                    name: "is_publish",
-                    orderable: false,
-                    searchable: false,
-                    className: "text-center",
-                    render: function(data, type, row) {
-                        if (data == 1) {
-                            return '<span class="badge bg-success">Published</span>';
-                        } else {
-                            return '<span class="badge bg-warning text-dark">Draft</span>';
-                        }
-                    }
-                },
-                {
-                    data: "created_by_name",
-                    name: "created_by_name",
-                    orderable: false,
-                    searchable: true,
-                    className: "text-center",
-                    render: function(data, type, row) {
+                { data: "created_by_name", name: "created_by_name", orderable: false, searchable: true, className: "text-center", 
+                    render: function(data) {
                         return `<span class="badge bg-info"><i class="fas fa-user"></i> ${data}</span>`;
                     }
                 },
@@ -171,18 +178,17 @@ ob_start();
                     orderable: false,
                     searchable: false,
                     className: "text-center",
+                    // 1.Ubah ke btn-delete
                     render: function(data, type, row) {
                         return `
                             <div class="btn-group" role="group">
                                 <a href="<?php echo ADMIN_URL; ?>pages/news/edit.php?id=${row.id}" 
-                                   class="btn btn-sm btn-warning" 
-                                   title="Edit">
+                                   class="btn btn-sm btn-warning" title="Edit">
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
                                 <a href="<?php echo ADMIN_URL; ?>pages/news/delete.php?id=${row.id}" 
-                                   class="btn btn-sm btn-danger" 
-                                   title="Delete"
-                                   onclick="return confirm('Are you sure you want to delete this news?')">
+                                   class="btn btn-sm btn-danger btn-delete" 
+                                   title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
@@ -191,31 +197,41 @@ ob_start();
                 }
             ],
             "language": {
-                "search": "Search:",
-                "lengthMenu": "Show _MENU_ entries",
-                "info": "Showing _START_ to _END_ of _TOTAL_ entries",
-                "infoEmpty": "Showing 0 to 0 of 0 entries",
-                "infoFiltered": "(filtered from _MAX_ total entries)",
-                "zeroRecords": "No news data available",
-                "emptyTable": "No news data available",
-                "paginate": {
-                    "first": "First",
-                    "last": "Last",
-                    "next": "Next",
-                    "previous": "Previous"
-                }
+                "search": "Search:", "lengthMenu": "Show _MENU_ entries", "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                "infoEmpty": "Showing 0 to 0 of 0 entries", "infoFiltered": "(filtered from _MAX_ total entries)",
+                "zeroRecords": "No news data available", "emptyTable": "No news data available",
+                "paginate": { "first": "First", "last": "Last", "next": "Next", "previous": "Previous" }
             }
         });
 
         $('#table-news').on('click', 'img', function() {
             var src = $(this).attr('src');
             var alt = $(this).attr('alt') || 'Image Preview';
-
             $('#previewImageTarget').attr('src', src);
             $('#imagePreviewLabel').text(alt);
-
             var myModal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
             myModal.show();
+        });
+
+        // 2. Instance event click btn-delete
+        $('#table-news').on('click', '.btn-delete', function(e) {
+            e.preventDefault();
+            var deleteUrl = $(this).attr('href');
+
+            Swal.fire({
+                title: 'Apakah anda yakin?',
+                text: "Data yang dihapus tidak dapat dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = deleteUrl;
+                }
+            });
         });
     });
 </script>
