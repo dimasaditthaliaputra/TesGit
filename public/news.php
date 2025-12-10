@@ -32,7 +32,6 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
-
     <style>
         :root {
             --primary-color: #3967F8;
@@ -194,8 +193,7 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     </p>
                                     
                                     <div class="mt-auto">
-                                        <a href="news_detail.php?id=<?php echo $news['id']; ?>" class="btn-read-more">
-                                            Read More <i class="bi bi-arrow-right ms-2"></i>
+                                        <a href="news_detail.php?id=<?php echo $news['id']; ?>" class="btn-                 Read More <i class="bi bi-arrow-right ms-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -213,5 +211,8 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js"></script>
 </body>
 </html>
