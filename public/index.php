@@ -47,8 +47,9 @@ $projects_wip = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/logo/logo.svg">
     <title><?php echo $page_title; ?></title>
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/logo/logo.svg">
+
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
@@ -61,12 +62,12 @@ $projects_wip = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     
     <?php include __DIR__ . '/../includes/footer.php'; ?>
+    
 
     <script>
         const totalStaff = <?php echo $total_staff; ?>;
     </script>
 
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="<?php echo BASE_URL; ?>assets/js/main.js"></script>
 </body>
 </html>

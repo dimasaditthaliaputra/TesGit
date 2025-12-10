@@ -13,19 +13,19 @@ $database = new Database();
 $db = $database->getConnection();
 
 // --- 1. AMBIL DATA PROFILE ---
-$query_desc = "SELECT content_title, content_description FROM about_content WHERE content_key = 'description profile' LIMIT 1";
+$query_desc = "SELECT content_title, content_description FROM about_content WHERE content_key = 'Description Profile' LIMIT 1";
 $stmt_desc = $db->prepare($query_desc);
 $stmt_desc->execute();
 $profile_data = $stmt_desc->fetch(PDO::FETCH_ASSOC) ?: ['content_title' => 'Our Profile', 'content_description' => 'Data profil belum tersedia.'];
 
 // --- 2. VISION ---
-$query_vision = "SELECT content_description FROM about_content WHERE content_key = 'vision'";
+$query_vision = "SELECT content_description FROM about_content WHERE content_key = 'Vision'";
 $stmt_vision = $db->prepare($query_vision);
 $stmt_vision->execute();
 $vision_data = $stmt_vision->fetch(PDO::FETCH_ASSOC);
 
 // --- 3. MISSION ---
-$query_mission = "SELECT content_description FROM about_content WHERE content_key = 'mission' ORDER BY id_content ASC";
+$query_mission = "SELECT content_description FROM about_content WHERE content_key = 'Mission' ORDER BY id_content ASC";
 $stmt_mission = $db->prepare($query_mission);
 $stmt_mission->execute();
 $missions = $stmt_mission->fetchAll(PDO::FETCH_ASSOC);
@@ -37,7 +37,7 @@ $stmt_pilar->execute();
 $pillars = $stmt_pilar->fetchAll(PDO::FETCH_ASSOC);
 
 // --- 5. STRUCTURE ---
-$query_struct = "SELECT content_description FROM about_content WHERE content_key = 'structure_organization'";
+$query_struct = "SELECT content_description, image_path FROM about_content WHERE content_key = 'Organization_Structure'";
 $stmt_struct = $db->prepare($query_struct);
 $stmt_struct->execute();
 $structure_data = $stmt_struct->fetch(PDO::FETCH_ASSOC);
@@ -570,16 +570,20 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                 <h2 class="display-6 section-title-blue fw-bold">Organizational Structure</h2>
             </div>
             <div class="row justify-content-center">
-                <div class="col-lg-10">
+                <div class="col-12">
                     <div class="card border-0 shadow-sm p-3 text-center">
                         <?php 
-                            // Cek apakah data ditemukan dan tidak kosong
-                            if ($structure_data && !empty($structure_data['content_description'])) {
-                                // Nama file diambil dari database (kolom content_description)
-                                $img_filename = $structure_data['content_description'];
-                                $struct_img_src = BASE_URL . 'uploads/about_content/struktur_organisasi.png' . $img_filename;
+                            // UBAH: Cek 'image_path', bukan 'content_description'
+                            if ($structure_data && !empty($structure_data['image_path'])) {
                                 
-                                echo '<img src="' . $struct_img_src . '" alt="Struktur Organisasi" class="img-fluid rounded">';
+                                // UBAH: Ambil nama file dari kolom 'image_path'
+                                $img_filename = $structure_data['image_path'];
+                                
+                                // UBAH: Tambahkan slash (/) setelah about_content
+                                $struct_img_src = BASE_URL . 'uploads/about_content/' . $img_filename;
+                                
+                                // UBAH: Tambahkan style width: 100% agar gambar besar
+                                echo '<img src="' . $struct_img_src . '" alt="Struktur Organisasi" class="img-fluid rounded" style="width: 100%; height: auto;">';
                             } else {
                                 echo '<div class="alert alert-warning">Gambar struktur organisasi belum tersedia.</div>';
                             }
@@ -656,7 +660,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
     <?php include __DIR__ . '/../includes/footer.php'; ?>
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-    <script>
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js">
         function togglePillar(index) {
             const col = document.getElementById('col-pillar-' + index);
             const box = document.getElementById('box-pillar-' + index);
