@@ -3,7 +3,7 @@
 <section id="contact" class="contact-section py-5 mb-5 bg-light">
     <div class="container">
         <!-- Toast Notification -->
-        <div class="position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+        <div class="position-fixed top-0 end-0 p-3">
             <div id="copyToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true" style="background: var(--primary-color);">
                 <div class="d-flex">
                     <div class="toast-body">

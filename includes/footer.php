@@ -1,5 +1,5 @@
 <!-- Footer -->
-<footer class="footer text-white py-5 mt-5">
+<footer class="footer bg-primary py-5 mt-5">
     <div class="container">
         <div class="row g-4 mb-4">
             <div class="col-md-3">

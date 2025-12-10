@@ -1,14 +1,24 @@
 <?php
-require_once __DIR__ . '/../../../controllers/RolesController.php';
-require_once __DIR__ . '/../../../helpers/functions.php';
-// Inisialisasi controller
-$controller = new RolesController();
-$id = $_GET['id'];
-// Cek jika ID tidak ada, redirect ke halaman index
-if ($controller->delete($id)) {
-    setFlashMessage('success', 'Role berhasil dihapus!');
+/**
+ * FILE: admin/pages/users/delete.php
+ * FUNCTION: Handle user deletion
+ */
+
+require_once __DIR__ . '/../../../includes/config.php';
+require_once __DIR__ . '/../../../controllers/UsersController.php';
+
+// Initialize Controller
+$usersController = new UsersController();
+
+// Check for ID
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+    
+    // The controller's delete method handles the actual deletion, 
+    // sets the flash message, and redirects to index.
+    $usersController->delete($id);
 } else {
-    setFlashMessage('danger', 'Gagal menghapus role!');
+    // Fallback if no ID provided
+    redirect('admin/pages/users/index.php');
 }
-// Redirect kembali ke halaman index setelah penghapusan
-redirect('admin/pages/roles/index.php');
+?>
