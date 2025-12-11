@@ -69,6 +69,22 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
+        /* HERO & GENERAL */
+        .profile-hero {
+            background: var(--primary-color) !important;
+            color: var(--text-light);
+            position: relative;
+            min-height: 70vh;
+
+            padding-top: clamp(110px, 10vw, 160px);
+            padding-bottom: clamp(40px, 6vw, 90px);
+
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: none;
+        }
+
         .section-title-blue {
             color: var(--primary-color);
             font-weight: 800;
@@ -415,11 +431,13 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
 
     <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
-            <span class="badge-hero">Profile Laboratorium</span>
-            <h1 class="display-5 fw-bold mb-3"><?php echo htmlspecialchars($profile_data['content_title']); ?></h1>
-            <p class="lead opacity-75">
-                Empowering the future of education through data-driven research.
-            </p>
+            <span class="btn btn-small1 text-light rounded-pill mb-3">Profile Laboratorium</span>
+            <h1 class="display-4 fw-bold mb-3"><?php echo htmlspecialchars($profile_data['content_title']); ?></h1>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <p class="lead text-light opacity-75">Memberdayakan masa depan pendidikan melalui riset berbasis data.</p>
+                </div>
+            </div>
         </div>
     </section>
 
