@@ -650,8 +650,9 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
     <?php include __DIR__ . '/../includes/footer.php'; ?>
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-    <script src="<?php echo BASE_URL; ?>assets/js/main.js">
-        function togglePillar(index) {
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js"></script>
+    <script>
+         function togglePillar(index) {
             const col = document.getElementById('col-pillar-' + index);
             const box = document.getElementById('box-pillar-' + index);
             const isOpen = box.classList.contains('active');
