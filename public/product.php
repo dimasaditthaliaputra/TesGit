@@ -38,43 +38,6 @@ $equipments = $stmt_equip->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        :root {
-            --primary-color: #3967F8;
-            --primary-light: #5a7ee0;
-            --primary-dark: #2d4aa8;
-            --accent-color: #ff6b35;
-            --text-primary: #1a1a1a;
-            --text-secondary: #666666;
-            --text-light: #f5f7fa;
-            --text-gradient: linear-gradient(to bottom, #ffffff 0%, #cfe0ff 55%, #6f8fff 100%);
-            --bg-light: #f5f7fa;
-            --border-color: #3967F880;
-            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        /* HEADER HERO */
-        .product-hero {
-            /* Menggunakan variable gradient */
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .badge-hero {
-            background-color: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 6px 20px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 1rem;
-            color: var(--text-light);
-        }
-
         /* CARD STYLE */
         .item-card {
             border-radius: 15px;
@@ -166,17 +129,13 @@ $equipments = $stmt_equip->fetchAll(PDO::FETCH_ASSOC);
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="product-hero text-center">
+    <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
             <span class="badge-hero">All Products & Equipments</span>
             <h1 class="display-5 fw-bold mb-3">Products & Equipments</h1>
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <p class="lead opacity-75" style="font-size: 1.1rem;">
-                        Technology innovation and excellent research facilities developed and available at InLET Laboratory.
-                    </p>
-                </div>
-            </div>
+            <p class="lead opacity-75">
+                Technology innovation and excellent research facilities developed and available at InLET Laboratory.
+            </p>
         </div>
     </section>
 

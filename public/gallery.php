@@ -46,13 +46,6 @@ function getMediaSource($item)
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        .gallery-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 5rem;
-        }
-
         .gallery-item {
             cursor: pointer;
             overflow: hidden;
@@ -99,18 +92,7 @@ function getMediaSource($item)
             font-weight: 600;
             font-size: 1rem;
         }
-        
-        .badge-hero {
-            background-color: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 1rem;
-            color: white;
-        }
-
+      
         .side-title-wrapper {
             margin-bottom: 2rem;
             border-left: 5px solid var(--primary-color);
@@ -131,7 +113,7 @@ function getMediaSource($item)
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="gallery-hero text-center">
+    <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
             <span class="badge-hero">Laboratory Documentation</span>
             <h1 class="display-5 fw-bold mb-3">Our Gallery</h1>

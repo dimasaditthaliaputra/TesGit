@@ -25,6 +25,7 @@ class AuthController
         $_SESSION['id']          = $user_data->id;
         $_SESSION['username']    = $user_data->username;
         $_SESSION['role_id']     = $user_data->id_roles;
+        $_SESSION['member_id']   = $user_data->id_member;
         $_SESSION['role']        = $user_data->role_name;
     }
 
@@ -39,14 +40,15 @@ class AuthController
                 if ($password === $this->user->password) {
 
                     $this->createSession($this->user);
+                    
 
                     $this->handleRememberMe($this->user->id, $this->user->role_name);
 
-                    setFlashMessage('success', 'Login berhasil!');
+                    setFlashMessage('success', 'Sign In success!');
 
                     $this->redirectBasedOnRole($this->user->role_name);
                 } else {
-                    setFlashMessage('danger', 'Password salah!');
+                    setFlashMessage('danger', 'Incorrect Username or Password');
                     $this->forgetRememberMe();
                 }
             } else {
@@ -145,9 +147,22 @@ class AuthController
 
     public function logout()
     {
-        $this->forgetRememberMe();
-        session_destroy();
-        header("Location: " . ADMIN_URL . "pages/auth/login.php");
-        exit;
+        switch ($_SESSION['role']) {
+            case 'admin':
+                $this->forgetRememberMe();
+                session_destroy();
+                header("Location: " . ADMIN_URL . "pages/auth/login.php");
+                exit;
+            case 'lab_member':
+                $this->forgetRememberMe();
+                session_destroy();
+                header("Location: " . MEMBER_URL . "pages/auth/login.php");
+                exit;
+            default:
+                $this->forgetRememberMe();
+                session_destroy();
+                header("Location: " . BASE_URL . "index.php");
+                exit;
+        }
     }
 }
