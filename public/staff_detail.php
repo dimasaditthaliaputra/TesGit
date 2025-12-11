@@ -110,20 +110,6 @@ $page_title = htmlspecialchars($staff['name'] ?? '') . ' - Lab InLET';
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        :root {
-            --primary-color: #3967F8;
-            --primary-light: #5a7ee0;
-            --text-light: #f5f7fa;
-            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .detail-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 4rem;
-        }
-
         .detail-avatar {
             width: 200px;
             height: 200px;
@@ -304,7 +290,7 @@ $page_title = htmlspecialchars($staff['name'] ?? '') . ' - Lab InLET';
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="detail-hero">
+    <section class="page-hero">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-4 text-center mb-4 mb-md-0">
