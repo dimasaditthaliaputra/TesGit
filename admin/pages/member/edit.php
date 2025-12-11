@@ -2,7 +2,7 @@
 
 /**
  * FILE: admin/pages/member/edit.php
- * FUNCTION: Form page to edit a member, using a dropdown for Status.
+ * FUNCTION: Form page to edit a member, using a dropdown for Status, and Project checklist.
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
@@ -26,6 +26,9 @@ if (!$member) {
     setFlashMessage('danger', 'Member data not found!');
     redirect('admin/pages/member/index.php');
 }
+
+// Ambil Project ID yang sudah terhubung dari data member
+$member_projects = $member['projects']; 
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -113,6 +116,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         </div>
 
                     </div>
+                    
+                    <?php 
+                        include __DIR__ . '/member_project_form.php'; 
+                    ?>
 
                     <div class="mb-3">
                         <label for="profile_image" class="form-label">Member Image</label>

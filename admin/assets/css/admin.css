@@ -200,6 +200,40 @@ span {
   border-bottom: 1px solid #e8e8e8; /* Opsional: Garis bawah navbar */
 }
 
+.navbar-clock-style {
+    /* Change text color to a dark primary color */
+    color: #2c3e50 !important;
+    
+    /* Make the font bold */
+    font-weight: 700;
+    
+    /* Increase the text size */
+    font-size: 1em;
+    
+    /* Add a little separation from the icon/burger button */
+    margin-left: 5px; 
+    
+    /* Add a subtle background color for emphasis */
+    background-color: #ecf0f1;
+    
+    /* Round the corners of the background */
+    border-radius: 4px;
+    
+    /* Add padding around the time */
+    padding: 2px 6px; 
+    
+    /* Ensure the clock displays as a block/inline-block to respect padding/margin */
+    display: inline-block;
+}
+
+/* Optional: Style the clock specifically for different screen sizes if needed */
+@media (max-width: 992px) {
+    .navbar-clock-style {
+        font-size: 1em; /* Smaller font on mobile */
+        padding: 1px 4px;
+    }
+}
+
 /* User Profile Dropdown Styling */
 .user-menu .user-img {
   /* Meningkatkan kontras dan memastikan alignment */

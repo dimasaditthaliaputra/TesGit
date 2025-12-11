@@ -23,9 +23,9 @@ include __DIR__ . '/../../../includes/member_header.php';
                     <tr>
                         <th class="text-left">Date</th>
                         <th class="text-center">Check In</th>
-                        <th class="text-center">Time</th>
+                        <th class="text-center">Check In Time</th>
                         <th class="text-center">Check Out</th>
-                        <th class="text-center">Time</th>
+                        <th class="text-center">Check Out Time</th>
                         <th class="text-center">Maps</th>
                     </tr>
                 </thead>
