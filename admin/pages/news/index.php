@@ -6,7 +6,7 @@
 
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/NewsController.php';
-require_once __DIR__ . '/../../../helpers/functions.php'; 
+require_once __DIR__ . '/../../../helpers/functions.php';
 
 $page_title = 'News Data';
 $use_datatables = true;
@@ -97,9 +97,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
 <!-- 3. Get type dan message dari controller -->
 <?php if ($flash): ?>
-    <div id="flash-data" 
-         data-type="<?php echo $flash['type']; ?>" 
-         data-message="<?php echo $flash['message']; ?>">
+    <div id="flash-data"
+        data-type="<?php echo $flash['type']; ?>"
+        data-message="<?php echo $flash['message']; ?>">
     </div>
 <?php endif; ?>
 
@@ -108,7 +108,9 @@ ob_start();
 ?>
 
 <script>
-    $(document).ready(function() {        
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.wav");
+
+    $(document).ready(function() {
         // 4. Menampilkan notifikasi dari flash message
         const flashData = $('#flash-data');
         if (flashData.length) {
@@ -130,11 +132,13 @@ ob_start();
             }
 
             // Buat objek audio
+            const playPromise = audio.play();
 
-            // var audio = new Audio("<?php echo ADMIN_URL; ?>assets/mazer/static/sound/alert.mp3");
-
-            // audio.play();
-
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {
+                    console.warn(`Audio blocked by browser (Type: ${type}).`, error);
+                });
+            }
             Swal.fire({
                 icon: iconType,
                 title: titleText,
@@ -158,16 +162,50 @@ ob_start();
                         return meta.row + meta.settings._iDisplayStart + 1;
                     }
                 },
-                { data: "image_name", name: "image_name", orderable: false, searchable: false, className: "text-center" },
-                { data: "title", name: "title", orderable: false, searchable: true, render: function(data) { return `<strong>${data}</strong>`; } },
-                { data: "content", name: "content", orderable: false, searchable: true },
-                { data: "publish_date", name: "publish_date", orderable: false, searchable: false },
-                { data: "is_publish", name: "is_publish", orderable: false, searchable: false, className: "text-center", 
+                {
+                    data: "image_name",
+                    name: "image_name",
+                    orderable: false,
+                    searchable: false,
+                    className: "text-center"
+                },
+                {
+                    data: "title",
+                    name: "title",
+                    orderable: false,
+                    searchable: true,
+                    render: function(data) {
+                        return `<strong>${data}</strong>`;
+                    }
+                },
+                {
+                    data: "content",
+                    name: "content",
+                    orderable: false,
+                    searchable: true
+                },
+                {
+                    data: "publish_date",
+                    name: "publish_date",
+                    orderable: false,
+                    searchable: false
+                },
+                {
+                    data: "is_publish",
+                    name: "is_publish",
+                    orderable: false,
+                    searchable: false,
+                    className: "text-center",
                     render: function(data) {
                         return (data == 1) ? '<span class="badge bg-success">Published</span>' : '<span class="badge bg-warning text-dark">Draft</span>';
                     }
                 },
-                { data: "created_by_name", name: "created_by_name", orderable: false, searchable: true, className: "text-center", 
+                {
+                    data: "created_by_name",
+                    name: "created_by_name",
+                    orderable: false,
+                    searchable: true,
+                    className: "text-center",
                     render: function(data) {
                         return `<span class="badge bg-info"><i class="fas fa-user"></i> ${data}</span>`;
                     }
@@ -197,10 +235,19 @@ ob_start();
                 }
             ],
             "language": {
-                "search": "Search:", "lengthMenu": "Show _MENU_ entries", "info": "Showing _START_ to _END_ of _TOTAL_ entries",
-                "infoEmpty": "Showing 0 to 0 of 0 entries", "infoFiltered": "(filtered from _MAX_ total entries)",
-                "zeroRecords": "No news data available", "emptyTable": "No news data available",
-                "paginate": { "first": "First", "last": "Last", "next": "Next", "previous": "Previous" }
+                "search": "Search:",
+                "lengthMenu": "Show _MENU_ entries",
+                "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                "infoEmpty": "Showing 0 to 0 of 0 entries",
+                "infoFiltered": "(filtered from _MAX_ total entries)",
+                "zeroRecords": "No news data available",
+                "emptyTable": "No news data available",
+                "paginate": {
+                    "first": "First",
+                    "last": "Last",
+                    "next": "Next",
+                    "previous": "Previous"
+                }
             }
         });
 
