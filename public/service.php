@@ -497,9 +497,9 @@ if (isset($_GET['track_code'])) {
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="service-hero text-center">
+    <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
-            <span class="badge-hero">Booking & Reservation</span>
+            <span class="btn btn-small1 text-light rounded-pill mb-3">Booking & Reservation</span>
             <h1 class="display-5 fw-bold mb-3">Laboratory Room Access</h1>
         </div>
     </section>
