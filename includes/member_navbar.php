@@ -6,9 +6,10 @@
                     <a href="#" class="burger-btn d-block d-xl-none me-2">
                         <i class="bi bi-justify fs-3"></i>
                     </a>
-                    <span class="fw-semibold fs-5 text-dark">Member Area</span>
+                    <span id="real-time-clock" class="text-secondary" style="font-weight: 500;">
+                        </span>
                 </li>
-
+               
                 <div class="d-flex gap-2 align-items-center">
                     
                     <div style="width:1px;height:28px;background:#dcdcdc;" class="d-none d-lg-block"></div>
@@ -24,13 +25,13 @@
                                         <?= htmlspecialchars($_SESSION['username'] ?? 'Mahasiswa'); ?>
                                     </h6>
                                     <p class="user-dropdown-status text-sm text-dark mb-0" style="font-weight:400;">
-                                        Anggota Lab
+                                        Lab Member
                                     </p>
                                 </div>
                             </div>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="min-width: 200px; border-radius: 10px;">
-                             <li>
+                            <li>
                                 <h6 class="dropdown-header">Halo, <?= htmlspecialchars($_SESSION['username'] ?? 'Member'); ?>!</h6>
                             </li>
                             <li><a class="dropdown-item" href="<?php echo MEMBER_URL; ?>pages/profile/index.php"><i class="bi bi-person me-2"></i> Profil Saya</a></li>
@@ -49,3 +50,39 @@
         </div>
     </div>
 </nav>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        
+        // Options untuk format tanggal: DATE MMMM YYYY
+        const dateOptions = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        
+        // Options untuk format waktu: H:i:S
+        const timeOptions = { 
+            hour: '2-digit', 
+            minute: '2-digit', 
+            second: '2-digit', 
+            hour12: false // Menggunakan format 24 jam
+        };
+
+        // Format tanggal (misal: Wednesday, December 10, 2025)
+        const formattedDate = now.toLocaleDateString('en-US', dateOptions); 
+        // Format waktu (misal: 21:36:47)
+        const formattedTime = now.toLocaleTimeString('en-US', timeOptions);
+
+        const clockElement = document.getElementById('real-time-clock');
+        if (clockElement) {
+            clockElement.textContent = `${formattedDate} ${formattedTime}`;
+        }
+    }
+
+    // Panggil fungsi segera saat dimuat dan ulangi setiap 1 detik
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>

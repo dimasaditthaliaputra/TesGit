@@ -50,7 +50,6 @@ try {
     $stmt_country->execute();
     $country_stats = $stmt_country->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
-
 }
 
 $additional_css = '
@@ -64,10 +63,10 @@ $additional_css = '
     justify-content: center;
     font-size: 1.5rem;
 }
-.stats-icon.purple { background-color: rgba(108, 92, 231, 0.12); color: #6c5ce7; }
-.stats-icon.blue { background-color: rgba(52, 152, 219, 0.12); color: #3498db; }
-.stats-icon.green { background-color: rgba(39, 174, 96, 0.12); color: #27ae60; }
-.stats-icon.red { background-color: rgba(231, 76, 60, 0.12); color: #e74c3c; }
+.stats-icon.purple { background-color: rgba(108, 92, 231, 0.32); color: #6c5ce7; }
+.stats-icon.blue { background-color: rgba(52, 152, 219, 0.32); color: #3498db; }
+.stats-icon.green { background-color: rgba(39, 174, 96, 0.32); color: #27ae60; }
+.stats-icon.red { background-color: rgba(231, 76, 60, 0.32); color: #e74c3c; }
 </style>
 ';
 
@@ -226,7 +225,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 <div class="col-12 col-lg-8">
                     <div class="card border">
                         <div class="card-header">
-                            <h4>Statistik Pengunjung Website (<?php echo date('Y'); ?>)</h4>
+                            <h4>Website Visitor Statistics (<?php echo date('Y'); ?>)</h4>
                         </div>
                         <div class="card-body">
                             <div class="row">
@@ -236,7 +235,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
                                             <i class="fas fa-eye"></i>
                                         </div>
                                         <div>
-                                            <h6 class="text-muted font-semibold">Total Pengunjung</h6>
+                                            <h6 class="text-muted font-semibold">Total Visits</h6>
                                             <h4 class="font-extrabold mb-0"><?php echo number_format($total_visits); ?></h4>
                                         </div>
                                     </div>
@@ -252,21 +251,21 @@ include __DIR__ . '/../../../includes/admin_header.php';
                 <div class="col-12 col-lg-4">
                     <div class="card border">
                         <div class="card-header">
-                            <h4>Pengunjung per Negara</h4>
+                            <h4>Visits by Country</h4>
                         </div>
                         <div class="card-body p-0">
                             <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
                                 <table class="table table-striped table-bordered mb-0">
                                     <thead>
                                         <tr>
-                                            <th class="ps-4">Negara</th>
-                                            <th class="text-end pe-4">Jml</th>
+                                            <th class="ps-4">Country</th>
+                                            <th class="text-end pe-4">Total</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <?php if (empty($country_stats)): ?>
                                             <tr>
-                                                <td colspan="2" class="text-center py-3 text-muted">Belum ada data.</td>
+                                                <td colspan="2" class="text-center py-3 text-muted">No data available.</td>
                                             </tr>
                                         <?php else: ?>
                                             <?php foreach ($country_stats as $row): ?>

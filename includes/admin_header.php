@@ -42,6 +42,7 @@ $flash = getFlashMessage();
     <link rel="stylesheet" href="<?= ADMIN_URL ?>assets/css/admin.css">
 
     <style>
+        /* CSS styles untuk font (tetap sama) */
         .note-editor .note-editable {
             font-family: 'Roboto', sans-serif;
         }
@@ -103,12 +104,12 @@ $flash = getFlashMessage();
                         </li>
 
                         <?php
-                        // Array keyword untuk Gallery Data
+                        // Array keyword untuk Articles Data
                         $articles_keywords = [
                             'publisharticles',
-                            'memberarticles',
+                            'article_member',
                         ];
-        
+                        
                         $is_articles_active = '';
                         foreach ($articles_keywords as $keyword) {
                             if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
@@ -129,13 +130,14 @@ $flash = getFlashMessage();
                                         <span>Project Articles</span>
                                     </a>
                                 </li>
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'memberarticles') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/memberarticles/index.php" class="submenu-link">
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'article_member') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/article_member/index.php" class="submenu-link">
                                         <span>Member Articles</span>
                                     </a>
                                 </li>
                             </ul>
                         </li>
+
 
                         <?php
                         // Array keyword untuk Gallery Data
@@ -143,7 +145,7 @@ $flash = getFlashMessage();
                             'video',
                             'image',
                         ];
-        
+                        
                         $is_gallery_active = '';
                         foreach ($gallery_keywords as $keyword) {
                             if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
@@ -152,7 +154,6 @@ $flash = getFlashMessage();
                             }
                         }
                         ?>
-                        
                         <li class="sidebar-item has-sub <?php echo $is_gallery_active; ?>">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi bi-collection-fill"></i>
@@ -173,11 +174,11 @@ $flash = getFlashMessage();
                         </li>
                         
                         <?php
-                        // Array keyword untuk Content Management
+                        // Array keyword untuk Content Management (TIDAK BOLEH ADA keyword artikel)
                         $content_keywords = [
                             'staff',
                             'news',
-                            'equipments', // Handle both naming conventions
+                            'equipments',
                             'products',
                             'partners',
                             'partner',
@@ -193,9 +194,16 @@ $flash = getFlashMessage();
 
                         $is_content_active = '';
                         foreach ($content_keywords as $keyword) {
+                            // Cek apakah keyword ada di URL
                             if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
-                                $is_content_active = 'active';
-                                break;
+                                // Double check: Pastikan bukan bagian dari menu Articles
+                                $is_article_page = (strpos($_SERVER['PHP_SELF'], 'publisharticles') !== false || strpos($_SERVER['PHP_SELF'], 'article_member') !== false);
+                                
+                                // Jika keyword ditemukan DAN bukan halaman Articles
+                                if (!$is_article_page) {
+                                    $is_content_active = 'active';
+                                    break;
+                                }
                             }
                         }
                         ?>
@@ -205,10 +213,40 @@ $flash = getFlashMessage();
                                 <span>Content Management</span>
                             </a>
                             <ul class="submenu">
-
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'staff') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/staff/index.php" class="submenu-link">
                                         <span>Staff</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'member') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/member/index.php" class="submenu-link">
+                                        <span>Member</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'project') !== false && strpos($_SERVER['PHP_SELF'], 'article_member') === false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/project/index.php" class="submenu-link">
+                                        <span>Project</span>
+                                    </a>
+                                </li>
+                                
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'equipments') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/equipments/index.php" class="submenu-link">
+                                        <span>Equipments</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'products') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/products/index.php" class="submenu-link">
+                                        <span>Products</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'facilities') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/facilities/index.php" class="submenu-link">
+                                        <span>Facilities</span>
+                                    </a>
+                                </li>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'room') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/room/index.php" class="submenu-link">
+                                        <span>Room</span>
                                     </a>
                                 </li>
 
@@ -217,78 +255,35 @@ $flash = getFlashMessage();
                                         <span>News</span>
                                     </a>
                                 </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'equipments') !== false || strpos($_SERVER['PHP_SELF'], 'equipments') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/equipments/index.php" class="submenu-link">
-                                        <span>Equipments</span>
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'content') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/content/index.php" class="submenu-link">
+                                        <span>Content Pages</span>
                                     </a>
                                 </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'products') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/products/index.php" class="submenu-link">
-                                        <span>Products</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'partners') !== false || strpos($_SERVER['PHP_SELF'], 'partner') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/partner/index.php" class="submenu-link">
-                                        <span>Partners</span>
-                                    </a>
-                                </li>
-
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'pilar') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/pilar/index.php" class="submenu-link">
                                         <span>Pillars</span>
                                     </a>
                                 </li>
-
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'subpilars') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/subpilars/index.php" class="submenu-link">
                                         <span>Sub Pillars</span>
                                     </a>
                                 </li>
-
+                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'partners') !== false || strpos($_SERVER['PHP_SELF'], 'partner') !== false) ? 'active' : ''; ?>">
+                                    <a href="<?php echo ADMIN_URL; ?>pages/partner/index.php" class="submenu-link">
+                                        <span>Partners</span>
+                                    </a>
+                                </li>
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'socialmedia') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/socialmedia/index.php" class="submenu-link">
                                         <span>Social Media</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'project') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/project/index.php" class="submenu-link">
-                                        <span>Project</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'member') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/member/index.php" class="submenu-link">
-                                        <span>Member</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'content') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/content/index.php" class="submenu-link">
-                                        <span>Content</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'facilities') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/facilities/index.php" class="submenu-link">
-                                        <span>Facilities</span>
-                                    </a>
-                                </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'room') !== false || strpos($_SERVER['PHP_SELF'], 'room') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/room/index.php" class="submenu-link">
-                                        <span>Room</span>
                                     </a>
                                 </li>
                             </ul>
                         </li>
 
                         
-
-                        <!-- TRANSACTIONAL DATA -->
                         <?php
                         // Array keyword untuk Transactional Data
                         $transactional_keywords = [
@@ -310,38 +305,35 @@ $flash = getFlashMessage();
                                 <span>Transactional Data</span>
                             </a>
                             <ul class="submenu">
-
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'contact') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/contact/index.php" class="submenu-link">
                                         <span>Guest Book</span>
                                     </a>
                                 </li>
-
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/booking/index.php" class="submenu-link">
                                         <span>Booking</span>
                                     </a>
                                 </li>
-
-                                <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'booking') !== false) ? 'active' : ''; ?>">
-                                    <a href="<?php echo ADMIN_URL; ?>pages/booking/status.php" class="submenu-link">
-                                        <span>Status Status</span>
-                                    </a>
-                                </li>
-
                             </ul>
                         </li>
 
                         <li class="sidebar-title">Configuration</li>
 
-                        <li class="sidebar-item <?php echo (basename($_SERVER['PHP_SELF']) == 'institution') ? 'active' : ''; ?>">
+                        <li class="sidebar-item <?php echo (basename(dirname($_SERVER['PHP_SELF'])) == 'institution') ? 'active' : ''; ?>">
                             <a href="<?php echo ADMIN_URL; ?>pages/institution/index.php" class="sidebar-link">
                                 <i class="bi bi-sliders2-vertical"></i>
                                 <span>Site Settings</span>
                             </a>
                         </li>
 
-                        <!-- USER MANAGEMENT -->
+                        <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'attendance_settings') !== false) ? 'active' : ''; ?>">
+                            <a href="<?php echo ADMIN_URL; ?>pages/attendance_settings/index.php" class="sidebar-link">
+                                <i class="bi bi-clock-history"></i>
+                                <span>Attendance Times</span>
+                            </a>
+                        </li>
+
                         <?php
                         // Array keyword untuk User Management
                         $user_keywords = [
@@ -357,22 +349,17 @@ $flash = getFlashMessage();
                             }
                         }
                         ?>
-
-                        
-
                         <li class="sidebar-item has-sub <?php echo $is_user_active; ?>">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi bi-gear"></i>
                                 <span>User Management</span>
                             </a>
                             <ul class="submenu">
-
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'roles') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/roles/index.php" class="submenu-link">
                                         <span>Roles</span>
                                     </a>
                                 </li>
-
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'users') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/users/index.php" class="submenu-link">
                                         <span>Users</span>
@@ -389,6 +376,7 @@ $flash = getFlashMessage();
                                 <span>View Website</span>
                             </a>
                         </li>
+                        
                         <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'logout') !== false) ? 'active' : ''; ?>">
                             <a href="<?php echo ADMIN_URL; ?>pages/auth/logout.php" class="sidebar-link" onclick="return confirm('Yakin ingin logout?')">
                                 <i class="bi bi-box-arrow-right"></i>
@@ -400,7 +388,6 @@ $flash = getFlashMessage();
             </div>
         </div>
 
-        <!-- Main Content -->
         <div id="main">
             <?php include __DIR__ . '/admin_navbar.php'; ?>
             <div class="page-content">

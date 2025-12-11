@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: admin/pages/galery/getAll.php
- * FUNCTION: Get all gallery data for DataTables
+ * FILE: admin/pages/roles/getAll.php
+ * FUNCTION: Get all roles data for DataTables
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
@@ -9,13 +9,15 @@ require_once __DIR__ . '/../../../controllers/RoleController.php';
 
 $controller = new RoleController();
 
-$data = $controller->getAll();
+// readAll() di model Roles mengembalikan PDOStatement
+$stmt = $controller->getAll();
+$data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $rolesList = [];
-foreach ($data as $roles) {
+foreach ($data as $role) {
     $rolesList[] = [
-        'id' => $roles['id'],
-        'role_name' => $roles['role_name']
+        'id' => $role['id'],
+        'role_name' => $role['role_name']
     ];
 }
 
