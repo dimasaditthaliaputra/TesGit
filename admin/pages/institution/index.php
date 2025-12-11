@@ -28,8 +28,8 @@ if (!empty($institution_list)) {
 // 2. Handle POST Request (Update)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Call the update() method with the discovered ID
-    $controller->update($id_profile_to_edit); 
-    
+    $controller->update($id_profile_to_edit);
+
     // The controller should handle the redirect after the update.
     // We add an exit here just in case the controller doesn't redirect.
     exit;
@@ -50,6 +50,7 @@ ob_start();
         margin-bottom: 10px;
         overflow: hidden;
     }
+
     .logo-preview-container img {
         max-width: 100%;
         max-height: 100%;
@@ -87,9 +88,9 @@ include __DIR__ . '/../../../includes/admin_header.php';
             </div>
             <div class="card-body">
                 <form action="" method="POST" enctype="multipart/form-data">
-                    
+
                     <input type="hidden" name="id_profile" value="<?= htmlspecialchars($institution_data['id_profile']) ?>">
-                    
+
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
@@ -181,7 +182,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
                     <div class="mb-3">
                         <label for="logo_image_path" class="form-label">Laboratory Logo</label>
-                        
+
                         <div class="logo-preview-container">
                             <?php if (!empty($institution_data['logo_image_path']) && file_exists(UPLOAD_DIR . 'institution/' . $institution_data['logo_image_path'])): ?>
                                 <img src="<?= UPLOAD_URL . 'institution/' . htmlspecialchars($institution_data['logo_image_path']) ?>" alt="Current Logo" id="current_logo_preview">
@@ -213,8 +214,48 @@ include __DIR__ . '/../../../includes/admin_header.php';
 ob_start();
 ?>
 <script>
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.mp3");
+
+    $(document).ready(function() {
+        const flashData = $('#flash-data');
+        if (flashData.length) {
+            const type = flashData.data('type');
+            const message = flashData.data('message');
+
+            let iconType = 'info';
+            let titleText = 'Notification';
+
+            if (type === 'success') {
+                iconType = 'success';
+                titleText = 'Success!';
+            } else if (type === 'danger') {
+                iconType = 'error';
+                titleText = 'Gagal!';
+            } else if (type === 'warning') {
+                iconType = 'warning';
+                titleText = 'Peringatan!';
+            }
+
+            // Buat objek audio
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {
+                    console.warn(`Audio blocked by browser (Type: ${type}).`, error);
+                });
+            }
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: message,
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+    });
+
     // Constants for 500 KB limit (512,000 bytes)
-    const MAX_FILE_SIZE = 512000; 
+    const MAX_FILE_SIZE = 512000;
 
     // Function for file validation and logo preview
     document.getElementById("logo_image_path").addEventListener("change", function(e) {
@@ -224,9 +265,9 @@ ob_start();
 
         if (file) {
             // 1. File Size Validation (500 KB)
-            if (file.size > MAX_FILE_SIZE) { 
+            if (file.size > MAX_FILE_SIZE) {
                 alert("File size too large! Maximum 500 KB");
-                e.target.value = ""; 
+                e.target.value = "";
                 return;
             }
             // 2. Allowed File Types
@@ -241,12 +282,12 @@ ob_start();
             const reader = new FileReader();
             reader.onload = function(e) {
                 const container = document.querySelector('.logo-preview-container');
-                
+
                 if (placeholder && placeholder.parentNode === container) {
                     // If placeholder is visible, remove it
                     container.removeChild(placeholder);
                 }
-                
+
                 let img = previewImg;
                 if (!img) {
                     // If image element doesn't exist, create it
@@ -255,11 +296,11 @@ ob_start();
                     img.alt = 'New Logo';
                     container.appendChild(img);
                 }
-                
+
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
-            
+
         } else {
             // If input is cleared and there was a file before, reset preview or show old logo
             // If there's an existing logo path, the current preview remains the old logo.

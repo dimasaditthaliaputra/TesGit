@@ -108,7 +108,7 @@ class AbsenceController {
                 $image_base64 = base64_decode($img_parts[1]);
                 
                 $filename = $member_id . '_' . $type . '_' . time() . '.png';
-                $path = UPLOAD_DIR . $this->upload_dir . '/' . $filename; // Ensure UPLOAD_DIR is defined in config
+                $path = UPLOAD_DIR . $this->upload_dir . '/' .  $filename; // Ensure UPLOAD_DIR is defined in config
 
                 // Ensure dir exists
                 if (!is_dir(UPLOAD_DIR . $this->upload_dir)) {
