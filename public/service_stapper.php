@@ -119,12 +119,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
     
     <style>
-        :root {
-            --primary-color: #007bff;
-            --primary-dark: #0056b3;
-            --step-inactive: #e9ecef;
-        }
-
         body {
             background-color: #f0f2f5;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -450,24 +444,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (t === 3 && !document.getElementById('inpActivity').value) return alert("Complete the time!");
 
             if (t === 4) {
+                // 1. Data Room, Name, Time (Biarkan standar)
                 let sel = document.getElementById('inpRoom');
                 document.getElementById('sumRoom').innerText = sel.options[sel.selectedIndex].text;
                 document.getElementById('sumName').innerText = document.getElementById('inpName').value;
+                
                 let s = document.getElementById('inpStart').value.replace('T', ' ');
                 let e = document.getElementById('inpEnd').value.replace('T', ' ');
-                // Translated: ' s/d ' -> ' to '
                 document.getElementById('sumTime').innerText = s + ' to ' + e.substring(11);
 
-                // Cek Alat Checked
+                // 2. Data ALAT (Perbaikan Logic)
                 let checkedBoxes = document.querySelectorAll('.tool-checkbox:checked');
                 let toolNames = [];
                 checkedBoxes.forEach(function(cb) {
-                    // Ambil teks nama alat dari elemen saudara (sibling)
                     let name = cb.closest('.tool-item').querySelector('span.fw-bold').innerText;
                     toolNames.push(name);
                 });
-                // Translated: Tidak ada -> None
-                document.getElementById('sumTools').innerText = toolNames.length > 0 ? toolNames.join(', ') : "None";
+
+                let resultTools = document.getElementById('sumTools');
+
+                if (toolNames.length > 0) {
+                    // PENTING: Gunakan <br> untuk Enter, dan innerHTML supaya terbaca
+                    resultTools.innerHTML = toolNames.join('<br>'); 
+                } else {
+                    resultTools.innerHTML = "None";
+                }
             }
             showStep(t);
         }

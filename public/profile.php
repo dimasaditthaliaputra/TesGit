@@ -69,32 +69,6 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        :root {
-            --primary-color: #3967F8;
-            --primary-light: #5a7ee0;
-            --text-light: #f5f7fa;
-            --bg-light: #f5f7fa;
-        }
-
-        /* HERO & GENERAL */
-        .profile-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 5rem;
-        }
-
-        .badge-profile {
-            background-color: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 1rem;
-            color: var(--text-light);
-        }
-
         .section-title-blue {
             color: var(--primary-color);
             font-weight: 800;
@@ -439,15 +413,13 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="profile-hero text-center">
+    <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
-            <span class="badge-profile">Profile Laboratorium</span>
-            <h1 class="display-4 fw-bold mb-3"><?php echo htmlspecialchars($profile_data['content_title']); ?></h1>
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <p class="lead text-light opacity-75">Empowering the future of education through data-driven research.</p>
-                </div>
-            </div>
+            <span class="badge-hero">Profile Laboratorium</span>
+            <h1 class="display-5 fw-bold mb-3"><?php echo htmlspecialchars($profile_data['content_title']); ?></h1>
+            <p class="lead opacity-75">
+                Empowering the future of education through data-driven research.
+            </p>
         </div>
     </section>
 
@@ -491,7 +463,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
     </section>
-    
+
     <section class="py-5 bg-white">
         <div class="container py-4">
             <div class="text-center mb-5">
@@ -501,17 +473,17 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <div class="card border-0 shadow-lg p-4 text-center">
-                        <?php 
-                            // Nama file gambar road map
-                            $roadmap_img_filename = 'research-roadmap.png'; // Asumsi nama file
-                            $roadmap_img_src = BASE_URL . 'uploads/about_content/' . $roadmap_img_filename;
+                        <?php
+                        // Nama file gambar road map
+                        $roadmap_img_filename = 'research-roadmap.png'; // Asumsi nama file
+                        $roadmap_img_src = BASE_URL . 'uploads/about_content/' . $roadmap_img_filename;
                         ?>
-                        
-                        <img src="<?php echo $roadmap_img_src; ?>" 
-                             alt="Research Road Map" 
-                             class="img-fluid rounded" 
-                             style="max-height: 600px; object-fit: contain;">
-                             
+
+                        <img src="<?php echo $roadmap_img_src; ?>"
+                            alt="Research Road Map"
+                            class="img-fluid rounded"
+                            style="max-height: 600px; object-fit: contain;">
+
                         <p class="mt-4 text-secondary text-start">
                             We are aiming to build a complete Support system based on the learning behavior of the students. Start from the Learning application, Learning analytics, Multi Modal Learning Analytics, AI in Education, Adaptive Support System, Gamification, and Management Learning Monitoring System.
                         </p>
@@ -572,21 +544,21 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
             <div class="row justify-content-center">
                 <div class="col-12">
                     <div class="card border-0 shadow-sm p-3 text-center">
-                        <?php 
-                            // UBAH: Cek 'image_path', bukan 'content_description'
-                            if ($structure_data && !empty($structure_data['image_path'])) {
-                                
-                                // UBAH: Ambil nama file dari kolom 'image_path'
-                                $img_filename = $structure_data['image_path'];
-                                
-                                // UBAH: Tambahkan slash (/) setelah about_content
-                                $struct_img_src = BASE_URL . 'uploads/about_content/' . $img_filename;
-                                
-                                // UBAH: Tambahkan style width: 100% agar gambar besar
-                                echo '<img src="' . $struct_img_src . '" alt="Struktur Organisasi" class="img-fluid rounded" style="width: 100%; height: auto;">';
-                            } else {
-                                echo '<div class="alert alert-warning">Gambar struktur organisasi belum tersedia.</div>';
-                            }
+                        <?php
+                        // UBAH: Cek 'image_path', bukan 'content_description'
+                        if ($structure_data && !empty($structure_data['image_path'])) {
+
+                            // UBAH: Ambil nama file dari kolom 'image_path'
+                            $img_filename = $structure_data['image_path'];
+
+                            // UBAH: Tambahkan slash (/) setelah about_content
+                            $struct_img_src = BASE_URL . 'uploads/about_content/' . $img_filename;
+
+                            // UBAH: Tambahkan style width: 100% agar gambar besar
+                            echo '<img src="' . $struct_img_src . '" alt="Struktur Organisasi" class="img-fluid rounded" style="width: 100%; height: auto;">';
+                        } else {
+                            echo '<div class="alert alert-warning">Gambar struktur organisasi belum tersedia.</div>';
+                        }
                         ?>
                     </div>
                 </div>
@@ -655,7 +627,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
     </section>
-    
+
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>

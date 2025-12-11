@@ -8,7 +8,7 @@ require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/AuthController.php';
 
 if (isset($_SESSION['is_loggedin']) && $_SESSION['is_loggedin'] === true) {
-    if ($_SESSION['role'] === 'admin') {
+    if ($_SESSION['role'] === 'lab_member') {
         header("Location: ../dashboard/dashboard.php");
     } else {
         header("Location: ../../../index.php");
@@ -50,6 +50,7 @@ $flash = getFlashMessage();
             height: 100vh;
             background-color: var(--primary-color);
             position: relative;
+            font-family: 'Poppins', sans-serif; /* Pastikan font terapply */
         }
 
         .container {
@@ -109,7 +110,8 @@ $flash = getFlashMessage();
         }
 
         form {
-            height: 520px;
+            height: auto; /* Ubah ke auto agar form fleksibel jika ada error panjang */
+            min-height: 520px;
             width: 30rem;
             background: linear-gradient(rgba(0, 70, 255, 0.7) 30%,
                     rgba(255, 255, 255, 0.2));
@@ -144,7 +146,7 @@ $flash = getFlashMessage();
             font-weight: 500;
         }
 
-        input {
+        input[type="text"], input[type="password"] {
             display: block;
             width: 100%;
             background-color: rgba(255, 255, 255, 0.09);
@@ -159,6 +161,41 @@ $flash = getFlashMessage();
         ::placeholder {
             color: #e5e5e5;
         }
+
+        /* --- STYLING FLASH MESSAGE BARU --- */
+        .alert {
+            padding: 12px 20px;
+            border-radius: 16px;
+            margin-top: 20px; /* Memberi jarak dari input password */
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .alert-danger {
+            background: rgba(237, 4, 4, 0.15); /* Merah semi-transparan */
+            border: 1px solid rgba(237, 4, 4, 0.3);
+            color: #ffe0e0;
+        }
+        
+        /* Jika nanti ada pesan sukses */
+        .alert-success {
+            background: rgba(0, 255, 128, 0.15);
+            border: 1px solid rgba(0, 255, 128, 0.3);
+            color: #e0fff0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hapus class text-danger lama jika tidak dipakai lagi */
+        .text-danger { color: #ed0404ff; } 
 
         .remember-me-container {
             display: flex;
@@ -177,12 +214,14 @@ $flash = getFlashMessage();
             border: none;
             border-radius: 12px;
             padding: 0;
+            cursor: pointer;
         }
 
         .remember-me-label {
             margin-top: 0;
             font-size: 14px;
             font-weight: 500;
+            cursor: pointer;
         }
 
         button {
@@ -212,7 +251,6 @@ $flash = getFlashMessage();
             transform: translateY(-1px);
             box-shadow:
                 0 8px 20px rgba(0, 0, 0, 0.25),
-                /* Opsional: Bayangan sedikit lebih kuat */
                 inset 0 2px 6px rgba(255, 255, 255, 0.25),
                 inset 0 -3px 8px rgba(0, 0, 0, 0.18) !important;
         }
@@ -228,13 +266,6 @@ $flash = getFlashMessage();
         <img src="<?php echo BASE_URL; ?>assets/logo/logo.svg" alt="Logo">
     </div>
 
-    <?php if ($flash): ?>
-        <div class="alert alert-<?= $flash['type'] ?> alert-dismissible fade show" role="alert">
-            <?= $flash['message'] ?>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    <?php endif; ?>
-
     <div class="container">
         <form method="POST">
             <h3>Sign In Here</h3>
@@ -244,6 +275,18 @@ $flash = getFlashMessage();
 
             <label for="password">Password</label>
             <input type="password" placeholder="Password" name="password" id="password">
+
+            <?php if ($flash): ?>
+                <?php 
+                    $type = $flash['type'] ?? 'info';
+                    $alertClass = ($type === 'danger') ? 'alert-danger' : 'alert-success';
+                    $icon = ($type === 'danger') ? 'fa-exclamation-triangle' : 'fa-check-circle';
+                ?>
+                <div class="alert <?= $alertClass ?>">
+                    <i class="fas <?= $icon ?>"></i>
+                    <span><?= $flash['message'] ?></span>
+                </div>
+            <?php endif; ?>
 
             <div class="remember-me-container">
                 <input type="checkbox" name="remember_me" id="remember_me" value="1">

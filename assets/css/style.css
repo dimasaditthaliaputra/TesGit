@@ -378,7 +378,7 @@ body {
 
 /* Hero Page page default*/
 .page-hero {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    background: var(--primary-color);
             color: var(--text-light);
             padding-top: 8rem;
             padding-bottom: 5rem;

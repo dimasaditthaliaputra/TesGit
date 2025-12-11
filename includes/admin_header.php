@@ -403,11 +403,4 @@ $flash = getFlashMessage();
         <!-- Main Content -->
         <div id="main">
             <?php include __DIR__ . '/admin_navbar.php'; ?>
-            <?php if ($flash): ?>
-                <div class="alert alert-<?php echo $flash['type']; ?> alert-dismissible fade show m-4" role="alert">
-                    <?php echo $flash['message']; ?>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            <?php endif; ?>
-
             <div class="page-content">
