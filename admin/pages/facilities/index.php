@@ -97,7 +97,46 @@ ob_start();
 ?>
 
 <script>
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.mp3");
+
     $(document).ready(function() {
+        // 4. Menampilkan notifikasi dari flash message
+        const flashData = $('#flash-data');
+        if (flashData.length) {
+            const type = flashData.data('type');
+            const message = flashData.data('message');
+
+            let iconType = 'info';
+            let titleText = 'Notification';
+
+            if (type === 'success') {
+                iconType = 'success';
+                titleText = 'Success!';
+            } else if (type === 'danger') {
+                iconType = 'error';
+                titleText = 'Gagal!';
+            } else if (type === 'warning') {
+                iconType = 'warning';
+                titleText = 'Peringatan!';
+            }
+
+            // Buat objek audio
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {
+                    console.warn(`Audio blocked by browser (Type: ${type}).`, error);
+                });
+            }
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: message,
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+
         $("#table-facility").DataTable({
             "processing": true,
             "serverSide": false,
@@ -152,9 +191,8 @@ ob_start();
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
                                 <a href="<?php echo ADMIN_URL; ?>pages/facilities/delete.php?id=${row.id_facility}" 
-                                   class="btn btn-sm btn-danger" 
-                                   title="Delete"
-                                   onclick="return confirm('Are you sure you want to delete this facility?')">
+                                   class="btn btn-sm btn-danger btn-delete" 
+                                   title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
@@ -189,6 +227,26 @@ ob_start();
 
         var myModal = new bootstrap.Modal(document.getElementById('imagePreviewModal'));
         myModal.show();
+    });
+
+    $('#table-facility').on('click', '.btn-delete', function(e) {
+        e.preventDefault();
+        var deleteUrl = $(this).attr('href');
+
+        Swal.fire({
+            title: 'Apakah anda yakin?',
+            text: "Data yang dihapus tidak dapat dikembalikan!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Ya, Hapus!',
+            cancelButtonText: 'Batal'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = deleteUrl;
+            }
+        });
     });
 </script>
 

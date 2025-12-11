@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/article_member/index.php
  * FUNCTION: Page to display list of Article Project Members with DataTables
@@ -69,7 +70,46 @@ ob_start();
 ?>
 
 <script>
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.mp3");
+
     $(document).ready(function() {
+        // 4. Menampilkan notifikasi dari flash message
+        const flashData = $('#flash-data');
+        if (flashData.length) {
+            const type = flashData.data('type');
+            const message = flashData.data('message');
+
+            let iconType = 'info';
+            let titleText = 'Notification';
+
+            if (type === 'success') {
+                iconType = 'success';
+                titleText = 'Success!';
+            } else if (type === 'danger') {
+                iconType = 'error';
+                titleText = 'Gagal!';
+            } else if (type === 'warning') {
+                iconType = 'warning';
+                titleText = 'Peringatan!';
+            }
+
+            // Buat objek audio
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {
+                    console.warn(`Audio blocked by browser (Type: ${type}).`, error);
+                });
+            }
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: message,
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+
         $("#table-article-member").DataTable({
             "processing": true,
             "serverSide": false,
@@ -143,6 +183,26 @@ ob_start();
                     "previous": "Previous"
                 }
             }
+        });
+
+        $('#table-article-member').on('click', '.btn-delete', function(e) {
+            e.preventDefault();
+            var deleteUrl = $(this).attr('href');
+
+            Swal.fire({
+                title: 'Apakah anda yakin?',
+                text: "Data yang dihapus tidak dapat dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = deleteUrl;
+                }
+            });
         });
     });
 </script>
