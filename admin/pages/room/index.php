@@ -93,7 +93,45 @@ ob_start();
 ?>
 
 <script>
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.mp3");
+
     $(document).ready(function() {
+        // 4. Menampilkan notifikasi dari flash message
+        const flashData = $('#flash-data');
+        if (flashData.length) {
+            const type = flashData.data('type');
+            const message = flashData.data('message');
+
+            let iconType = 'info';
+            let titleText = 'Notification';
+
+            if (type === 'success') {
+                iconType = 'success';
+                titleText = 'Success!';
+            } else if (type === 'danger') {
+                iconType = 'error';
+                titleText = 'Gagal!';
+            } else if (type === 'warning') {
+                iconType = 'warning';
+                titleText = 'Peringatan!';
+            }
+
+            // Buat objek audio
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {
+                    console.warn(`Audio blocked by browser (Type: ${type}).`, error);
+                });
+            }
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: message,
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
         $("#table-room").DataTable({
             "processing": true,
             "serverSide": false,

@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: controllers/MemberController.php
- * PURPOSE: Controller for handling member CRUD operations
+ * PURPOSE: Controller for handling member CRUD operations and project relations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -28,6 +28,13 @@ class MemberController {
             $this->member->phone = sanitize($_POST['phone']);
             $this->member->join_date = sanitize($_POST['join_date']);
             $this->member->status = sanitize($_POST['status']);
+            
+            // Ambil data proyek (pastikan projects adalah array)
+            $project_ids = isset($_POST['projects']) && is_array($_POST['projects']) ? $_POST['projects'] : []; 
+            
+            // --- PERBAIKAN UTAMA: Filter elemen kosong dari hidden input ---
+            $project_ids = array_filter($project_ids, fn($id) => !empty($id));
+
 
             // Handle file upload
             if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === 0) {
@@ -45,7 +52,17 @@ class MemberController {
             }
 
             if ($this->member->create()) {
-                setFlashMessage('success', 'Member data successfully added!');
+                // Member ID sudah terisi di $this->member->id setelah create()
+                
+                // Simpan Relasi Proyek
+                $save_projects = $this->member->saveMemberProjects($project_ids);
+
+                if ($save_projects) {
+                    setFlashMessage('success', 'Member data successfully added!');
+                } else {
+                    // Jika relasi gagal, berikan pesan warning
+                    setFlashMessage('warning', 'Member data added, but failed to save project relations! Please check logs.');
+                }
             } else {
                 setFlashMessage('danger', 'Failed to add member data!');
             }
@@ -73,6 +90,12 @@ class MemberController {
             $this->member->phone = sanitize($_POST['phone']);
             $this->member->join_date = sanitize($_POST['join_date']);
             $this->member->status = sanitize($_POST['status']);
+            
+            // Ambil data proyek
+            $project_ids = isset($_POST['projects']) && is_array($_POST['projects']) ? $_POST['projects'] : [];
+            // --- PERBAIKAN UTAMA: Filter elemen kosong dari hidden input ---
+            $project_ids = array_filter($project_ids, fn($id) => !empty($id));
+
 
             // Handle file upload
             if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === 0) {
@@ -95,7 +118,14 @@ class MemberController {
             }
 
             if ($this->member->update()) {
-                setFlashMessage('success', 'Member data successfully updated!');
+                // Simpan Relasi Proyek (menghapus yang lama, menyimpan yang baru)
+                $save_projects = $this->member->saveMemberProjects($project_ids);
+
+                if ($save_projects) {
+                    setFlashMessage('success', 'Member data successfully updated!');
+                } else {
+                    setFlashMessage('warning', 'Member data updated, but failed to update project relations!');
+                }
             } else {
                 setFlashMessage('danger', 'Failed to update member data!');
             }
@@ -104,7 +134,7 @@ class MemberController {
         }
     }
 
-    // Handle Delete
+    // Handle Delete (Memanggil Model Delete yang sudah menghapus relasi)
     public function delete($id) {
         $this->member->id = (int)$id; 
         
@@ -134,21 +164,28 @@ class MemberController {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Get member by ID
+    // Get member by ID (Update untuk memasukkan Project data)
     public function getById($id) {
-        $this->member->id = $id;
+        $this->member->id = (int)$id; // Pastikan ID di-cast
         if ($this->member->readOne()) {
-            return [
+            $member_data = [
                 'id' => $this->member->id,
                 'name' => $this->member->name,
                 'email' => $this->member->email,
                 'phone' => $this->member->phone,
                 'profile_image' => $this->member->profile_image,
                 'join_date' => $this->member->join_date,
-                'status' => $this->member->status
+                'status' => $this->member->status,
+                'projects' => $this->member->getMemberProjectIds() // Ambil array ID proyek yang sudah terhubung
             ];
+            return $member_data;
         }
         return null;
+    }
+
+    // Helper: Get all projects (Untuk mengisi checklist di form)
+    public function getAllProjects() {
+        return $this->member->getAllProjects();
     }
 }
 ?>

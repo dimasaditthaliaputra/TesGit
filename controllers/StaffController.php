@@ -132,7 +132,7 @@ class StaffController
 
             if ($this->staff->create($pilars_jsonb, $socials_jsonb, $certs_jsonb, $edus_jsonb, $courses_jsonb, $pubs_jsonb)) {
                 $staff_id = $this->staff->id;
-                setFlashMessage('success', "Data staff dan semua detailnya berhasil ditambahkan! (ID: {$staff_id})");
+                setFlashMessage('success', "Data staff dan semua detailnya berhasil ditambahkan!");
             } else {
                 setFlashMessage('danger', 'Gagal menambahkan data staff dan detailnya!');
             }

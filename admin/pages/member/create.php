@@ -2,7 +2,7 @@
 
 /**
  * FILE: admin/pages/member/create.php
- * FUNCTION: Form page to add a new member, using a dropdown for Status.
+ * FUNCTION: Form page to add a new member, using a dropdown for Status, and Project checklist.
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
@@ -15,6 +15,9 @@ $controller = new MemberController();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $controller->create();
 }
+
+// Data Projects untuk form (kosong untuk create)
+$member_projects = [];
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -98,6 +101,10 @@ include __DIR__ . '/../../../includes/admin_header.php';
                             </div>
                         </div>
                     </div>
+                    
+                    <?php 
+                        include __DIR__ . '/member_project_form.php'; 
+                    ?>
 
                     <div class="mb-3">
                         <label for="profile_image" class="form-label">Member Image</label>
