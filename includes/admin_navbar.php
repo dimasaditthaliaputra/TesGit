@@ -6,7 +6,8 @@
                     <a href="#" class="burger-btn d-block d-xl-none me-2">
                         <i class="bi bi-justify fs-3"></i>
                     </a>
-                    <span class="fw-semibold fs-5 text-dark">Content Layout Management</span>
+                    <span id="real-time-clock" class="text-secondary navbar-clock-style">
+                    </span>
                 </li>
 
                 <div class="d-flex gap-2 align-items-center">
@@ -146,3 +147,39 @@
         </div>
     </div>
 </nav>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+
+        // Options untuk format tanggal: DATE MMMM YYYY
+        const dateOptions = {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        };
+
+        // Options untuk format waktu: H:i:S
+        const timeOptions = {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false // Menggunakan format 24 jam
+        };
+
+        // Format tanggal (misal: Wednesday, December 10, 2025)
+        const formattedDate = now.toLocaleDateString('en-US', dateOptions);
+        // Format waktu (misal: 21:36:47)
+        const formattedTime = now.toLocaleTimeString('en-US', timeOptions);
+
+        const clockElement = document.getElementById('real-time-clock');
+        if (clockElement) {
+            clockElement.textContent = `${formattedDate} ${formattedTime}`;
+        }
+    }
+
+    // Panggil fungsi segera saat dimuat dan ulangi setiap 1 detik
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>

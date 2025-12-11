@@ -1,14 +1,18 @@
 <?php
-
 /**
  * FILE: admin/pages/roles/index.php
- * FUNCTION: Page to display list of roles with DataTables
+ * FUNCTION: Page to display list of roles with DataTables and Modal Forms
  */
 
 require_once __DIR__ . '/../../../includes/config.php';
+require_once __DIR__ . '/../../../controllers/RoleController.php';
 
 $page_title = 'Roles Data';
 $use_datatables = true; // Flag untuk load DataTables
+
+// Inisialisasi controller, meskipun kita tidak memanggil CRUD di sini,
+// ini adalah tempat yang baik untuk mengaturnya jika perlu.
+// $roleController = new RoleController(); 
 
 include __DIR__ . '/../../../includes/admin_header.php';
 ?>
@@ -18,7 +22,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
         <div class="row">
             <div class="col-12 col-md-6 order-md-1 order-last">
                 <h3>Roles Data</h3>
-                <p class="text-subtitle text-muted">Manage Lab InLET roles</p>
+                <p class="text-subtitle text-muted">Manage user roles</p>
             </div>
             <div class="col-12 col-md-6 order-md-2 order-first">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
@@ -33,13 +37,12 @@ include __DIR__ . '/../../../includes/admin_header.php';
 
     <section class="section">
         <div class="card border">
-
             <div class="card-header">
                 <div class="d-flex justify-content-between align-items-center">
                     <h5 class="card-title">Roles List</h5>
-                    <a href="<?php echo ADMIN_URL; ?>pages/roles/create.php" class="btn btn-primary">
-                        <i class="fas fa-plus"></i> Add Roles
-                    </a>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createRoleModal">
+                        <i class="fas fa-plus"></i> Add Role
+                    </button>
                 </div>
             </div>
             <div class="card-body">
@@ -61,15 +64,61 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </section>
 </div>
 
+<div class="modal fade" id="createRoleModal" tabindex="-1" aria-labelledby="createRoleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"> 
+        <div class="modal-content">
+            <form id="createRoleForm" action="<?php echo ADMIN_URL; ?>pages/roles/create.php" method="POST">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="createRoleModalLabel">Create New Role</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="role_name" class="form-label">Role Name</label>
+                        <input type="text" name="role_name" id="role_name" class="form-control" required placeholder="e.g., Administrator, Member">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Role</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editRoleModal" tabindex="-1" aria-labelledby="editRoleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="editRoleForm" action="" method="POST"> <div class="modal-header">
+                    <h5 class="modal-title" id="editRoleModalLabel">Edit Role</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="id" id="edit_id">
+                    <div class="mb-3">
+                        <label for="edit_role_name" class="form-label">Role Name</label>
+                        <input type="text" name="role_name" id="edit_role_name" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Update Role</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <?php
 ob_start();
 ?>
 
 <script>
     $(document).ready(function() {
-        $("#table-roles").DataTable({
+        var table = $("#table-roles").DataTable({
             "processing": true,
-            "serverSide": false,
+            "serverSide": false, // Karena kita menggunakan getAll() yang fetch semua data
             "ajax": "<?php echo ADMIN_URL . 'pages/roles/getAll.php'; ?>",
             "columns": [{
                     data: null,
@@ -83,9 +132,8 @@ ob_start();
                 },
                 {
                     data: "role_name",
-                    name: "role_name",
-                    orderable: false,
-                    searchable: false
+                    orderable: true,
+                    searchable: true
                 },
                 {
                     data: null,
@@ -94,17 +142,22 @@ ob_start();
                     searchable: false,
                     className: "text-center",
                     render: function(data, type, row) {
+                        // Tambahkan atribut data untuk mempermudah pengambilan data
                         return `
                             <div class="btn-group" role="group">
-                                <a href="<?php echo ADMIN_URL; ?>pages/roles/edit.php?id=${row.id}" 
-                                   class="btn btn-sm btn-warning" 
-                                   title="Edit">
+                                <button type="button" 
+                                   class="btn btn-sm btn-warning edit-btn" 
+                                   title="Edit"
+                                   data-id="${row.id}"
+                                   data-role_name="${row.role_name}"
+                                   data-bs-toggle="modal" 
+                                   data-bs-target="#editRoleModal">
                                     <i class="bi bi-pencil-square"></i>
-                                </a>
+                                </button>
                                 <a href="<?php echo ADMIN_URL; ?>pages/roles/delete.php?id=${row.id}" 
                                    class="btn btn-sm btn-danger" 
                                    title="Delete"
-                                   onclick="return confirm('Are you sure you want to delete this roles?')">
+                                   onclick="return confirm('Are you sure you want to delete role: ${row.role_name}?')">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
@@ -128,6 +181,18 @@ ob_start();
                 }
             }
         });
+
+        // Event listener untuk tombol Edit di tabel
+        $('#table-roles tbody').on('click', '.edit-btn', function() {
+            var id = $(this).data('id');
+            var role_name = $(this).data('role_name');
+
+            // Isi form modal Edit
+            $('#editRoleForm').attr('action', '<?php echo ADMIN_URL; ?>pages/roles/edit.php?id=' + id);
+            $('#edit_id').val(id);
+            $('#edit_role_name').val(role_name);
+        });
+
     });
 </script>
 

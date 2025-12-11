@@ -5,11 +5,11 @@
  */
 
 // Database Configuration
-define('DB_HOST', 'localhost');
-define('DB_PORT', '5432');
-define('DB_NAME', 'db_amanda'); // Sesuaikan dengan nama database Anda
-define('DB_USER', 'postgres');
-define('DB_PASS', 'amandads'); // Ganti dengan password PostgreSQL Anda
+define('DB_HOST', 'aws-1-ap-northeast-1.pooler.supabase.com');
+define('DB_PORT', '6543');
+define('DB_NAME', 'postgres'); // Sesuaikan dengan nama database Anda
+define('DB_USER', 'postgres.tkvpbplckgfknxeyojag');
+define('DB_PASS', 'Fuk2GuSx0KX64h9X');
 
 // Base URL Configuration
 define('BASE_URL', 'http://localhost/inlet_fixpunyaku/');

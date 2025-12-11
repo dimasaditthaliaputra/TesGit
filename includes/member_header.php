@@ -73,10 +73,17 @@ $member_name = $_SESSION['username'] ?? 'Member';
                             </a>
                         </li>
 
-                        <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'izin') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo MEMBER_URL; ?>pages/izin/create.php" class="sidebar-link">
+                        <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'req_permission') !== false) ? 'active' : ''; ?>">
+                            <a href="<?php echo MEMBER_URL; ?>pages/permission/index.php" class="sidebar-link">
                                 <i class="fas fa-file-signature"></i>
-                                <span>Izin Saya</span>
+                                <span>Request Permission</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'log_permission') !== false) ? 'active' : ''; ?>">
+                            <a href="<?php echo MEMBER_URL; ?>pages/permission/logPermission.php" class="sidebar-link">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span>Log Permission</span>
                             </a>
                         </li>
 
