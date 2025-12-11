@@ -38,6 +38,34 @@ $equipments = $stmt_equip->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
+        /* HEADER HERO */
+        .product-hero {
+            background: var(--primary-color) !important;
+            color: var(--text-light);
+            position: relative;
+            min-height: 70vh;
+
+            padding-top: clamp(110px, 10vw, 160px);
+            padding-bottom: clamp(40px, 6vw, 90px);
+
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: none;
+        }
+
+        .badge-hero {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
         /* CARD STYLE */
         .item-card {
             border-radius: 15px;
@@ -131,7 +159,7 @@ $equipments = $stmt_equip->fetchAll(PDO::FETCH_ASSOC);
 
     <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
-            <span class="badge-hero">All Products & Equipments</span>
+            <span class="btn btn-small1 text-light rounded-pill mb-3">All Products & Equipments</span>
             <h1 class="display-5 fw-bold mb-3">Products & Equipments</h1>
             <p class="lead opacity-75">
                 Technology innovation and excellent research facilities developed and available at InLET Laboratory.
@@ -173,7 +201,7 @@ $equipments = $stmt_equip->fetchAll(PDO::FETCH_ASSOC);
                         <?php endforeach; ?>
                     <?php else: ?>
                         <div class="col-12">
-                            <p class="text-muted">No product data available.</p>
+                            <p class="text-muted">Belum ada data produk.</p>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -212,7 +240,7 @@ $equipments = $stmt_equip->fetchAll(PDO::FETCH_ASSOC);
                         <?php endforeach; ?>
                     <?php else: ?>
                         <div class="col-12">
-                            <p class="text-muted">No equipment data available.</p>
+                            <p class="text-muted">Belum ada data peralatan.</p>
                         </div>
                     <?php endif; ?>
                 </div>

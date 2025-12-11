@@ -54,6 +54,40 @@ if (isset($_GET['track_code'])) {
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
+        :root {
+            --btn-orange: #fd7e14;
+            /* Warna Oren Baru */
+            --btn-orange-hover: #e36d0d;
+        }
+
+        /* --- HERO SECTION --- */
+        .service-hero {
+            background: var(--primary-color) !important;
+            color: var(--text-light);
+            position: relative;
+            min-height: 70vh;
+
+            padding-top: clamp(110px, 10vw, 160px);
+            padding-bottom: clamp(40px, 6vw, 90px);
+
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: none;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
         /* --- ROOM CARD STYLE --- */
         .room-card {
             border: none;
@@ -257,11 +291,15 @@ if (isset($_GET['track_code'])) {
 
     <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
-            <span class="hero-badge">Facilities & Services</span>
-            <h1 class="display-5 fw-bold mb-3">Our Services</h1>
-            <p class="lead opacity-75">
-                A list of laboratory facilities ready to support your academic and research activities.
-            </p>
+            <span class="btn btn-small1 text-light rounded-pill mb-3">Fasilitas & Layanan</span>
+            <h1 class="display-4 fw-bold mb-3">Our Services</h1>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <p class="lead opacity-75">
+                        Daftar fasilitas laboratorium yang siap mendukung kegiatan akademik dan penelitian Anda.
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
 
