@@ -104,9 +104,9 @@ $page_title = htmlspecialchars($staff['name'] ?? '') . ' - Lab InLET';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?></title>
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/logo/logo.svg">
+
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
@@ -526,8 +526,9 @@ $page_title = htmlspecialchars($staff['name'] ?? '') . ' - Lab InLET';
 
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
+    <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-    <script>
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js">
         function sortPublications(sortType, btn) {
             const buttons = document.querySelectorAll('.filter-btn');
             buttons.forEach(b => b.classList.remove('active'));

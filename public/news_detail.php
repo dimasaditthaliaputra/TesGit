@@ -25,17 +25,16 @@ $stmt->bindParam(':id', $id);
 $stmt->execute();
 $news = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// Jika berita tidak ditemukan
+// Translated: Jika berita tidak ditemukan
 if (!$news) {
-    die("<div style='text-align:center; padding:50px;'><h2>Berita Tidak Ditemukan</h2><a href='news.php'>Kembali ke News</a></div>");
+    die("<div style='text-align:center; padding:50px;'><h2>News Not Found</h2><a href='news.php'>Back to News</a></div>");
 }
 
 $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
 ?>
 
 <!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="en"> <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?></title>
@@ -46,14 +45,6 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        /* HEADER HERO */
-        .detail-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 4rem;
-        }
-
         .meta-info {
             font-size: 0.95rem;
             opacity: 0.9;
@@ -105,7 +96,7 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="detail-hero text-center">
+    <section class="page-hero text-center">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">
@@ -128,7 +119,7 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
             
             <?php if (!empty($news['image_name'])): ?>
             <div class="news-image-wrapper">
-                <img src="<?php echo BASE_URL . 'assets/images/news/' . $news['image_name']; ?>" 
+                <img src="<?php echo BASE_URL . 'uploads/news/' . $news['image_name']; ?>" 
                      alt="<?php echo htmlspecialchars($news['title']); ?>">
             </div>
             <?php endif; ?>
@@ -137,17 +128,12 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
                 <?php echo nl2br($news['content']); ?>
             </div>
 
-            <div class="border-top pt-4">
-                <a href="news.php" class="btn-back">
-                    <i class="bi bi-arrow-left"></i> Back to News
-                </a>
-            </div>
-
         </div>
     </section>
     
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
-
+    <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js"></script>
 </body>
 </html>

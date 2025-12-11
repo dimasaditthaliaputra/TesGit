@@ -18,7 +18,8 @@ $selected_room_id = isset($_GET['room_id']) ? $_GET['room_id'] : 1;
 $stmt_header = $db->prepare("SELECT room_name FROM lab_rooms WHERE id_room = :id");
 $stmt_header->execute([':id' => $selected_room_id]);
 $data_header = $stmt_header->fetch(PDO::FETCH_ASSOC);
-$header_nama_ruangan = $data_header ? $data_header['room_name'] : 'Laboratorium';
+// Translated: Laboratorium -> Laboratory
+$header_nama_ruangan = $data_header ? $data_header['room_name'] : 'Laboratory';
 
 // B. List Ruangan
 $stmt_rooms = $db->query("SELECT * FROM lab_rooms ORDER BY room_name ASC");
@@ -105,23 +106,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Peminjaman - <?php echo htmlspecialchars($header_nama_ruangan); ?></title>
+    <title><?php echo $page_title; ?></title>
+    <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/logo/logo.svg">
 
-    <link href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
+    
     <style>
-        :root {
-            --primary-color: #007bff;
-            --primary-dark: #0056b3;
-            --step-inactive: #e9ecef;
-        }
-
         body {
             background-color: #f0f2f5;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -310,7 +307,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="main-container">
 
             <div class="header-title">
-                <h4>Form Peminjaman</h4>
+                <h4>Borrowing Form</h4>
                 <p class="text-primary"><i class="bi bi-building"></i> <?php echo htmlspecialchars($header_nama_ruangan); ?></p>
             </div>
 
@@ -336,12 +333,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <form action="" method="POST" id="bookingForm" enctype="multipart/form-data">
 
                 <div id="step1" class="step-content">
-                    <h5 class="mb-4 text-primary fw-bold">Detail Informasi Peminjam</h5>
-                    <p class="text-muted small mb-4">Mohon lengkapi data pribadi dan instansi Anda untuk keperluan verifikasi dan pencatatan.</p>
-                    <div class="mb-3"><label class="small">Nama Lengkap</label><input type="text" id="inpName" name="name" class="form-control" required></div>
-                    <div class="mb-3"><label class="small">No. WhatsApp</label><input type="number" id="inpPhone" name="phone_number" class="form-control" required></div>
-                    <div class="mb-3"><label class="small">Asal Instansi</label><input type="text" id="inpInst" name="institution" class="form-control" required></div>
-                    <div class="mb-3"><label class="small">Ruangan</label>
+                    <h5 class="mb-4 text-primary fw-bold">Borrower Details</h5>
+                    <p class="text-muted small mb-4">Please complete your personal and institutional data for verification and record-keeping purposes.</p>
+                    <div class="mb-3"><label class="small">Full Name</label><input type="text" id="inpName" name="name" class="form-control" required></div>
+                    <div class="mb-3"><label class="small">WhatsApp Number</label><input type="number" id="inpPhone" name="phone_number" class="form-control" required></div>
+                    <div class="mb-3"><label class="small">Institution</label><input type="text" id="inpInst" name="institution" class="form-control" required></div>
+                    <div class="mb-3"><label class="small">Room</label>
                         <select name="room_id" id="inpRoom" class="form-select" required>
                             <?php foreach ($list_ruangan as $ruang): ?>
                                 <option value="<?php echo $ruang['id_room']; ?>" <?php echo ($selected_room_id == $ruang['id_room']) ? 'selected' : ''; ?>><?php echo $ruang['room_name']; ?></option>
@@ -349,83 +346,86 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </select>
                     </div>
                     <div class="d-flex justify-content-between mt-4">
-                        <a href="service.php" class="btn btn-action btn-prev text-decoration-none">Batal</a>
-                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(2)">Lanjut <i class="bi bi-arrow-right"></i></button>
+                        <a href="service.php" class="btn btn-action btn-prev text-decoration-none">Cancel</a>
+                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(2)">Next <i class="bi bi-arrow-right"></i></button>
                     </div>
                 </div>
 
                 <div id="step2" class="step-content" style="display: none;">
-                    <h5 class="mb-4 text-primary fw-bold">Pengaturan Waktu & Kegiatan</h5>
-                    <p class="text-muted small mb-4">Tentukan nama kegiatan serta periode waktu penggunaan ruangan yang Anda butuhkan.</p>
-                    <div class="mb-3"><label class="small">Nama Kegiatan</label><input type="text" id="inpActivity" name="activity_name" class="form-control" required></div>
+                    <h5 class="mb-4 text-primary fw-bold">Time & Activity Settings</h5>
+                    <p class="text-muted small mb-4">Specify the name of the activity and the period of room usage you require.</p>
+                    <div class="mb-3"><label class="small">Activity Name</label><input type="text" id="inpActivity" name="activity_name" class="form-control" required></div>
                     <div class="row">
-                        <div class="col-md-6 mb-3"><label class="small">Mulai</label><input type="datetime-local" id="inpStart" name="start_time" class="form-control" required></div>
-                        <div class="col-md-6 mb-3"><label class="small">Selesai</label><input type="datetime-local" id="inpEnd" name="end_time" class="form-control" required></div>
+                        <div class="col-md-6 mb-3"><label class="small">Start</label><input type="datetime-local" id="inpStart" name="start_time" class="form-control" required></div>
+                        <div class="col-md-6 mb-3"><label class="small">End</label><input type="datetime-local" id="inpEnd" name="end_time" class="form-control" required></div>
                     </div>
                     <div class="d-flex justify-content-between mt-4">
-                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(1)"><i class="bi bi-arrow-left"></i> Kembali</button>
-                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(3)">Lanjut <i class="bi bi-arrow-right"></i></button>
+                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(1)"><i class="bi bi-arrow-left"></i> Back</button>
+                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(3)">Next <i class="bi bi-arrow-right"></i></button>
                     </div>
                 </div>
 
                 <div id="step3" class="step-content" style="display: none;">
-                    <h5 class="mb-4 text-primary fw-bold">Permintaan Peminjaman Alat</h5>
-                    <p class="text-muted small mb-4">Jika Anda membutuhkan peralatan pendukung, silakan centang alat dari daftar di bawah. Ketersediaan akan dikonfirmasi oleh Admin.</p>
+                    <h5 class="mb-4 text-primary fw-bold">Equipment Borrowing Request</h5>
+                    <p class="text-muted small mb-4">If you require supporting equipment, please check the items from the list below. Availability will be confirmed by the Admin.</p>
                     <div style="max-height: 350px; overflow-y: auto; padding-right: 5px;">
                         <?php if (count($list_alat) > 0): ?>
                             <?php foreach ($list_alat as $alat):
                                 $id = $alat['id'];
                                 $nama = $alat['equipment_name'];
-                                $img = !empty($alat['image_name']) ? BASE_URL . 'assets/images/equipments/' . $alat['image_name'] : 'https://placehold.co/50x50?text=Alat';
+                                // Translated: Alat -> Equipment
+                                $img = !empty($alat['image_name']) ? BASE_URL . 'uploads/equipments/' . $alat['image_name'] : 'https://placehold.co/50x50?text=Equipment';
                             ?>
                                 <label class="tool-item" for="tool_<?php echo $id; ?>">
                                     <input class="form-check-input tool-checkbox" type="checkbox" name="tools[]" value="<?php echo $id; ?>" id="tool_<?php echo $id; ?>">
                                     <img src="<?php echo $img; ?>" class="tool-img">
                                     <div>
                                         <span class="fw-bold d-block"><?php echo htmlspecialchars($nama); ?></span>
-                                        <small class="text-muted">Kondisi: <?php echo $alat['condition']; ?></small>
+                                        <small class="text-muted">Condition: <?php echo $alat['condition']; ?></small>
                                     </div>
                                 </label>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <div class="text-center text-muted">Tidak ada data alat.</div>
+                            <div class="text-center text-muted">No equipment data.</div>
                         <?php endif; ?>
                     </div>
 
                     <div class="d-flex justify-content-between mt-4">
-                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(2)"><i class="bi bi-arrow-left"></i> Kembali</button>
-                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(4)">Lanjut <i class="bi bi-arrow-right"></i></button>
+                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(2)"><i class="bi bi-arrow-left"></i> Back</button>
+                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(4)">Next <i class="bi bi-arrow-right"></i></button>
                     </div>
                 </div>
 
                 <div id="step4" class="step-content" style="display: none;">
-                    <h6 class="mb-4 text-muted border-bottom pb-2">Unggah & Konfirmasi</h6>
+                    <h6 class="mb-4 text-muted border-bottom pb-2">Upload & Confirmation</h6>
                     <div class="upload-area">
                         <i class="bi bi-cloud-arrow-up fs-1 text-primary"></i>
-                        <p class="text-muted small mb-2 fw-bold">Unggah Surat/KTM</p>
+                        <p class="text-muted small mb-2 fw-bold">Upload Letter/Student ID</p>
                         <div class="mt-2"><input type="file" name="booking_doc" id="inpFile" class="form-control" accept=".pdf,.jpg,.png" required></div>
                     </div>
                     <div class="summary-box">
-                        <h6 class="fw-bold mb-3">Ringkasan</h6>
-                        <div class="sum-row"><span>Ruangan</span> <span class="sum-val text-primary" id="sumRoom">-</span></div>
-                        <div class="sum-row"><span>Nama</span> <span class="sum-val" id="sumName">-</span></div>
-                        <div class="sum-row"><span>Waktu</span> <span class="sum-val" id="sumTime">-</span></div>
+                        <h6 class="fw-bold mb-3">Summary</h6>
+                        <div class="sum-row"><span>Room</span> <span class="sum-val text-primary" id="sumRoom">-</span></div>
+                        <div class="sum-row"><span>Name</span> <span class="sum-val" id="sumName">-</span></div>
+                        <div class="sum-row"><span>Time</span> <span class="sum-val" id="sumTime">-</span></div>
                         <hr>
-                        <div class="sum-row"><span>Alat Dipinjam</span> <span class="sum-val" id="sumTools">Tidak ada</span></div>
+                        <div class="sum-row"><span>Equipment Borrowed</span> <span class="sum-val" id="sumTools">None</span></div>
                     </div>
                     <div class="form-check my-4 p-3 bg-light rounded border">
                         <input class="form-check-input" type="checkbox" id="agreeCheckFinal">
-                        <label class="form-check-label small mb-0" for="agreeCheckFinal">Data benar.</label>
+                        <label class="form-check-label small mb-0" for="agreeCheckFinal">Data is correct.</label>
                     </div>
                     <div class="d-flex justify-content-between">
-                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(3)"><i class="bi bi-arrow-left"></i> Kembali</button>
-                        <button type="submit" id="btnSubmitFinal" class="btn btn-action btn-next" disabled>Kirim Booking</button>
+                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(3)"><i class="bi bi-arrow-left"></i> Back</button>
+                        <button type="submit" id="btnSubmitFinal" class="btn btn-action btn-next" disabled>Send Booking</button>
                     </div>
                 </div>
             </form>
         </div>
     </div>
+    <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js"> </script>
     <script>
         function showStep(s) {
             document.querySelectorAll('.step-content').forEach(el => el.style.display = 'none');
@@ -438,26 +438,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         function nextStep(t) {
-            if (t === 2 && !document.getElementById('inpName').value) return alert("Lengkapi data!");
-            if (t === 3 && !document.getElementById('inpActivity').value) return alert("Lengkapi waktu!");
+            // Translated: Lengkapi data!
+            if (t === 2 && !document.getElementById('inpName').value) return alert("Complete the data!");
+            // Translated: Lengkapi waktu!
+            if (t === 3 && !document.getElementById('inpActivity').value) return alert("Complete the time!");
 
             if (t === 4) {
+                // 1. Data Room, Name, Time (Biarkan standar)
                 let sel = document.getElementById('inpRoom');
                 document.getElementById('sumRoom').innerText = sel.options[sel.selectedIndex].text;
                 document.getElementById('sumName').innerText = document.getElementById('inpName').value;
+                
                 let s = document.getElementById('inpStart').value.replace('T', ' ');
                 let e = document.getElementById('inpEnd').value.replace('T', ' ');
-                document.getElementById('sumTime').innerText = s + ' s/d ' + e.substring(11);
+                document.getElementById('sumTime').innerText = s + ' to ' + e.substring(11);
 
-                // Cek Alat Checked
+                // 2. Data ALAT (Perbaikan Logic)
                 let checkedBoxes = document.querySelectorAll('.tool-checkbox:checked');
                 let toolNames = [];
                 checkedBoxes.forEach(function(cb) {
-                    // Ambil teks nama alat dari elemen saudara (sibling)
                     let name = cb.closest('.tool-item').querySelector('span.fw-bold').innerText;
                     toolNames.push(name);
                 });
-                document.getElementById('sumTools').innerText = toolNames.length > 0 ? toolNames.join(', ') : "Tidak ada";
+
+                let resultTools = document.getElementById('sumTools');
+
+                if (toolNames.length > 0) {
+                    // PENTING: Gunakan <br> untuk Enter, dan innerHTML supaya terbaca
+                    resultTools.innerHTML = toolNames.join('<br>'); 
+                } else {
+                    resultTools.innerHTML = "None";
+                }
             }
             showStep(t);
         }
