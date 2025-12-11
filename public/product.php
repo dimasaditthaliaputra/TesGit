@@ -232,7 +232,7 @@ $equipments = $stmt_equip->fetchAll(PDO::FETCH_ASSOC);
                                             <?php echo htmlspecialchars($tool['description']); ?>
                                         </p>
                                         <span class="badge bg-light text-primary mt-2 rounded-pill px-3 py-2 small">
-                                            <?php echo htmlspecialchars($tool['condition']); ?>
+                                            <?php echo htmlspecialchars($tool['status']); ?>
                                         </span>
                                     </div>
                                 </div>
