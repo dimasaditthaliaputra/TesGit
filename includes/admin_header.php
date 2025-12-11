@@ -76,6 +76,14 @@ $flash = getFlashMessage();
 </head>
 
 <body>
+    <!-- 3. Get type dan message dari controller -->
+    <?php if ($flash): ?>
+        <div id="flash-data"
+            data-type="<?php echo $flash['type']; ?>"
+            data-message="<?php echo $flash['message']; ?>">
+        </div>
+    <?php endif; ?>
+
     <div id="app">
         <div id="sidebar">
             <div class="sidebar-wrapper ">
@@ -95,7 +103,7 @@ $flash = getFlashMessage();
                 <div class="sidebar-menu">
                     <ul class="menu">
                         <li class="sidebar-title">Menu Utama</li>
-                        
+
                         <li class="sidebar-item <?php echo (basename($_SERVER['PHP_SELF']) == 'dashboard.php') ? 'active' : ''; ?>">
                             <a href="<?php echo ADMIN_URL; ?>pages/dashboard/dashboard.php" class="sidebar-link">
                                 <i class="bi bi-grid-fill"></i>
@@ -109,7 +117,7 @@ $flash = getFlashMessage();
                             'publisharticles',
                             'article_member',
                         ];
-                        
+
                         $is_articles_active = '';
                         foreach ($articles_keywords as $keyword) {
                             if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
@@ -118,7 +126,7 @@ $flash = getFlashMessage();
                             }
                         }
                         ?>
-                        
+
                         <li class="sidebar-item has-sub <?php echo $is_articles_active; ?>">
                             <a href="#" class='sidebar-link'>
                                 <i class="bi bi-newspaper"></i>
@@ -145,7 +153,7 @@ $flash = getFlashMessage();
                             'video',
                             'image',
                         ];
-                        
+
                         $is_gallery_active = '';
                         foreach ($gallery_keywords as $keyword) {
                             if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
@@ -172,7 +180,7 @@ $flash = getFlashMessage();
                                 </li>
                             </ul>
                         </li>
-                        
+
                         <?php
                         // Array keyword untuk Content Management (TIDAK BOLEH ADA keyword artikel)
                         $content_keywords = [
@@ -198,7 +206,7 @@ $flash = getFlashMessage();
                             if (strpos($_SERVER['PHP_SELF'], $keyword) !== false) {
                                 // Double check: Pastikan bukan bagian dari menu Articles
                                 $is_article_page = (strpos($_SERVER['PHP_SELF'], 'publisharticles') !== false || strpos($_SERVER['PHP_SELF'], 'article_member') !== false);
-                                
+
                                 // Jika keyword ditemukan DAN bukan halaman Articles
                                 if (!$is_article_page) {
                                     $is_content_active = 'active';
@@ -228,7 +236,7 @@ $flash = getFlashMessage();
                                         <span>Project</span>
                                     </a>
                                 </li>
-                                
+
                                 <li class="submenu-item <?php echo (strpos($_SERVER['PHP_SELF'], 'equipments') !== false) ? 'active' : ''; ?>">
                                     <a href="<?php echo ADMIN_URL; ?>pages/equipments/index.php" class="submenu-link">
                                         <span>Equipments</span>
@@ -283,7 +291,7 @@ $flash = getFlashMessage();
                             </ul>
                         </li>
 
-                        
+
                         <?php
                         // Array keyword untuk Transactional Data
                         $transactional_keywords = [
@@ -376,7 +384,7 @@ $flash = getFlashMessage();
                                 <span>View Website</span>
                             </a>
                         </li>
-                        
+
                         <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'logout') !== false) ? 'active' : ''; ?>">
                             <a href="<?php echo ADMIN_URL; ?>pages/auth/logout.php" class="sidebar-link" onclick="return confirm('Yakin ingin logout?')">
                                 <i class="bi bi-box-arrow-right"></i>

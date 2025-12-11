@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: admin/pages/roles/index.php
  * FUNCTION: Page to display list of roles with DataTables and Modal Forms
@@ -65,7 +66,7 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <div class="modal fade" id="createRoleModal" tabindex="-1" aria-labelledby="createRoleModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered"> 
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <form id="createRoleForm" action="<?php echo ADMIN_URL; ?>pages/roles/create.php" method="POST">
                 <div class="modal-header">
@@ -90,7 +91,8 @@ include __DIR__ . '/../../../includes/admin_header.php';
 <div class="modal fade" id="editRoleModal" tabindex="-1" aria-labelledby="editRoleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <form id="editRoleForm" action="" method="POST"> <div class="modal-header">
+            <form id="editRoleForm" action="" method="POST">
+                <div class="modal-header">
                     <h5 class="modal-title" id="editRoleModalLabel">Edit Role</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -115,7 +117,46 @@ ob_start();
 ?>
 
 <script>
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.mp3");
+
     $(document).ready(function() {
+        // 4. Menampilkan notifikasi dari flash message
+        const flashData = $('#flash-data');
+        if (flashData.length) {
+            const type = flashData.data('type');
+            const message = flashData.data('message');
+
+            let iconType = 'info';
+            let titleText = 'Notification';
+
+            if (type === 'success') {
+                iconType = 'success';
+                titleText = 'Success!';
+            } else if (type === 'danger') {
+                iconType = 'error';
+                titleText = 'Gagal!';
+            } else if (type === 'warning') {
+                iconType = 'warning';
+                titleText = 'Peringatan!';
+            }
+
+            // Buat objek audio
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {
+                    console.warn(`Audio blocked by browser (Type: ${type}).`, error);
+                });
+            }
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: message,
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+
         var table = $("#table-roles").DataTable({
             "processing": true,
             "serverSide": false, // Karena kita menggunakan getAll() yang fetch semua data
@@ -155,9 +196,8 @@ ob_start();
                                     <i class="bi bi-pencil-square"></i>
                                 </button>
                                 <a href="<?php echo ADMIN_URL; ?>pages/roles/delete.php?id=${row.id}" 
-                                   class="btn btn-sm btn-danger" 
-                                   title="Delete"
-                                   onclick="return confirm('Are you sure you want to delete role: ${row.role_name}?')">
+                                   class="btn btn-sm btn-danger btn-delete" 
+                                   title="Delete">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
@@ -193,6 +233,25 @@ ob_start();
             $('#edit_role_name').val(role_name);
         });
 
+        $('#table-roles').on('click', '.btn-delete', function(e) {
+            e.preventDefault();
+            var deleteUrl = $(this).attr('href');
+
+            Swal.fire({
+                title: 'Apakah anda yakin?',
+                text: "Data yang dihapus tidak dapat dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = deleteUrl;
+                }
+            });
+        });
     });
 </script>
 
