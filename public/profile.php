@@ -13,19 +13,19 @@ $database = new Database();
 $db = $database->getConnection();
 
 // --- 1. AMBIL DATA PROFILE ---
-$query_desc = "SELECT content_title, content_description FROM about_content WHERE content_key = 'description profile' LIMIT 1";
+$query_desc = "SELECT content_title, content_description FROM about_content WHERE content_key = 'Description Profile' LIMIT 1";
 $stmt_desc = $db->prepare($query_desc);
 $stmt_desc->execute();
 $profile_data = $stmt_desc->fetch(PDO::FETCH_ASSOC) ?: ['content_title' => 'Our Profile', 'content_description' => 'Data profil belum tersedia.'];
 
 // --- 2. VISION ---
-$query_vision = "SELECT content_description FROM about_content WHERE content_key = 'vision'";
+$query_vision = "SELECT content_description FROM about_content WHERE content_key = 'Vision'";
 $stmt_vision = $db->prepare($query_vision);
 $stmt_vision->execute();
 $vision_data = $stmt_vision->fetch(PDO::FETCH_ASSOC);
 
 // --- 3. MISSION ---
-$query_mission = "SELECT content_description FROM about_content WHERE content_key = 'mission' ORDER BY id_content ASC";
+$query_mission = "SELECT content_description FROM about_content WHERE content_key = 'Mission' ORDER BY id_content ASC";
 $stmt_mission = $db->prepare($query_mission);
 $stmt_mission->execute();
 $missions = $stmt_mission->fetchAll(PDO::FETCH_ASSOC);
@@ -37,7 +37,7 @@ $stmt_pilar->execute();
 $pillars = $stmt_pilar->fetchAll(PDO::FETCH_ASSOC);
 
 // --- 5. STRUCTURE ---
-$query_struct = "SELECT content_description FROM about_content WHERE content_key = 'structure_organization'";
+$query_struct = "SELECT content_description, image_path FROM about_content WHERE content_key = 'Organization_Structure'";
 $stmt_struct = $db->prepare($query_struct);
 $stmt_struct->execute();
 $structure_data = $stmt_struct->fetch(PDO::FETCH_ASSOC);
@@ -69,32 +69,6 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        :root {
-            --primary-color: #3967F8;
-            --primary-light: #5a7ee0;
-            --text-light: #f5f7fa;
-            --bg-light: #f5f7fa;
-        }
-
-        /* HERO & GENERAL */
-        .profile-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 5rem;
-        }
-
-        .badge-profile {
-            background-color: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 1rem;
-            color: var(--text-light);
-        }
-
         .section-title-blue {
             color: var(--primary-color);
             font-weight: 800;
@@ -439,15 +413,13 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="profile-hero text-center">
+    <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
-            <span class="badge-profile">Profile Laboratorium</span>
-            <h1 class="display-4 fw-bold mb-3"><?php echo htmlspecialchars($profile_data['content_title']); ?></h1>
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <p class="lead text-light opacity-75">Memberdayakan masa depan pendidikan melalui riset berbasis data.</p>
-                </div>
-            </div>
+            <span class="badge-hero">Profile Laboratorium</span>
+            <h1 class="display-5 fw-bold mb-3"><?php echo htmlspecialchars($profile_data['content_title']); ?></h1>
+            <p class="lead opacity-75">
+                Empowering the future of education through data-driven research.
+            </p>
         </div>
     </section>
 
@@ -484,8 +456,37 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                                 </div>
                             <?php endforeach;
                         else: ?>
-                            <p class="text-center text-muted">Data misi belum tersedia.</p>
+                            <p class="text-center text-muted">Mission data not yet available.</p>
                         <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="display-6 section-title-blue fw-bold">Our Research Road Map</h2>
+                <p class="text-muted">Research direction and strategy that we will implement in the laboratory.</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card border-0 shadow-lg p-4 text-center">
+                        <?php
+                        // Nama file gambar road map
+                        $roadmap_img_filename = 'research-roadmap.png'; // Asumsi nama file
+                        $roadmap_img_src = BASE_URL . 'uploads/about_content/' . $roadmap_img_filename;
+                        ?>
+
+                        <img src="<?php echo $roadmap_img_src; ?>"
+                            alt="Research Road Map"
+                            class="img-fluid rounded"
+                            style="max-height: 600px; object-fit: contain;">
+
+                        <p class="mt-4 text-secondary text-start">
+                            We are aiming to build a complete Support system based on the learning behavior of the students. Start from the Learning application, Learning analytics, Multi Modal Learning Analytics, AI in Education, Adaptive Support System, Gamification, and Management Learning Monitoring System.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -496,7 +497,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
         <div class="container">
             <div class="text-center mb-5">
                 <h2 class="display-6 section-title-blue fw-bold">Pillars</h2>
-                <p class="text-muted">Teknologi inti yang menopang riset kami</p>
+                <p class="text-muted">Core technology that supports our research</p>
             </div>
             <div class="row g-4 justify-content-center" id="pillarContainer">
                 <?php if (count($pillars) > 0): foreach ($pillars as $index => $pillar): ?>
@@ -529,7 +530,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                         </div>
                     <?php endforeach;
                 else: ?>
-                    <p class="text-center text-muted">Data pilar belum tersedia.</p>
+                    <p class="text-center text-muted">Pillar data not yet available.</p>
                 <?php endif; ?>
             </div>
         </div>
@@ -541,19 +542,23 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                 <h2 class="display-6 section-title-blue fw-bold">Organizational Structure</h2>
             </div>
             <div class="row justify-content-center">
-                <div class="col-lg-10">
+                <div class="col-12">
                     <div class="card border-0 shadow-sm p-3 text-center">
-                        <?php 
-                            // Cek apakah data ditemukan dan tidak kosong
-                            if ($structure_data && !empty($structure_data['content_description'])) {
-                                // Nama file diambil dari database (kolom content_description)
-                                $img_filename = $structure_data['content_description'];
-                                $struct_img_src = BASE_URL . 'uploads/about_content/struktur_organisasi.png' . $img_filename;
-                                
-                                echo '<img src="' . $struct_img_src . '" alt="Struktur Organisasi" class="img-fluid rounded">';
-                            } else {
-                                echo '<div class="alert alert-warning">Gambar struktur organisasi belum tersedia.</div>';
-                            }
+                        <?php
+                        // UBAH: Cek 'image_path', bukan 'content_description'
+                        if ($structure_data && !empty($structure_data['image_path'])) {
+
+                            // UBAH: Ambil nama file dari kolom 'image_path'
+                            $img_filename = $structure_data['image_path'];
+
+                            // UBAH: Tambahkan slash (/) setelah about_content
+                            $struct_img_src = BASE_URL . 'uploads/about_content/' . $img_filename;
+
+                            // UBAH: Tambahkan style width: 100% agar gambar besar
+                            echo '<img src="' . $struct_img_src . '" alt="Struktur Organisasi" class="img-fluid rounded" style="width: 100%; height: auto;">';
+                        } else {
+                            echo '<div class="alert alert-warning">Gambar struktur organisasi belum tersedia.</div>';
+                        }
                         ?>
                     </div>
                 </div>
@@ -582,7 +587,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                     <?php endforeach;
                 else: ?>
                     <div class="col-12 text-center">
-                        <p class="text-muted">Data anggota tim belum tersedia.</p>
+                        <p class="text-muted">Team member data not yet available.</p>
                     </div>
                 <?php endif; ?>
             </div>
@@ -593,7 +598,7 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
         <div class="container py-4">
             <div class="text-center mb-5">
                 <h2 class="display-6 section-title-blue fw-bold">Latest News</h2>
-                <p class="text-muted">Kabar terbaru dari Laboratorium</p>
+                <p class="text-muted">Latest news from the Laboratory</p>
             </div>
             <div class="row g-4 justify-content-center">
                 <?php if (count($latest_news) > 0): foreach ($latest_news as $news): ?>
@@ -616,18 +621,18 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
                     <?php endforeach;
                 else: ?>
                     <div class="col-12 text-center">
-                        <p class="text-muted">Belum ada berita terbaru.</p>
+                        <p class="text-muted">No latest news available.</p>
                     </div>
                 <?php endif; ?>
             </div>
         </div>
     </section>
-    
+
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-    <script>
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js">
         function togglePillar(index) {
             const col = document.getElementById('col-pillar-' + index);
             const box = document.getElementById('box-pillar-' + index);

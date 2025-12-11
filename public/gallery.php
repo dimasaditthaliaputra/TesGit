@@ -40,18 +40,12 @@ function getMediaSource($item)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?></title>
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/logo/logo.svg">
+
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        .gallery-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 5rem;
-        }
-
         .gallery-item {
             cursor: pointer;
             overflow: hidden;
@@ -98,18 +92,7 @@ function getMediaSource($item)
             font-weight: 600;
             font-size: 1rem;
         }
-        
-        .badge-hero {
-            background-color: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 1rem;
-            color: white;
-        }
-
+      
         .side-title-wrapper {
             margin-bottom: 2rem;
             border-left: 5px solid var(--primary-color);
@@ -130,11 +113,11 @@ function getMediaSource($item)
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="gallery-hero text-center">
+    <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
-            <span class="badge-hero">Dokumentasi Laboratorium</span>
+            <span class="badge-hero">Laboratory Documentation</span>
             <h1 class="display-5 fw-bold mb-3">Our Gallery</h1>
-            <p class="lead opacity-75">Dokumentasi kegiatan dan momen berharga di Laboratorium InLET.</p>
+            <p class="lead opacity-75">Documentation of activities and valuable moments at InLET Laboratory.</p>
         </div>
     </section>
 
@@ -147,7 +130,7 @@ function getMediaSource($item)
                     <div class="col-12">
                         <div class="side-title-wrapper">
                             <h2 class="side-title">Highlights</h2>
-                            <p class="text-muted m-0">Sorotan kegiatan terbaru kami</p>
+                            <p class="text-muted m-0">Our latest activity highlights</p>
                         </div>
                     </div>
                 </div>
@@ -180,7 +163,7 @@ function getMediaSource($item)
                     <div class="col-12">
                         <div class="side-title-wrapper">
                             <h2 class="side-title">All Photos</h2>
-                            <p class="text-muted m-0">Arsip dokumentasi lengkap</p>
+                            <p class="text-muted m-0">Complete documentation archive</p>
                         </div>
                     </div>
                 </div>
@@ -242,8 +225,8 @@ function getMediaSource($item)
     
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
-    <script src="<?= BASE_URL ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script>
+    <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js">
         function openModal(index) {
             var myCarousel = document.getElementById('modalCarousel');
             var carousel = bootstrap.Carousel.getOrCreateInstance(myCarousel);
