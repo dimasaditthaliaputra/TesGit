@@ -612,47 +612,13 @@ $latest_news = $stmt_news->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </section>
 
-    <section class="py-5 bg-white">
-        <div class="container py-4">
-            <div class="text-center mb-5">
-                <h2 class="display-6 section-title-blue fw-bold">Latest News</h2>
-                <p class="text-muted">Latest news from the Laboratory</p>
-            </div>
-            <div class="row g-4 justify-content-center">
-                <?php if (count($latest_news) > 0): foreach ($latest_news as $news): ?>
-                        <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
-                            <div class="news-card w-100">
-                                <?php
-                                $news_img = !empty($news['image_name']) ? BASE_URL . 'uploads/news/' . $news['image_name'] : 'https://placehold.co/600x400?text=No+Image';
-                                $date = date('F d, Y', strtotime($news['publish_date']));
-                                $excerpt = substr(strip_tags($news['content']), 0, 100) . '...';
-                                ?>
-                                <img src="<?php echo $news_img; ?>" alt="<?php echo htmlspecialchars($news['title']); ?>">
-                                <div class="news-card-body">
-                                    <span class="news-date"><i class="bi bi-calendar3 me-1"></i> <?php echo $date; ?></span>
-                                    <h5 class="news-title"><?php echo htmlspecialchars($news['title']); ?></h5>
-                                    <p class="news-excerpt"><?php echo htmlspecialchars($excerpt); ?></p>
-                                    <a href="news_detail.php?id=<?php echo $news['id']; ?>" class="btn-read-more">Read More <i class="bi bi-arrow-right ms-2"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    <?php endforeach;
-                else: ?>
-                    <div class="col-12 text-center">
-                        <p class="text-muted">No latest news available.</p>
-                    </div>
-                <?php endif; ?>
-            </div>
-        </div>
-    </section>
-
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 
     <script src="<?php echo BASE_URL; ?>assets/js/main.js"></script>
     <script>
-         function togglePillar(index) {
+        function togglePillar(index) {
             const col = document.getElementById('col-pillar-' + index);
             const box = document.getElementById('box-pillar-' + index);
             const isOpen = box.classList.contains('active');

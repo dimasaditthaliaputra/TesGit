@@ -173,9 +173,11 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     </p>
 
                                     <div class="mt-auto">
-                                        <a href="news_detail.php?id=<?php echo $news['id']; ?>" class="btn-                 Read More <i class=" bi bi-arrow-right ms-2"></i>
+                                        <a href="news_detail.php?id=<?php echo $news['id']; ?>" class="btn btn-primary">
+                                            Read More <i class="bi bi-arrow-right ms-2"></i>
                                         </a>
                                     </div>
+
                                 </div>
                             </div>
                         </div>
