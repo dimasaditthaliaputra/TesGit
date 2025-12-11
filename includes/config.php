@@ -7,7 +7,7 @@
 // Database Configuration
 define('DB_HOST', 'aws-1-ap-northeast-1.pooler.supabase.com');
 define('DB_PORT', '6543');
-define('DB_NAME', 'postgres'); // Sesuaikan dengan nama database Anda
+define('DB_NAME', 'postgres');
 define('DB_USER', 'postgres.tkvpbplckgfknxeyojag');
 define('DB_PASS', 'Fuk2GuSx0KX64h9X');
 

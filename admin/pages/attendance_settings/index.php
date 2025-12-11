@@ -55,40 +55,40 @@ include __DIR__ . '/../../../includes/admin_header.php';
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="mb-3">
-                                    <label for="clock_in_start_time" class="form-label">Clock In Start Time (WIB) <span class="text-danger">*</span></label>
+                                    <label for="clock_in_start_time" class="form-label">Clock In Start Time <span class="text-danger">*</span></label>
                                     <input type="time"
                                         class="form-control"
                                         id="clock_in_start_time"
                                         name="clock_in_start_time"
                                         value="<?php echo htmlspecialchars($settings['clock_in_start_time'] ?? '07:00:00'); ?>"
                                         required>
-                                    <small class="text-muted">Waktu paling awal member bisa Clock In.</small>
+                                    <small class="text-muted">The earliest time a member can Clock In.</small>
                                 </div>
                             </div>
 
                             <div class="col-md-4">
                                 <div class="mb-3">
-                                    <label for="clock_in_end_time" class="form-label">Clock In End Time (WIB) <span class="text-danger">*</span></label>
+                                    <label for="clock_in_end_time" class="form-label">Clock In End Time <span class="text-danger">*</span></label>
                                     <input type="time"
                                         class="form-control"
                                         id="clock_in_end_time"
                                         name="clock_in_end_time"
                                         value="<?php echo htmlspecialchars($settings['clock_in_end_time'] ?? '09:00:00'); ?>"
                                         required>
-                                    <small class="text-muted">Waktu paling lambat member dianggap Clock In tepat waktu.</small>
+                                    <small class="text-muted">The latest time a member can Clock In before being considered late.</small>
                                 </div>
                             </div>
 
                             <div class="col-md-4">
                                 <div class="mb-3">
-                                    <label for="clock_out_start_time" class="form-label">Clock Out Start Time (WIB) <span class="text-danger">*</span></label>
+                                    <label for="clock_out_start_time" class="form-label">Clock Out Start Time <span class="text-danger">*</span></label>
                                     <input type="time"
                                         class="form-control"
                                         id="clock_out_start_time"
                                         name="clock_out_start_time"
                                         value="<?php echo htmlspecialchars($settings['clock_out_start_time'] ?? '15:00:00'); ?>"
                                         required>
-                                    <small class="text-muted">Waktu paling awal member Clock Out.</small>
+                                    <small class="text-muted">The earliest time a member can Clock Out.</small>
                                 </div>
                             </div>
                         </div>
@@ -106,5 +106,53 @@ include __DIR__ . '/../../../includes/admin_header.php';
 </div>
 
 <?php
+ob_start();
+?>
+
+<script>
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.mp3");
+
+    $(document).ready(function() {
+        // 4. Menampilkan notifikasi dari flash message
+        const flashData = $('#flash-data');
+        if (flashData.length) {
+            const type = flashData.data('type');
+            const message = flashData.data('message');
+
+            let iconType = 'info';
+            let titleText = 'Notification';
+
+            if (type === 'success') {
+                iconType = 'success';
+                titleText = 'Success!';
+            } else if (type === 'danger') {
+                iconType = 'error';
+                titleText = 'Gagal!';
+            } else if (type === 'warning') {
+                iconType = 'warning';
+                titleText = 'Peringatan!';
+            }
+
+            // Buat objek audio
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {
+                    console.warn(`Audio blocked by browser (Type: ${type}).`, error);
+                });
+            }
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: message,
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+    });
+</script>
+
+<?php
+$additional_js = ob_get_clean();
 include __DIR__ . '/../../../includes/admin_footer.php';
 ?>

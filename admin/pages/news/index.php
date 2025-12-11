@@ -95,14 +95,6 @@ include __DIR__ . '/../../../includes/admin_header.php';
     </div>
 </div>
 
-<!-- 3. Get type dan message dari controller -->
-<?php if ($flash): ?>
-    <div id="flash-data"
-        data-type="<?php echo $flash['type']; ?>"
-        data-message="<?php echo $flash['message']; ?>">
-    </div>
-<?php endif; ?>
-
 <?php
 ob_start();
 ?>
@@ -122,7 +114,7 @@ ob_start();
 
             if (type === 'success') {
                 iconType = 'success';
-                titleText = 'Berhasil!';
+                titleText = 'Success!';
             } else if (type === 'danger') {
                 iconType = 'error';
                 titleText = 'Gagal!';
@@ -216,7 +208,6 @@ ob_start();
                     orderable: false,
                     searchable: false,
                     className: "text-center",
-                    // 1.Ubah ke btn-delete
                     render: function(data, type, row) {
                         return `
                             <div class="btn-group" role="group">
