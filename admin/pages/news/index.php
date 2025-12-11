@@ -108,7 +108,7 @@ ob_start();
 ?>
 
 <script>
-    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.wav");
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.mp3");
 
     $(document).ready(function() {
         // 4. Menampilkan notifikasi dari flash message
