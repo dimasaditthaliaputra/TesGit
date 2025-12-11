@@ -44,7 +44,7 @@ class AttendanceSetting {
                   SET clock_in_start_time = :cist,
                       clock_in_end_time = :ciet,
                       clock_out_start_time = :cost,
-                      updated_at = NOW() 
+                      updated_at = :updated_at 
                   WHERE id = 1
                   RETURNING updated_at";
 
@@ -54,6 +54,7 @@ class AttendanceSetting {
         $stmt->bindParam(':cist', $this->clock_in_start_time);
         $stmt->bindParam(':ciet', $this->clock_in_end_time);
         $stmt->bindParam(':cost', $this->clock_out_start_time);
+        $stmt->bindParam(':updated_at', date('Y-m-d H:i:s'));
         
         if ($stmt->execute()) {
             $row = $stmt->fetch();
