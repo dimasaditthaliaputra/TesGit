@@ -35,6 +35,22 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
     <style>
+        /* HEADER HERO (Konsisten dengan halaman lain) */
+        .news-hero {
+            background: var(--primary-color) !important;
+            color: var(--text-light);
+            position: relative;
+            min-height: 70vh;
+
+            padding-top: clamp(110px, 10vw, 160px);
+            padding-bottom: clamp(40px, 6vw, 90px);
+
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: none;
+        }
+
         /* CARD STYLE */
         .news-card {
             border: none;
@@ -109,7 +125,7 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
-            <span class="badge-hero">News & Updates</span>
+            <span class="btn btn-small1 text-light rounded-pill mb-3">News & Updates</span>
             <h1 class="display-5 fw-bold mb-3">Latest News</h1>
             <p class="lead opacity-75">
                 Latest information about activities, research, and achievements of InLET Laboratory.
