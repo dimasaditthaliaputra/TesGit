@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php
 // Cek jika $db belum didefinisikan
 if (!isset($db)) {
@@ -36,6 +37,13 @@ if ($db) {
         <div class="row row-cols-1 row-cols-md-5 g-4 mb-4 text-start"> 
             
             <div class="col"> 
+=======
+<!-- Footer -->
+<footer class="footer bg-primary py-5 mt-5">
+    <div class="container">
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+>>>>>>> 0e24f584b5053c95cba43afbf843976a0e3b0321
                 <h6 class="fw-bold mb-3">About</h6>
                 <ul class="list-unstyled">
                     <li><a href="#" class="text-white-50 text-decoration-none">About InLET</a></li>

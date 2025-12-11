@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: public/news.php
  * FUNGSI: Menampilkan Daftar Berita (News List)
@@ -23,6 +24,7 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,41 +35,6 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
     <style>
-        :root {
-            --primary-color: #3967F8;
-            --primary-light: #5a7ee0;
-            --primary-dark: #2d4aa8;
-            --accent-color: #ff6b35;
-            --text-primary: #1a1a1a;
-            --text-secondary: #666666;
-            --text-light: #f5f7fa;
-            --text-gradient: linear-gradient(to bottom, #ffffff 0%, #cfe0ff 55%, #6f8fff 100%);
-            --bg-light: #f5f7fa;
-            --border-color: #3967F880;
-            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-        /* HEADER HERO (Konsisten dengan halaman lain) */
-        .news-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 5rem;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .badge-hero {
-            background-color: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 6px 20px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 1rem;
-            color: var(--text-light);
-        }
-
         /* CARD STYLE */
         .news-card {
             border: none;
@@ -76,7 +43,7 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             height: 100%;
             background: #fff;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
         }
 
         .news-card:hover {
@@ -135,21 +102,18 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
     </style>
 </head>
+
 <body>
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="news-hero text-center">
+    <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
             <span class="badge-hero">News & Updates</span>
             <h1 class="display-5 fw-bold mb-3">Latest News</h1>
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <p class="lead opacity-75" style="font-size: 1.1rem;">
-                        Latest information about activities, research, and achievements of InLET Laboratory.
-                    </p>
-                </div>
-            </div>
+            <p class="lead opacity-75">
+                Latest information about activities, research, and achievements of InLET Laboratory.
+            </p>
         </div>
     </section>
 
@@ -161,39 +125,39 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <div class="col-md-6 col-lg-4">
                             <div class="news-card">
                                 <?php
-                                    // Cek Gambar
-                                    if (!empty($news['image_name'])) {
-                                        // Asumsi folder gambar berita ada di assets/images/news/
-                                        $img_src = BASE_URL . 'uploads/news/' . $news['image_name'];
-                                    } else {
-                                        // Placeholder jika tidak ada gambar
-                                        $img_src = 'https://placehold.co/600x400?text=No+Image';
-                                    }
-                                    
-                                    // Format Tanggal
-                                    $date = date('d F Y', strtotime($news['publish_date']));
-                                    
-                                    // Potong isi berita
-                                    $excerpt = substr(strip_tags($news['content']), 0, 100) . '...';
+                                // Cek Gambar
+                                if (!empty($news['image_name'])) {
+                                    // Asumsi folder gambar berita ada di assets/images/news/
+                                    $img_src = BASE_URL . 'uploads/news/' . $news['image_name'];
+                                } else {
+                                    // Placeholder jika tidak ada gambar
+                                    $img_src = 'https://placehold.co/600x400?text=No+Image';
+                                }
+
+                                // Format Tanggal
+                                $date = date('d F Y', strtotime($news['publish_date']));
+
+                                // Potong isi berita
+                                $excerpt = substr(strip_tags($news['content']), 0, 100) . '...';
                                 ?>
-                                
+
                                 <img src="<?php echo $img_src; ?>" alt="<?php echo htmlspecialchars($news['title']); ?>">
-                                
+
                                 <div class="card-body p-4 d-flex flex-column">
                                     <span class="news-date">
                                         <i class="bi bi-calendar3 me-2"></i> <?php echo $date; ?>
                                     </span>
-                                    
+
                                     <h5 class="news-title">
                                         <?php echo htmlspecialchars($news['title']); ?>
                                     </h5>
-                                    
+
                                     <p class="news-excerpt">
                                         <?php echo htmlspecialchars($excerpt); ?>
                                     </p>
-                                    
+
                                     <div class="mt-auto">
-                                        <a href="news_detail.php?id=<?php echo $news['id']; ?>" class="btn-                 Read More <i class="bi bi-arrow-right ms-2"></i>
+                                        <a href="news_detail.php?id=<?php echo $news['id']; ?>" class="btn-                 Read More <i class=" bi bi-arrow-right ms-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -208,11 +172,12 @@ $news_list = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
     </section>
-    
+
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="<?php echo BASE_URL; ?>assets/js/main.js"></script>
 </body>
+
 </html>

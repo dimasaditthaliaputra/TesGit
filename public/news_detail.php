@@ -45,14 +45,6 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        /* HEADER HERO */
-        .detail-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 4rem;
-        }
-
         .meta-info {
             font-size: 0.95rem;
             opacity: 0.9;
@@ -104,7 +96,7 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="detail-hero text-center">
+    <section class="page-hero text-center">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-10">

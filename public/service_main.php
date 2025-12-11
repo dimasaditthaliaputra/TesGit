@@ -54,37 +54,6 @@ if (isset($_GET['track_code'])) {
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        :root {
-            --primary-color: #3967F8;
-            --primary-light: #5a7ee0;
-            --text-light: #f5f7fa;
-            --btn-orange: #fd7e14;
-            /* Warna Oren Baru */
-            --btn-orange-hover: #e36d0d;
-        }
-
-        /* --- HERO SECTION --- */
-        .service-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 5rem;
-            position: relative;
-        }
-
-        .hero-badge {
-            /* Translated: Fasilitas & Layanan */
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 1rem;
-            color: white;
-        }
-
         /* --- ROOM CARD STYLE --- */
         .room-card {
             border: none;
@@ -286,17 +255,13 @@ if (isset($_GET['track_code'])) {
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="service-hero text-center">
+    <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
             <span class="hero-badge">Facilities & Services</span>
-            <h1 class="display-4 fw-bold mb-3">Our Services</h1>
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <p class="lead opacity-75">
-                        A list of laboratory facilities ready to support your academic and research activities.
-                    </p>
-                </div>
-            </div>
+            <h1 class="display-5 fw-bold mb-3">Our Services</h1>
+            <p class="lead opacity-75">
+                A list of laboratory facilities ready to support your academic and research activities.
+            </p>
         </div>
     </section>
 
