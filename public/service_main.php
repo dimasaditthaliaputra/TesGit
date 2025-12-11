@@ -8,6 +8,7 @@
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/database.php';
 
+// Translated: Service - Lab InLET
 $page_title = 'Service - Lab InLET';
 $database = new Database();
 $db = $database->getConnection();
@@ -32,56 +33,27 @@ if (isset($_GET['track_code'])) {
     $stmt_track->execute([':code' => $code]);
     $track_result = $stmt_track->fetch(PDO::FETCH_ASSOC);
 
+    // Translated: Kode Booking <b>...</b> tidak ditemukan.
     if (!$track_result) {
-        $track_error = "Kode Booking <b>" . htmlspecialchars($code) . "</b> tidak ditemukan.";
+        $track_error = "Booking Code <b>" . htmlspecialchars($code) . "</b> not found.";
     }
 }
 ?>
 
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $page_title; ?></title>
-
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/logo/logo.svg">
+
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        :root {
-            --primary-color: #3967F8;
-            --primary-light: #5a7ee0;
-            --text-light: #f5f7fa;
-            --btn-orange: #fd7e14;
-            /* Warna Oren Baru */
-            --btn-orange-hover: #e36d0d;
-        }
-
-        /* --- HERO SECTION --- */
-        .service-hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-            color: var(--text-light);
-            padding-top: 8rem;
-            padding-bottom: 5rem;
-            position: relative;
-        }
-
-        .hero-badge {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 8px 24px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 1rem;
-            color: white;
-        }
-
         /* --- ROOM CARD STYLE --- */
         .room-card {
             border: none;
@@ -283,17 +255,13 @@ if (isset($_GET['track_code'])) {
 
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
 
-    <section class="service-hero text-center">
+    <section class="page-hero text-center">
         <div class="container position-relative" style="z-index: 2;">
-            <span class="hero-badge">Fasilitas & Layanan</span>
-            <h1 class="display-4 fw-bold mb-3">Our Services</h1>
-            <div class="row justify-content-center">
-                <div class="col-md-8">
-                    <p class="lead opacity-75">
-                        Daftar fasilitas laboratorium yang siap mendukung kegiatan akademik dan penelitian Anda.
-                    </p>
-                </div>
-            </div>
+            <span class="hero-badge">Facilities & Services</span>
+            <h1 class="display-5 fw-bold mb-3">Our Services</h1>
+            <p class="lead opacity-75">
+                A list of laboratory facilities ready to support your academic and research activities.
+            </p>
         </div>
     </section>
 
@@ -304,7 +272,7 @@ if (isset($_GET['track_code'])) {
                 <div class="col-12">
                     <div class="section-title-wrapper">
                         <h2 class="section-title">Laboratory Rooms</h2>
-                        <p class="text-muted m-0">Ruangan yang tersedia untuk praktikum dan riset</p>
+                        <p class="text-muted m-0">Rooms available for practicum and research</p>
                     </div>
                 </div>
             </div>
@@ -328,12 +296,12 @@ if (isset($_GET['track_code'])) {
                                             <?php echo htmlspecialchars($row['location']); ?>
                                         </div>
                                         <div class="text-muted small">
-                                            <i class="bi bi-people-fill me-2"></i> Kapasitas: <?php echo $row['capacity']; ?> Orang
+                                            <i class="bi bi-people-fill me-2"></i> Capacity: <?php echo $row['capacity']; ?> People
                                         </div>
                                     </div>
 
                                     <a href="service.php?room_id=<?php echo $row['id_room']; ?>" class="btn-show-more">
-                                        Detail Ruangan <i class="bi bi-arrow-right"></i>
+                                        Room Details <i class="bi bi-arrow-right"></i>
                                     </a>
                                 </div>
                             </div>
@@ -342,7 +310,7 @@ if (isset($_GET['track_code'])) {
                 <?php else: ?>
                     <div class="col-12 text-center py-5">
                         <i class="bi bi-building-slash display-1 text-muted mb-3 d-block"></i>
-                        <h5 class="text-muted">Belum ada data ruangan tersedia.</h5>
+                        <h5 class="text-muted">No room data available yet.</h5>
                     </div>
                 <?php endif; ?>
             </div>
@@ -353,13 +321,13 @@ if (isset($_GET['track_code'])) {
         <div class="container">
             <div class="tracking-box">
                 <div class="text-center mb-4">
-                    <h5 class="fw-bold mb-2 text-primary"><i class="bi bi-search"></i> Cek Status Booking</h5>
-                    <p class="text-muted small">Masukkan Kode Booking Anda untuk melihat status persetujuan.</p>
+                    <h5 class="fw-bold mb-2 text-primary"><i class="bi bi-search"></i> Check Booking Status</h5>
+                    <p class="text-muted small">Enter your Booking Code to view the approval status.</p>
                 </div>
 
                 <form action="#cek-status" method="GET" class="input-group mb-4">
-                    <input type="text" name="track_code" class="form-control form-control-lg" placeholder="Contoh: BK-2025..." value="<?php echo isset($_GET['track_code']) ? htmlspecialchars($_GET['track_code']) : ''; ?>" required>
-                    <button type="submit" class="btn btn-primary px-4">Lacak</button>
+                    <input type="text" name="track_code" class="form-control form-control-lg" placeholder="Example: BK-2025..." value="<?php echo isset($_GET['track_code']) ? htmlspecialchars($_GET['track_code']) : ''; ?>" required>
+                    <button type="submit" class="btn btn-primary px-4">Track</button>
                 </form>
 
                 <?php if ($track_error): ?>
@@ -372,17 +340,17 @@ if (isset($_GET['track_code'])) {
                 <?php if ($track_result): ?>
                     <div class="card border-0 shadow-sm p-4 bg-white mt-3" style="background: #f8f9fa !important;">
                         <div class="d-flex justify-content-between border-bottom pb-3 mb-3">
-                            <h6 class="fw-bold text-dark m-0">Detail Peminjam</h6>
+                            <h6 class="fw-bold text-dark m-0">Borrower Details</h6>
                             <span class="badge bg-primary fs-6"><?php echo htmlspecialchars($track_result['booking_code']); ?></span>
                         </div>
 
                         <div class="row mb-4">
-                            <div class="col-md-4 mb-2"><small class="text-muted d-block">Nama</small><span class="fw-bold"><?php echo htmlspecialchars($track_result['name']); ?></span></div>
-                            <div class="col-md-4 mb-2"><small class="text-muted d-block">Kegiatan</small><span class="fw-bold"><?php echo htmlspecialchars($track_result['activity_name']); ?></span></div>
-                            <div class="col-md-4 mb-2"><small class="text-muted d-block">Tanggal</small><span class="fw-bold text-primary"><?php echo date('d M Y', strtotime($track_result['date_start'])); ?></span></div>
+                            <div class="col-md-4 mb-2"><small class="text-muted d-block">Name</small><span class="fw-bold"><?php echo htmlspecialchars($track_result['name']); ?></span></div>
+                            <div class="col-md-4 mb-2"><small class="text-muted d-block">Activity</small><span class="fw-bold"><?php echo htmlspecialchars($track_result['activity_name']); ?></span></div>
+                            <div class="col-md-4 mb-2"><small class="text-muted d-block">Date</small><span class="fw-bold text-primary"><?php echo date('d M Y', strtotime($track_result['date_start'])); ?></span></div>
                         </div>
 
-                        <h6 class="fw-bold text-dark border-bottom pb-2 mb-4">Riwayat Status</h6>
+                        <h6 class="fw-bold text-dark border-bottom pb-2 mb-4">Status History</h6>
 
                         <div class="timeline">
                             <?php
@@ -398,29 +366,33 @@ if (isset($_GET['track_code'])) {
                             $step3_active = ($isApproved || $isRejected || $isDone);
                             $step4_active = ($isDone);
 
-                            $badge2 = "Menunggu";
-                            if ($inReview) $badge2 = "Sedang Proses";
-                            if ($isApproved || $isRejected || $isDone) $badge2 = "Selesai";
+                            // Translated: Menunggu -> Waiting, Sedang Proses -> In Process, Selesai -> Complete
+                            $badge2 = "Waiting";
+                            if ($inReview) $badge2 = "In Process";
+                            if ($isApproved || $isRejected || $isDone) $badge2 = "Complete";
 
+                            // Translated: Disetujui -> Approved, Ditolak -> Rejected
                             $badge3 = "-";
-                            if ($isApproved || $isDone) $badge3 = "Disetujui";
-                            if ($isRejected) $badge3 = "Ditolak";
+                            if ($isApproved || $isDone) $badge3 = "Approved";
+                            if ($isRejected) $badge3 = "Rejected";
 
+                            // Translated: Terlaksana -> Executed
                             $badge4 = "-";
-                            if ($isDone) $badge4 = "Terlaksana";
+                            if ($isDone) $badge4 = "Executed";
                             ?>
 
                             <div class="timeline-item active">
-                                <div class="time-title">Permintaan Terkirim</div>
-                                <span class="time-desc">Data booking telah berhasil masuk ke sistem kami.</span>
-                                <div class="status-badge">Terkirim</div>
+                                <div class="time-title">Request Sent</div>
+                                <span class="time-desc">Booking data has successfully entered our system.</span>
+                                <div class="status-badge">Sent</div>
                             </div>
 
                             <div class="timeline-item <?php echo $step2_active ? 'active' : ''; ?>">
-                                <div class="time-title">Verifikasi Admin</div>
+                                <div class="time-title">Admin Verification</div>
                                 <span class="time-desc">
-                                    <?php if ($isPending) echo "Menunggu antrian verifikasi.";
-                                    else echo "Berkas sedang diperiksa oleh Admin."; ?>
+                                    <?php if ($isPending) echo "Waiting for verification queue.";
+                                    // Translated: Berkas sedang diperiksa oleh Admin. -> Files are being checked by Admin.
+                                    else echo "Files are being checked by Admin."; ?>
                                 </span>
                                 <div class="status-badge"><?php echo $badge2; ?></div>
                             </div>
@@ -428,21 +400,23 @@ if (isset($_GET['track_code'])) {
                             <div class="timeline-item <?php if ($isRejected) echo 'rejected';
                                                         elseif ($step3_active) echo 'active'; ?>">
                                 <div class="time-title">
-                                    <?php if ($isRejected) echo "Ditolak";
-                                    elseif ($step3_active) echo "Disetujui";
-                                    else echo "Keputusan Admin"; ?>
+                                    <?php if ($isRejected) echo "Rejected";
+                                    elseif ($step3_active) echo "Approved";
+                                    else echo "Admin Decision"; ?>
                                 </div>
                                 <span class="time-desc">
-                                    <?php if ($isRejected) echo "Mohon maaf, pengajuan Anda ditolak.";
-                                    elseif ($step3_active) echo "Jadwal telah dikonfirmasi dan disetujui.";
-                                    else echo "Menunggu persetujuan akhir."; ?>
+                                    <?php if ($isRejected) echo "We apologize, your submission was rejected.";
+                                    // Translated: Jadwal telah dikonfirmasi dan disetujui. -> Schedule has been confirmed and approved.
+                                    elseif ($step3_active) echo "Schedule has been confirmed and approved.";
+                                    // Translated: Menunggu persetujuan akhir. -> Waiting for final approval.
+                                    else echo "Waiting for final approval."; ?>
                                 </span>
                                 <div class="status-badge"><?php echo $badge3; ?></div>
                             </div>
 
                             <div class="timeline-item <?php echo $step4_active ? 'active' : ''; ?>">
-                                <div class="time-title">Selesai</div>
-                                <span class="time-desc">Kegiatan telah terlaksana dengan baik.</span>
+                                <div class="time-title">Completed</div>
+                                <span class="time-desc">Activity has been executed successfully.</span>
                                 <div class="status-badge"><?php echo $badge4; ?></div>
                             </div>
                         </div>
@@ -451,12 +425,12 @@ if (isset($_GET['track_code'])) {
             </div>
         </div>
     </section>
-    
+
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-
+    <script src="<?php echo BASE_URL; ?>assets/js/main.js"></script>
 </body>
 
 </html>
