@@ -29,7 +29,7 @@
     </div>
 </section>
 
-<section id="research" class="research-section bg-light">
+<section id="research" class="research-section">
     <div class="container text-center">
         <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-box-seam-fill"></i> &nbsp;Lab Products & Equipments</button>
         <h1 style="font-size: 48px" class="fw-medium mb-2">Smart Research</h1>
@@ -63,7 +63,6 @@
                 $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 foreach ($items as $item) {
-                    // Tentukan background image
                     $bg_style = "";
                     if (!empty($item['image_name'])) {
                         if ($item['type'] === 'Product') {
@@ -74,17 +73,19 @@
                         $bg_style = "background-image: url('$img_url');";
                     }
 
-                    // Link untuk product
                     $link = (!empty($item['link']) && $item['type'] === 'Product') ? $item['link'] : '#';
                     $is_clickable = (!empty($item['link']) && $item['type'] === 'Product');
 
-                    echo '<div class="col-lg-4 col-md-6">';
+                    echo '<div class="col-lg-6 col-md-6">';
 
                     if ($is_clickable) {
                         echo '<a href="' . $link . '" target="_blank" class="item-card ' . (!empty($item['image_name']) ? 'item-card-bg' : '') . '" style="' . $bg_style . '">';
                     } else {
                         echo '<div class="item-card ' . (!empty($item['image_name']) ? 'item-card-bg' : '') . '" style="' . $bg_style . '">';
                     }
+
+                    echo '<div class="blob-glass blob-top-left"></div>';
+                    echo '<div class="blob-glass blob-bottom-right"></div>';
 
                     echo '<div class="item-content">
                             <h3 class="item-title">' . htmlspecialchars($item['name']) . '</h3>
@@ -108,54 +109,96 @@
 </section>
 
 
-<section id="pillars" class="pillars-section py-5 bg-white">
+<?php
+$features = [];
+$errorMsg = '';
+try {
+    $sql = "SELECT id, title, description, icon_image FROM pilar ORDER BY id";
+    $stmt = $db->prepare($sql);
+    $stmt->execute();
+    $features = $stmt->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $errorMsg = $e->getMessage();
+}
+
+$totalPillars = count($features);
+
+
+if (class_exists('NumberFormatter')) {
+    $f = new NumberFormatter("en", NumberFormatter::SPELLOUT);
+    $countWord = ucfirst($f->format($totalPillars));
+} else {
+    $words = [
+        1 => 'One',
+        2 => 'Two',
+        3 => 'Three',
+        4 => 'Four',
+        5 => 'Five',
+        6 => 'Six',
+        7 => 'Seven',
+        8 => 'Eight',
+        9 => 'Nine',
+        10 => 'Ten'
+    ];
+    $countWord = $words[$totalPillars] ?? $totalPillars;
+}
+?>
+
+<section id="pillars" class="pillars-section py-5">
     <div class="container">
+
         <div class="text-center mb-5">
-            <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-lightbulb-fill"></i> &nbsp;4 Main Pillars</button>
-            <h1 style="font-size: 48px" class="fw-medium mb-2">Four Pillars</h1>
+            <button class="btn btn-small2 text-primary rounded-pill">
+                <i class="bi bi-lightbulb-fill"></i> &nbsp;<?= $totalPillars ?> Main Pillars
+            </button>
+
+            <h1 style="font-size: 48px" class="fw-medium mb-2"><?= $countWord ?> Pillars</h1>
             <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">One Vision of Innovation</h1>
+
             <p class="text-muted mb-5">Platforms and applications developed to support modern learning<br>and digital transformation in education</p>
         </div>
-        <?php
-        try {
-            $sql = "SELECT id, title, description, icon_image FROM pilar ORDER BY id";
-            $stmt = $db->prepare($sql);
-            $stmt->execute();
-            $features = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+        <?php if ($errorMsg): ?>
+            <div class="alert alert-danger">Error loading features: <?= htmlspecialchars($errorMsg) ?></div>
+        <?php else: ?>
+            <?php
             $counter = 0;
-            foreach ($features as $feature) {
+            foreach ($features as $feature):
+                // Tentukan class untuk zig-zag layout (gambar kiri/kanan bergantian)
                 $flexClass = ($counter % 2 == 1) ? 'flex-row-reverse' : '';
 
                 // Path gambar icon
                 $iconPath = BASE_URL . 'uploads/pilar/' . htmlspecialchars($feature['icon_image']);
+            ?>
+                <div class="pillar-item-wrapper mb-5 pb-3">
+                    <div class="pillar-card d-flex <?= $flexClass ?>">
 
-                echo '<div class="row align-items-center mb-5 pb-3 ' . $flexClass . '">
-                    <div class="col-lg-8 mb-4 mb-lg-0">
-                        <div class="pillar-text-content">
-                            <h2 class="pillar-title text-primary">' . htmlspecialchars($feature['title']) . '</h2>
-                            <p class="pillar-description text-secondary">' . htmlspecialchars($feature['description']) . '</p>
+                        <div class="pillar-text-col">
+                            <h2 class="pillar-title"><?= htmlspecialchars($feature['title']) ?></h2>
+                            <p class="pillar-description"><?= htmlspecialchars($feature['description']) ?></p>
                         </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="pillar-card">
-                            <img src="' . $iconPath . '" alt="' . htmlspecialchars($feature['title']) . '" class="pillar-card-img">
+
+                        <div class="pillar-image-col">
+                            <div class="pillar-placeholder-bg">
+                                <img src="<?= $iconPath ?>" alt="<?= htmlspecialchars($feature['title']) ?>" class="pillar-card-img">
+                            </div>
                         </div>
+
                     </div>
-                </div>';
+                </div>
+            <?php
                 $counter++;
-            }
-        } catch (PDOException $e) {
-            echo '<div class="alert alert-danger">Error loading features: ' . htmlspecialchars($e->getMessage()) . '</div>';
-        }
-        ?>
+            endforeach;
+            ?>
+        <?php endif; ?>
+
     </div>
 </section>
 
-<section id="work-in-progress" class="wip-section py-5 bg-light">
+<section id="work-in-progress" class="wip-section py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-code-square"></i>  Ongoing Development</button>
+            <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-code-square"></i> Ongoing Development</button>
             <h1 style="font-size: 48px" class="fw-medium mb-2">Work in Progress</h1>
             <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Future Innovation</h1>
             <p class="text-muted mb-5">Research and application development projects currently running in our lab.</p>
@@ -311,9 +354,9 @@
     </div>
 </section>
 
-<section class="collaboration-section py-5 bg-white">
+<section class="collaboration-section py-5">
     <div class="container text-center">
-        <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-handshake"></i>Partnerships</button>
+        <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-people-fill"></i> Partnerships</button>
         <h1 style="font-size: 48px" class="fw-medium mb-2">Powered by Collaboration</h1>
         <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Designed for Impact</h1>
         <p class="text-muted mb-5">Building partnerships with leading institutions worldwide</p>
@@ -335,6 +378,11 @@
 
                     echo '<div class="col-6 col-md-3 d-flex">';
                     echo '<a href="' . $link . '" target="_blank" class="collaboration-card w-100 text-decoration-none">';
+
+                    // --- PENAMBAHAN BLOB DI SINI ---
+                    echo '<div class="card-blob blob-top-left"></div>';
+                    echo '<div class="card-blob blob-top-right"></div>';
+                    // -----------------------------
 
                     // 1. Tampilkan Logo (Jika ada)
                     echo '<div class="partner-logo-wrapper mb-3">';
@@ -359,7 +407,7 @@
     </div>
 </section>
 
-<section id="news" class="news-section py-5 bg-light">
+<section id="news" class="news-section py-5">
     <div class="container">
         <div class="text-center mb-5">
             <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-newspaper"></i> &nbsp;News</button>
@@ -370,29 +418,43 @@
         <div class="row g-4">
             <?php
             try {
-                $sql = "SELECT id, title, content, image_name, publish_date FROM news WHERE is_publish = TRUE ORDER BY publish_date DESC LIMIT 3";
+                $sql = "SELECT id, title, content, image_name, publish_date FROM news WHERE is_publish = TRUE ORDER BY publish_date DESC LIMIT 6";
                 $stmt = $db->prepare($sql);
                 $stmt->execute();
                 $news = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 foreach ($news as $article) {
                     $iconPath = BASE_URL . 'uploads/news/' . htmlspecialchars($article['image_name']);
-                    $date = date('F d, Y', strtotime($article['publish_date']));
-                    $excerpt = substr($article['content'], 0, 100) . '...';
+                    $date = date('d F Y', strtotime($article['publish_date']));
+                    $link = 'news_detail.php?id=' . $article['id'];
 
-                    echo '<div class="col-md-4">
-                        <div class="card border-0 shadow-sm h-100 news-card">
-                            <img src="' . $iconPath . '" alt="' . htmlspecialchars($article['image_name']) . '" class="card-img-top">
-                            <div class="card-body">
-                                <p class="small text-muted">' . htmlspecialchars($date) . '</p>
-                                <h5 class="card-title fw-bold">' . htmlspecialchars($article['title']) . '</h5>
-                                <p class="card-text text-secondary">' . htmlspecialchars($excerpt) . '</p>
+                    // Variabel $excerpt sudah tidak digunakan lagi
+
+                    echo '<div class="col-md-4 d-flex">
+                            <div class="news-card w-100 d-flex flex-column">
+                            
+                                <div class="news-img-wrapper">
+                                <a href="' . $link . '" class="d-block">
+                                    <img src="' . $iconPath . '" alt="' . htmlspecialchars($article['title']) . '" class="news-img">
+                                </a>
+                                </div>
+                            
+                                <div class="card-body-custom flex-grow-1 d-flex flex-column">
+                                <p class="news-date">' . htmlspecialchars($date) . '</p>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-start">
+                                    <a href="' . $link . '" class="news-title-link">
+                                    <h2 class="news-title">' . htmlspecialchars($article['title']) . '</h2>
+                                    </a>
+                                </div>
+                                </div>
+                            
+                                <div class="card-footer-link">
+                                <a href="' . $link . '" class="read-article-link">
+                                    <i class="bi bi-arrow-right"></i> Read Article
+                                </a>
+                                </div>
                             </div>
-                            <div class="card-footer bg-white border-0">
-                                <a href="news_detail.php?id=' . $article['id'] . '" class="text-primary text-decoration-none">Read more →</a>
-                            </div>
-                        </div>
-                    </div>';
+                            </div>';
                 }
             } catch (PDOException $e) {
                 echo '<div class="alert alert-danger">Error loading news: ' . htmlspecialchars($e->getMessage()) . '</div>';
@@ -400,15 +462,17 @@
             ?>
         </div>
         <div class="text-center mt-5">
-            <a href="news.php" class="btn btn-news btn-lg">View All News</a>
+            <a href="news.php" class="btn btn-news btn-lg">
+                <i class="bi bi-plus"></i> Load More News
+            </a>
         </div>
     </div>
 </section>
 
-<section id="team" class="team-section py-5 bg-white">
+<section id="team" class="team-section py-5">
     <div class="container">
         <div class="text-center mb-5">
-            <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-people-fill"></i>  Meet Our Team</button>
+            <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-people-fill"></i> Meet Our Team</button>
             <h1 style="font-size: 48px" class="fw-medium mb-2">Our Team</h1>
             <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Researchers & Educators</h1>
             <p class="text-muted mb-5">Meet the talented researchers who drive our research and innovation</p>
@@ -424,27 +488,23 @@
             ?>
 
                     <div class="slider-item">
-                        <div class="card border-0 text-center h-100 team-card mx-2 d-flex flex-column">
+                        <div class="card border-0 h-100 team-card mx-2">
 
                             <div class="team-image-wrapper mx-auto mt-4 flex-shrink-0">
                                 <img src="<?php echo $img_src; ?>" alt="<?php echo htmlspecialchars($staff['name']); ?>" class="team-image">
                             </div>
 
-                            <div class="card-body d-flex flex-column h-100">
+                            <div class="card-body d-flex flex-column justify-content-center align-items-center h-100 pt-5 pb-4">
 
-                                <h5 class="card-title fw-bold mt-4 staff-name-landing">
+                                <p class="staff-role-landing staff-position-new mb-1">
+                                    <?php echo htmlspecialchars($staff['position'] ?? 'Staff'); ?>
+                                </p>
+
+                                <h5 class="card-title staff-name-landing staff-name-new">
                                     <?php echo htmlspecialchars($staff['name']); ?>
                                 </h5>
 
-                                <p class="staff-role-landing fw-bold mb-2 text-muted">
-                                    <?php echo htmlspecialchars($staff['position'] ?? '-'); ?>
-                                </p>
-
-                                <p class="card-text small text-secondary mb-3">
-                                    <?php echo htmlspecialchars(substr($staff['bio'] ?? '', 0, 100)) . '...'; ?>
-                                </p>
-
-                                <div class="social-links mt-auto w-100 pt-2">
+                                <div class="social-links">
                                     <a href="staff-detail.php?id=<?php echo $staff['id']; ?>" class="profile-btn">
                                         <i class="bi bi-plus-lg"></i> Show Profile
                                     </a>
@@ -462,11 +522,11 @@
         </div>
 
         <div class="navigation-controls">
-            <button class="nav-btn" id="prevBtn" onclick="previousSlide()">
+            <button class="nav-btn" id="prevBtn">
                 <i class="bi bi-chevron-left"></i>
             </button>
             <span class="swipe-text">Click to Swipe</span>
-            <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
+            <button class="nav-btn" id="nextBtn">
                 <i class="bi bi-chevron-right"></i>
             </button>
         </div>
