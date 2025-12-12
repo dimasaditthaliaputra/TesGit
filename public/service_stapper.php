@@ -3,6 +3,7 @@
 /**
  * FILE: public/service_stapper.php
  * FITUR: Booking Ruang + Pinjam Alat (Tanpa Qty) + Upload + Tracking
+ * UPDATES: Animated Stepper & Modern UI
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -11,6 +12,8 @@ require_once __DIR__ . '/../includes/database.php';
 $database = new Database();
 $db = $database->getConnection();
 
+$page_title = 'Booking Form';
+
 // --- 1. DATA PENDUKUNG ---
 
 // A. Header Ruangan
@@ -18,14 +21,13 @@ $selected_room_id = isset($_GET['room_id']) ? $_GET['room_id'] : 1;
 $stmt_header = $db->prepare("SELECT room_name FROM lab_rooms WHERE id_room = :id");
 $stmt_header->execute([':id' => $selected_room_id]);
 $data_header = $stmt_header->fetch(PDO::FETCH_ASSOC);
-// Translated: Laboratorium -> Laboratory
 $header_nama_ruangan = $data_header ? $data_header['room_name'] : 'Laboratory';
 
 // B. List Ruangan
 $stmt_rooms = $db->query("SELECT * FROM lab_rooms ORDER BY room_name ASC");
 $list_ruangan = $stmt_rooms->fetchAll(PDO::FETCH_ASSOC);
 
-// C. List Alat (Hanya dari tabel equipments)
+// C. List Alat
 $stmt_tools = $db->query("SELECT * FROM equipments ORDER BY equipment_name ASC");
 $list_alat = $stmt_tools->fetchAll(PDO::FETCH_ASSOC);
 
@@ -49,16 +51,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $status = 'Pending';
         $booking_code = 'BK-' . date('Ymd') . '-' . rand(1000, 9999);
 
-        // Upload File
+        // --- VALIDASI & UPLOAD FILE ---
         $file_name_db = null;
         if (isset($_FILES['booking_doc']) && $_FILES['booking_doc']['error'] === UPLOAD_ERR_OK) {
             $file_tmp = $_FILES['booking_doc']['tmp_name'];
             $file_ori = $_FILES['booking_doc']['name'];
+            $file_size = $_FILES['booking_doc']['size']; // bytes
             $file_ext = strtolower(pathinfo($file_ori, PATHINFO_EXTENSION));
+            
+            // 1. Validasi Ukuran (Max 500KB = 500 * 1024 bytes)
+            if ($file_size > (500 * 1024)) {
+                throw new Exception("File size too large. Maximum allowed is 500KB.");
+            }
+
+            // 2. Validasi Format
+            $allowed_ext = ['pdf', 'jpg', 'jpeg', 'png'];
+            if (!in_array($file_ext, $allowed_ext)) {
+                throw new Exception("Invalid file format. Only PDF, JPG, JPEG, and PNG are allowed.");
+            }
+
             $new_name = time() . '_' . uniqid() . '.' . $file_ext;
             $upload_dir = __DIR__ . '/../uploads/documents_booking/';
+            
             if (!is_dir($upload_dir)) mkdir($upload_dir, 0777, true);
-            move_uploaded_file($file_tmp, $upload_dir . $new_name);
+            
+            if (!move_uploaded_file($file_tmp, $upload_dir . $new_name)) {
+                throw new Exception("Failed to upload file.");
+            }
+            
             $file_name_db = $new_name;
         }
 
@@ -83,13 +103,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $booking_id = $db->lastInsertId();
 
-        // Insert Detail Alat (Hanya ID, tanpa Qty)
+        // Insert Detail Alat
         if (isset($_POST['tools']) && is_array($_POST['tools'])) {
             $sql_detail = "INSERT INTO detail_booking (booking_id, item_id) VALUES (:bid, :iid)";
             $stmt_detail = $db->prepare($sql_detail);
 
             foreach ($_POST['tools'] as $tool_id) {
-                // Langsung simpan ID alat yang dicentang
                 $stmt_detail->execute([':bid' => $booking_id, ':iid' => $tool_id]);
             }
         }
@@ -98,9 +117,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         header("Location: service_booking.php?code=" . $booking_code);
         exit;
+
     } catch (Exception $e) {
-        $db->rollBack();
-        echo "<script>alert('Error: " . $e->getMessage() . "');</script>";
+        if ($db->inTransaction()) $db->rollBack();
+        echo "<script>alert('Error: " . addslashes($e->getMessage()) . "'); window.history.back();</script>";
+        exit;
     }
 }
 ?>
@@ -114,62 +135,112 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title><?php echo $page_title; ?></title>
     <link rel="icon" type="image/svg+xml" href="<?php echo BASE_URL; ?>assets/logo/logo.svg">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
-    
+
     <style>
+        :root {
+            --primary-light: #f2f7ff;
+            --text-main: #25396f;
+            --text-muted: #7c8db5;
+            --border-color: #dfe5f1;
+        }
+
         body {
-            background-color: #f0f2f5;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f2f7ff;
+            color: var(--text-main);
         }
 
         .main-container {
-            max-width: 800px;
-            margin: 50px auto;
-            background: #fff;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-            border-top: 5px solid var(--primary-color);
+            max-width: 850px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative Header */
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-color), #6c5ce7);
         }
 
         .header-title {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
 
         .header-title h4 {
-            color: #333;
-            font-weight: 700;
-            margin-bottom: 5px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
         }
 
-        /* Stepper */
+        .header-title p {
+            color: var(--primary-color);
+            background: var(--primary-light);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* --- ANIMATED STEPPER STYLE --- */
         .stepper-wrapper {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
             position: relative;
-            padding: 0 10px;
+            z-index: 1;
         }
 
+        /* Garis Abu-abu (Background Line) */
         .stepper-wrapper::before {
             content: '';
             position: absolute;
+            top: 20px; /* Center with circle height */
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #e9ecef;
+            z-index: -1;
+            border-radius: 10px;
+        }
+
+        /* Garis Biru (Progress Line) - Width diatur via JS */
+        .progress-line {
+            position: absolute;
             top: 20px;
-            left: 10%;
-            width: 80%;
-            height: 3px;
-            background: #e0e0e0;
-            z-index: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary-color);
+            z-index: -1;
+            border-radius: 10px;
+            width: 0%; /* Default 0 */
+            transition: width 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
         .step-item {
             position: relative;
-            z-index: 1;
             text-align: center;
+            background: transparent; /* Transparan agar garis terlihat */
             width: 25%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .step-circle {
@@ -177,127 +248,267 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             height: 45px;
             border-radius: 50%;
             background: #fff;
-            border: 3px solid #e0e0e0;
+            border: 3px solid #e9ecef;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 10px auto;
-            font-size: 1.1rem;
-            color: #ccc;
-            transition: 0.3s;
-            font-weight: bold;
+            font-weight: 700;
+            color: #adb5bd;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+            transition: all 0.4s ease;
         }
 
         .step-text {
-            font-size: 0.8rem;
-            color: #999;
+            font-size: 0.75rem;
+            color: #adb5bd;
             font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: 0.3s ease;
+            background: #fff; /* Tutupi garis jika text panjang */
+            padding: 0 5px;
         }
 
+        /* Active State Animation (Pop/Bounce) */
         .step-item.active .step-circle {
             border-color: var(--primary-color);
             background: var(--primary-color);
             color: #fff;
-            box-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+            box-shadow: 0 0 0 5px var(--primary-light);
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
 
         .step-item.active .step-text {
             color: var(--primary-color);
+            font-weight: 700;
+            transform: translateY(2px);
         }
 
+        /* Completed State */
         .step-item.completed .step-circle {
+            background: var(--primary-color);
             border-color: var(--primary-color);
-            background: #fff;
+            color: #fff;
+            animation: pulse 1s infinite;
+        }
+        
+        .step-item.completed .step-text {
             color: var(--primary-color);
         }
 
-        .form-control,
-        .form-select {
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #ced4da;
-            margin-bottom: 5px;
+        /* Checkmark Animation */
+        .bi-check-lg {
+            animation: spinCheck 0.4s ease-out;
         }
 
-        .btn-action {
-            padding: 10px 30px;
-            border-radius: 50px;
+        /* Keyframes Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes spinCheck {
+            from { transform: rotate(-90deg) scale(0); opacity: 0; }
+            to { transform: rotate(0) scale(1); opacity: 1; }
+        }
+        
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Step Content Animation */
+        .step-content {
+            animation: slideUpFade 0.5s ease-out forwards;
+        }
+
+        /* --- END STEPPER STYLE --- */
+
+
+        /* Forms */
+        .form-label {
+            font-size: 0.85rem;
             font-weight: 600;
-            transition: 0.3s;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .form-control, .form-select {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px var(--primary-light);
+            transform: translateY(-2px); /* Slight lift */
+        }
+
+        /* Buttons */
+        .btn-action {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            letter-spacing: 0.3px;
+        }
+        
+        .btn-action:active {
+            transform: scale(0.95); /* Press effect */
         }
 
         .btn-prev {
-            background-color: #e2e6ea;
-            color: #495057;
+            background-color: #f1f3f5;
+            color: #636e72;
             border: none;
+        }
+        
+        .btn-prev:hover {
+            background-color: #e9ecef;
+            color: #2d3436;
         }
 
         .btn-next {
             background-color: var(--primary-color);
             color: white;
             border: none;
+            box-shadow: 0 4px 12px rgba(67, 94, 190, 0.3);
         }
 
-        .summary-box {
-            background: #f8f9fa;
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px dashed #ced4da;
+        .btn-next:hover {
+            color: white;
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(67, 94, 190, 0.4);
         }
 
-        .sum-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            font-size: 0.95rem;
+        /* Tool List */
+        .tool-list-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 5px;
         }
 
-        .sum-val {
-            font-weight: bold;
-            color: #333;
-            text-align: right;
-        }
-
-        .upload-area {
-            border: 2px dashed #ced4da;
-            padding: 20px;
-            text-align: center;
-            border-radius: 10px;
-            background: #fdfdfd;
-            margin-bottom: 20px;
-        }
-
-        /* List Alat Simpel */
         .tool-item {
-            border: 1px solid #e9ecef;
-            border-radius: 8px;
-            padding: 12px 15px;
-            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             gap: 15px;
             transition: 0.2s;
             cursor: pointer;
+            background: #fff;
         }
 
         .tool-item:hover {
-            background: #f8f9fa;
-            border-color: #dee2e6;
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+            transform: translateX(5px); /* Slide slightly */
         }
 
         .tool-img {
-            width: 45px;
-            height: 45px;
+            width: 50px;
+            height: 50px;
             object-fit: cover;
-            border-radius: 6px;
+            border-radius: 8px;
             background: #eee;
         }
 
-        /* Sembunyikan checkbox asli, kita mainkan style di label */
-        .tool-checkbox {
-            transform: scale(1.3);
+        /* Upload Zone Modern */
+        .upload-zone {
+            border: 2px dashed #cfd8dc;
+            border-radius: 12px;
+            background: #fafafa;
+            padding: 40px 20px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #b0bec5;
+            margin-bottom: 15px;
+            display: block;
+            transition: 0.3s;
+        }
+        
+        .upload-zone:hover .upload-icon {
+            color: var(--primary-color);
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .upload-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
             cursor: pointer;
         }
+
+        .file-selected-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 10px;
+            display: block;
+            animation: popIn 0.3s ease;
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .sum-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #e9ecef;
+            padding-bottom: 15px;
+        }
+        
+        .sum-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .sum-label {
+            color: var(--text-muted);
+        }
+        
+        .sum-val {
+            font-weight: 600;
+            color: var(--text-main);
+            text-align: right;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #a0aec0; }
     </style>
 </head>
 
@@ -307,22 +518,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="main-container">
 
             <div class="header-title">
-                <h4>Borrowing Form</h4>
-                <p class="text-primary"><i class="bi bi-building"></i> <?php echo htmlspecialchars($header_nama_ruangan); ?></p>
+                <h4>Booking & Reservation</h4>
+                <p class="mt-2"><i class="bi bi-geo-alt-fill me-1"></i> <?php echo htmlspecialchars($header_nama_ruangan); ?></p>
             </div>
 
             <div class="stepper-wrapper">
+                <div class="progress-line" id="progressLine"></div>
+
                 <div class="step-item active" id="stepIndicator1">
                     <div class="step-circle">1</div>
-                    <div class="step-text">Personal Details</div>
+                    <div class="step-text">Identity</div>
                 </div>
                 <div class="step-item" id="stepIndicator2">
                     <div class="step-circle">2</div>
-                    <div class="step-text">Time & Activity</div>
+                    <div class="step-text">Schedule</div>
                 </div>
                 <div class="step-item" id="stepIndicator3">
                     <div class="step-circle">3</div>
-                    <div class="step-text">Equipment</div>
+                    <div class="step-text">Equipments</div>
                 </div>
                 <div class="step-item" id="stepIndicator4">
                     <div class="step-circle">4</div>
@@ -333,141 +546,284 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <form action="" method="POST" id="bookingForm" enctype="multipart/form-data">
 
                 <div id="step1" class="step-content">
-                    <h5 class="mb-4 text-primary fw-bold">Borrower Details</h5>
-                    <p class="text-muted small mb-4">Please complete your personal and institutional data for verification and record-keeping purposes.</p>
-                    <div class="mb-3"><label class="small">Full Name</label><input type="text" id="inpName" name="name" class="form-control" required></div>
-                    <div class="mb-3"><label class="small">WhatsApp Number</label><input type="number" id="inpPhone" name="phone_number" class="form-control" required></div>
-                    <div class="mb-3"><label class="small">Institution</label><input type="text" id="inpInst" name="institution" class="form-control" required></div>
-                    <div class="mb-3"><label class="small">Room</label>
-                        <select name="room_id" id="inpRoom" class="form-select" required>
-                            <?php foreach ($list_ruangan as $ruang): ?>
-                                <option value="<?php echo $ruang['id_room']; ?>" <?php echo ($selected_room_id == $ruang['id_room']) ? 'selected' : ''; ?>><?php echo $ruang['room_name']; ?></option>
-                            <?php endforeach; ?>
-                        </select>
+                    <div class="text-center mb-4">
+                        <h5 class="fw-bold">Borrower Details</h5>
+                        <p class="text-muted small">Please fill in your personal information correctly.</p>
                     </div>
-                    <div class="d-flex justify-content-between mt-4">
+                    
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="inpName" name="name" class="form-control" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">WhatsApp Number</label>
+                            <input type="number" id="inpPhone" name="phone_number" class="form-control" placeholder="e.g. 0812..." required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Institution / Organization</label>
+                            <input type="text" id="inpInst" name="institution" class="form-control" placeholder="e.g. BEM Faculty of..." required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Selected Room</label>
+                            <select name="room_id" id="inpRoom" class="form-select" required>
+                                <?php foreach ($list_ruangan as $ruang): ?>
+                                    <option value="<?php echo $ruang['id_room']; ?>" <?php echo ($selected_room_id == $ruang['id_room']) ? 'selected' : ''; ?>>
+                                        <?php echo $ruang['room_name']; ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-5">
                         <a href="service.php" class="btn btn-action btn-prev text-decoration-none">Cancel</a>
-                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(2)">Next <i class="bi bi-arrow-right"></i></button>
+                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(2)">Next Step <i class="bi bi-arrow-right ms-1"></i></button>
                     </div>
                 </div>
 
                 <div id="step2" class="step-content" style="display: none;">
-                    <h5 class="mb-4 text-primary fw-bold">Time & Activity Settings</h5>
-                    <p class="text-muted small mb-4">Specify the name of the activity and the period of room usage you require.</p>
-                    <div class="mb-3"><label class="small">Activity Name</label><input type="text" id="inpActivity" name="activity_name" class="form-control" required></div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3"><label class="small">Start</label><input type="datetime-local" id="inpStart" name="start_time" class="form-control" required></div>
-                        <div class="col-md-6 mb-3"><label class="small">End</label><input type="datetime-local" id="inpEnd" name="end_time" class="form-control" required></div>
+                    <div class="text-center mb-4">
+                        <h5 class="fw-bold">Activity Schedule</h5>
+                        <p class="text-muted small">Specify when you need to use the room.</p>
                     </div>
-                    <div class="d-flex justify-content-between mt-4">
-                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(1)"><i class="bi bi-arrow-left"></i> Back</button>
-                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(3)">Next <i class="bi bi-arrow-right"></i></button>
+
+                    <div class="mb-4">
+                        <label class="form-label">Activity Name / Purpose</label>
+                        <input type="text" id="inpActivity" name="activity_name" class="form-control" placeholder="e.g. Weekly Meeting" required>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Start Date & Time</label>
+                            <input type="datetime-local" id="inpStart" name="start_time" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">End Date & Time</label>
+                            <input type="datetime-local" id="inpEnd" name="end_time" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(1)"><i class="bi bi-arrow-left ms-1"></i> Back</button>
+                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(3)">Next Step <i class="bi bi-arrow-right ms-1"></i></button>
                     </div>
                 </div>
 
                 <div id="step3" class="step-content" style="display: none;">
-                    <h5 class="mb-4 text-primary fw-bold">Equipment Borrowing Request</h5>
-                    <p class="text-muted small mb-4">If you require supporting equipment, please check the items from the list below. Availability will be confirmed by the Admin.</p>
-                    <div style="max-height: 350px; overflow-y: auto; padding-right: 5px;">
-                        <?php if (count($list_alat) > 0): ?>
-                            <?php foreach ($list_alat as $alat):
+                    <div class="text-center mb-4">
+                        <h5 class="fw-bold">Additional Equipment</h5>
+                        <p class="text-muted small">Select the equipment you need (subject to availability).</p>
+                    </div>
+
+                    <?php
+                    $available_items = array_filter($list_alat, function($item) {
+                        return $item['status'] !== 'Unavailable';
+                    });
+                    $hasAvailable = count($available_items) > 0;
+                    ?>
+
+                    <div class="tool-list-container">
+                        <?php if ($hasAvailable): ?>
+                            <?php foreach ($available_items as $alat):
                                 $id = $alat['id'];
                                 $nama = $alat['equipment_name'];
-                                // Translated: Alat -> Equipment
-                                $img = !empty($alat['image_name']) ? BASE_URL . 'uploads/equipments/' . $alat['image_name'] : 'https://placehold.co/50x50?text=Equipment';
+                                $img = !empty($alat['image_name']) ? BASE_URL . 'uploads/equipments/' . $alat['image_name'] : 'https://placehold.co/50x50?text=Tool';
                             ?>
                                 <label class="tool-item" for="tool_<?php echo $id; ?>">
-                                    <input class="form-check-input tool-checkbox" type="checkbox" name="tools[]" value="<?php echo $id; ?>" id="tool_<?php echo $id; ?>">
+                                    <div class="form-check">
+                                        <input class="form-check-input tool-checkbox" type="checkbox" name="tools[]" value="<?php echo $id; ?>" id="tool_<?php echo $id; ?>" style="transform: scale(1.3);">
+                                    </div>
                                     <img src="<?php echo $img; ?>" class="tool-img">
-                                    <div>
-                                        <span class="fw-bold d-block"><?php echo htmlspecialchars($nama); ?></span>
-                                        <small class="text-muted">Condition: <?php echo $alat['condition']; ?></small>
+                                    <div class="ms-2">
+                                        <span class="fw-bold d-block text-dark"><?php echo htmlspecialchars($nama); ?></span>
+                                        <small class="badge bg-success bg-opacity-10 text-success px-2 py-1 rounded-pill" style="font-size: 0.65rem;">Available</small>
                                     </div>
                                 </label>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <div class="text-center text-muted">No equipment data.</div>
+                            <div class="alert alert-secondary text-center py-4 border-0 bg-light">
+                                <i class="bi bi-box-seam display-4 text-muted opacity-50"></i>
+                                <h6 class="fw-bold mt-3 text-muted">No Equipment Available</h6>
+                                <small class="text-muted">Currently all items are unavailable.</small>
+                            </div>
                         <?php endif; ?>
                     </div>
 
-                    <div class="d-flex justify-content-between mt-4">
-                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(2)"><i class="bi bi-arrow-left"></i> Back</button>
-                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(4)">Next <i class="bi bi-arrow-right"></i></button>
+                    <div class="d-flex justify-content-between mt-5">
+                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(2)"><i class="bi bi-arrow-left ms-1"></i> Back</button>
+                        <button type="button" class="btn btn-action btn-next" onclick="nextStep(4)">Next Step <i class="bi bi-arrow-right ms-1"></i></button>
                     </div>
                 </div>
 
                 <div id="step4" class="step-content" style="display: none;">
-                    <h6 class="mb-4 text-muted border-bottom pb-2">Upload & Confirmation</h6>
-                    <div class="upload-area">
-                        <i class="bi bi-cloud-arrow-up fs-1 text-primary"></i>
-                        <p class="text-muted small mb-2 fw-bold">Upload Letter/Student ID</p>
-                        <div class="mt-2"><input type="file" name="booking_doc" id="inpFile" class="form-control" accept=".pdf,.jpg,.png" required></div>
+                    <div class="text-center mb-4">
+                        <h5 class="fw-bold">Finalize Booking</h5>
+                        <p class="text-muted small">Upload your ID and review your request.</p>
                     </div>
-                    <div class="summary-box">
-                        <h6 class="fw-bold mb-3">Summary</h6>
-                        <div class="sum-row"><span>Room</span> <span class="sum-val text-primary" id="sumRoom">-</span></div>
-                        <div class="sum-row"><span>Name</span> <span class="sum-val" id="sumName">-</span></div>
-                        <div class="sum-row"><span>Time</span> <span class="sum-val" id="sumTime">-</span></div>
-                        <hr>
-                        <div class="sum-row"><span>Equipment Borrowed</span> <span class="sum-val" id="sumTools">None</span></div>
+
+                    <div class="mb-4">
+                        <div class="upload-zone" id="uploadZone">
+                            <input type="file" name="booking_doc" id="inpFile" class="upload-input" accept=".pdf,.jpg,.jpeg,.png" required onchange="validateFile(this)">
+                            <i class="bi bi-cloud-arrow-up upload-icon"></i>
+                            <h6 class="fw-bold mb-1">Click or Drag ID Card Here</h6>
+                            <p class="text-muted small mb-1">Upload KTP/SIM/Student Card</p>
+                            
+                            <div class="badge bg-warning bg-opacity-10 text-white text-wrap mt-2 p-2">
+                                <i class="bi bi-info-circle me-1"></i> Max size: 500KB. Allowed: PDF, JPG, JPEG, PNG
+                            </div>
+                            
+                            <span id="fileNameDisplay" class="file-selected-name"></span>
+                        </div>
                     </div>
-                    <div class="form-check my-4 p-3 bg-light rounded border">
-                        <input class="form-check-input" type="checkbox" id="agreeCheckFinal">
-                        <label class="form-check-label small mb-0" for="agreeCheckFinal">Data is correct.</label>
+
+                    <div class="summary-box mb-4">
+                        <h6 class="fw-bold mb-3 text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 1px;">Request Summary</h6>
+                        <div class="sum-row"><span class="sum-label">Room</span> <span class="sum-val" id="sumRoom">-</span></div>
+                        <div class="sum-row"><span class="sum-label">Applicant</span> <span class="sum-val" id="sumName">-</span></div>
+                        <div class="sum-row"><span class="sum-label">Activity</span> <span class="sum-val" id="sumActivity">-</span></div>
+                        <div class="sum-row"><span class="sum-label">Time</span> <span class="sum-val" id="sumTime">-</span></div>
+                        <div class="mt-3 pt-3 border-top">
+                            <span class="sum-label d-block mb-2">Equipments:</span>
+                            <div class="sum-val text-start" id="sumTools" style="font-size: 0.9rem; line-height: 1.6;">None</div>
+                        </div>
                     </div>
+
+                    <div class="form-check mb-4 px-5 py-3 bg-white border rounded">
+                        <input class="form-check-input" type="checkbox" id="agreeCheckFinal" style="margin-top: 0.3em;">
+                        <label class="form-check-label small text-muted" for="agreeCheckFinal">
+                            I declare that the data provided is correct and I agree to the laboratory rules.
+                        </label>
+                    </div>
+
                     <div class="d-flex justify-content-between">
-                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(3)"><i class="bi bi-arrow-left"></i> Back</button>
-                        <button type="submit" id="btnSubmitFinal" class="btn btn-action btn-next" disabled>Send Booking</button>
+                        <button type="button" class="btn btn-action btn-prev" onclick="prevStep(3)"><i class="bi bi-arrow-left ms-1"></i> Back</button>
+                        <button type="submit" id="btnSubmitFinal" class="btn btn-action btn-next" disabled>Submit Request <i class="bi bi-send ms-1"></i></button>
                     </div>
                 </div>
+
             </form>
         </div>
     </div>
+    
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-    <script src="<?php echo BASE_URL; ?>assets/js/main.js"> </script>
     <script>
+        // File Validation Logic
+        function validateFile(input) {
+            const file = input.files[0];
+            const display = document.getElementById('fileNameDisplay');
+            
+            if (file) {
+                const maxSize = 500 * 1024; // 500KB
+                const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/jpg'];
+
+                if (!allowedTypes.includes(file.type)) {
+                    alert('Invalid file format! Please upload PDF, JPG, or PNG only.');
+                    input.value = '';
+                    display.innerText = '';
+                    return;
+                }
+
+                if (file.size > maxSize) {
+                    alert('File is too large! Maximum size is 500KB.');
+                    input.value = '';
+                    display.innerText = '';
+                    return;
+                }
+
+                display.innerText = 'Selected: ' + file.name;
+            } else {
+                display.innerText = '';
+            }
+        }
+
         function showStep(s) {
-            document.querySelectorAll('.step-content').forEach(el => el.style.display = 'none');
-            document.getElementById('step' + s).style.display = 'block';
-            for (let i = 1; i <= 4; i++) {
+            // 1. Hide all contents
+            document.querySelectorAll('.step-content').forEach(el => {
+                el.style.display = 'none';
+                el.classList.remove('slide-up'); // Reset animation class if needed
+            });
+            
+            // 2. Show current content with display block
+            const currentStep = document.getElementById('step' + s);
+            currentStep.style.display = 'block';
+            
+            // 3. Update Stepper Indicator & Line
+            updateStepperUI(s);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateStepperUI(stepNumber) {
+            const totalSteps = 4;
+            
+            // Update Line Width
+            // Logic: 
+            // Step 1: 0%
+            // Step 2: 33%
+            // Step 3: 66%
+            // Step 4: 100%
+            const progressPercentage = ((stepNumber - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progressLine').style.width = progressPercentage + '%';
+
+            // Update Circles
+            for (let i = 1; i <= totalSteps; i++) {
                 let el = document.getElementById('stepIndicator' + i);
-                el.className = 'step-item ' + (i < s ? 'completed' : (i === s ? 'active' : ''));
-                el.querySelector('.step-circle').innerHTML = (i < s ? '<i class="bi bi-check-lg"></i>' : i);
+                
+                // Reset classes
+                el.classList.remove('active', 'completed');
+
+                if (i < stepNumber) {
+                    el.classList.add('completed');
+                    el.querySelector('.step-circle').innerHTML = '<i class="bi bi-check-lg"></i>';
+                } else if (i === stepNumber) {
+                    el.classList.add('active');
+                    el.querySelector('.step-circle').innerHTML = i;
+                } else {
+                    el.querySelector('.step-circle').innerHTML = i;
+                }
             }
         }
 
         function nextStep(t) {
-            // Translated: Lengkapi data!
-            if (t === 2 && !document.getElementById('inpName').value) return alert("Complete the data!");
-            // Translated: Lengkapi waktu!
-            if (t === 3 && !document.getElementById('inpActivity').value) return alert("Complete the time!");
+            // Validation
+            if (t === 2) {
+                if(!document.getElementById('inpName').value || !document.getElementById('inpPhone').value || !document.getElementById('inpInst').value) {
+                    alert("Please complete all personal details!");
+                    return;
+                }
+            }
+            if (t === 3) {
+                if(!document.getElementById('inpActivity').value || !document.getElementById('inpStart').value || !document.getElementById('inpEnd').value) {
+                    alert("Please complete activity name and schedule!");
+                    return;
+                }
+            }
 
             if (t === 4) {
-                // 1. Data Room, Name, Time (Biarkan standar)
+                // Populate Summary
                 let sel = document.getElementById('inpRoom');
                 document.getElementById('sumRoom').innerText = sel.options[sel.selectedIndex].text;
                 document.getElementById('sumName').innerText = document.getElementById('inpName').value;
-                
+                document.getElementById('sumActivity').innerText = document.getElementById('inpActivity').value;
+
                 let s = document.getElementById('inpStart').value.replace('T', ' ');
                 let e = document.getElementById('inpEnd').value.replace('T', ' ');
-                document.getElementById('sumTime').innerText = s + ' to ' + e.substring(11);
+                document.getElementById('sumTime').innerText = s + ' \n s.d. \n ' + e;
 
-                // 2. Data ALAT (Perbaikan Logic)
+                // Tools Logic
                 let checkedBoxes = document.querySelectorAll('.tool-checkbox:checked');
                 let toolNames = [];
                 checkedBoxes.forEach(function(cb) {
                     let name = cb.closest('.tool-item').querySelector('span.fw-bold').innerText;
-                    toolNames.push(name);
+                    toolNames.push(`<i class="bi bi-check2-circle text-success me-1"></i> ${name}`);
                 });
 
                 let resultTools = document.getElementById('sumTools');
-
                 if (toolNames.length > 0) {
-                    // PENTING: Gunakan <br> untuk Enter, dan innerHTML supaya terbaca
-                    resultTools.innerHTML = toolNames.join('<br>'); 
+                    resultTools.innerHTML = toolNames.join('<br>');
                 } else {
-                    resultTools.innerHTML = "None";
+                    resultTools.innerHTML = '<span class="text-muted fst-italic">No equipment selected</span>';
                 }
             }
             showStep(t);
@@ -476,11 +832,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         function prevStep(t) {
             showStep(t);
         }
+
         document.getElementById('agreeCheckFinal').addEventListener('change', function() {
             document.getElementById('btnSubmitFinal').disabled = !this.checked;
         });
+
+        // Drag and Drop Visual Effect
+        const dropZone = document.getElementById('uploadZone');
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            dropZone.classList.add('dragover');
+        }
+
+        function unhighlight(e) {
+            dropZone.classList.remove('dragover');
+        }
     </script>
 
 </body>
-
 </html>

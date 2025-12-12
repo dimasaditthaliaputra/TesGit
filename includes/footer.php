@@ -15,12 +15,27 @@ $today_visits = 0;
 
 if ($db) {
     try {
+        $refresh = "REFRESH MATERIALIZED VIEW mv_dashboard_stats";
+        $db->exec($refresh);
+        
         $query_stats = "SELECT total_visits FROM mv_dashboard_stats LIMIT 1";
         $stmt_stats = $db->query($query_stats);
         $stats = $stmt_stats->fetch(PDO::FETCH_ASSOC);
 
         if ($stats) {
             $total_visits = number_format($stats['total_visits']);
+        } else {
+             $q_total = $db->query("SELECT COUNT(*) as total FROM visitors");
+             $total_visits = number_format($q_total->fetch(PDO::FETCH_ASSOC)['total']);
+        }
+
+        $query_today = "SELECT COUNT(*) as today FROM visitors WHERE visit_time::DATE = CURRENT_DATE";
+        
+        $stmt_today = $db->query($query_today);
+        $row_today = $stmt_today->fetch(PDO::FETCH_ASSOC);
+        
+        if ($row_today) {
+            $today_visits = number_format($row_today['today']);
         }
     } catch (Exception $e) {
         error_log("Failed to fetch dashboard stats: " . $e->getMessage());
@@ -32,45 +47,33 @@ if ($db) {
 
 <footer class="footer bg-primary text-white py-5 mt-5">
     <div class="container">    
-        
         <div class="row row-cols-1 row-cols-md-5 g-4 mb-4 text-start"> 
             
             <div class="col"> 
                 <h6 class="fw-bold mb-3">About</h6>
                 <ul class="list-unstyled">
                     <li><a href="#" class="text-white-50 text-decoration-none">About InLET</a></li>
-                    <li><a href="#" class="text-white-50 text-decoration-none">Mission & Vision</a></li>
-                    <li><a href="#" class="text-white-50 text-decoration-none">Our History</a></li>
-                </ul>
+                    </ul>
             </div>
-            
-            <div class="col">
+             <div class="col">
                 <h6 class="fw-bold mb-3">Research</h6>
-                <ul class="list-unstyled">
+                 <ul class="list-unstyled">
                     <li><a href="#" class="text-white-50 text-decoration-none">Research Areas</a></li>
-                    <li><a href="#" class="text-white-50 text-decoration-none">Publications</a></li>
-                    <li><a href="#" class="text-white-50 text-decoration-none">Projects</a></li>
-                </ul>
+                    </ul>
             </div>
-            
-            <div class="col">
+             <div class="col">
                 <h6 class="fw-bold mb-3">Resources</h6>
-                <ul class="list-unstyled">
+                 <ul class="list-unstyled">
                     <li><a href="#" class="text-white-50 text-decoration-none">Facilities</a></li>
-                    <li><a href="#" class="text-white-50 text-decoration-none">Equipment</a></li>
-                    <li><a href="#" class="text-white-50 text-decoration-none">Library</a></li>
-                </ul>
+                    </ul>
             </div>
-            
             <div class="col">
                 <h6 class="fw-bold mb-3">Connect</h6>
-                <ul class="list-unstyled">
+                 <ul class="list-unstyled">
                     <li><a href="#" class="text-white-50 text-decoration-none">LinkedIn</a></li>
-                    <li><a href="#" class="text-white-50 text-decoration-none">Twitter</a></li>
-                    <li><a href="#" class="text-white-50 text-decoration-none">GitHub</a></li>
-                </ul>
+                    </ul>
             </div>
-            
+
             <div class="col">
                 <h6 class="fw-bold mb-3">Statistics</h6>
                 
