@@ -131,112 +131,87 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function copyToClipboard(text, label, event) {
-    if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-    }
-    
-    navigator.clipboard.writeText(text).then(function() {
-        // Update toast message
-        document.getElementById('toastMessage').textContent = label + ' copied!';
-        
-        // Show toast
-        var toastEl = document.getElementById('copyToast');
-        var toast = new bootstrap.Toast(toastEl, {
-            animation: true,
-            autohide: true,
-            delay: 3000
-        });
-        toast.show();
-    }).catch(function(err) {
-        console.error('Failed to copy: ', err);
-        alert('Failed to copy to clipboard');
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  navigator.clipboard.writeText(text).then(function () {
+    // Update toast message
+    document.getElementById('toastMessage').textContent = label + ' copied!';
+
+    // Show toast
+    var toastEl = document.getElementById('copyToast');
+    var toast = new bootstrap.Toast(toastEl, {
+      animation: true,
+      autohide: true,
+      delay: 3000
     });
+    toast.show();
+  }).catch(function (err) {
+    console.error('Failed to copy: ', err);
+    alert('Failed to copy to clipboard');
+  });
 }
 
 // main.js - Bagian Slider
 
 document.addEventListener("DOMContentLoaded", function () {
-    const wrapper = document.getElementById('carouselWrapper');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
+  const carousel = document.getElementById('carouselWrapper');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const itemWidth = document.querySelector('.slider-item').offsetWidth;
 
-    if (wrapper && prevBtn && nextBtn) {
+  function updateButtons() {
+    // Cek apakah ada scroll di kiri
+    prevBtn.disabled = carousel.scrollLeft <= 10;
+    // Cek apakah ada scroll di kanan (diberi toleransi 10px)
+    nextBtn.disabled = (carousel.scrollLeft + carousel.clientWidth) >= (carousel.scrollWidth - 10);
+  }
 
-        function getScrollAmount() {
-            const item = wrapper.querySelector('.slider-item');
-            return item ? item.offsetWidth : 0;
-        }
+  function previousSlide() {
+    // Scroll ke kiri sejauh lebar satu item
+    carousel.scrollBy({
+      left: -itemWidth,
+      behavior: 'smooth'
+    });
+    setTimeout(updateButtons, 350); // Delay untuk update tombol setelah scroll selesai
+  }
 
-        function updateButtonState() {
-            // Toleransi jarak (buffer) agar perhitungan tidak harus presisi pixel-perfect
-            const tolerance = 10; 
+  function nextSlide() {
+    // Scroll ke kanan sejauh lebar satu item
+    carousel.scrollBy({
+      left: itemWidth,
+      behavior: 'smooth'
+    });
+    setTimeout(updateButtons, 350); // Delay untuk update tombol setelah scroll selesai
+  }
 
-            // Cek tombol Prev
-            if (wrapper.scrollLeft <= tolerance) {
-                prevBtn.style.opacity = "0.5";
-                prevBtn.style.cursor = "not-allowed";
-                prevBtn.disabled = true;
-            } else {
-                prevBtn.style.opacity = "1";
-                prevBtn.style.cursor = "pointer";
-                prevBtn.disabled = false;
-            }
+  // Hubungkan fungsi ke tombol navigasi
+  prevBtn.addEventListener('click', previousSlide);
+  nextBtn.addEventListener('click', nextSlide);
 
-            // Cek tombol Next
-            // Math.ceil digunakan untuk membulatkan angka desimal pada layar resolusi tinggi
-            const maxScroll = Math.ceil(wrapper.scrollWidth);
-            const currentPosition = Math.ceil(wrapper.scrollLeft + wrapper.clientWidth);
+  // Update tombol saat carousel di-scroll manual (misalnya dengan mouse/touch)
+  carousel.addEventListener('scroll', updateButtons);
 
-            if (currentPosition >= maxScroll - tolerance) {
-                nextBtn.style.opacity = "0.5";
-                nextBtn.style.cursor = "not-allowed";
-                nextBtn.disabled = true;
-            } else {
-                nextBtn.style.opacity = "1";
-                nextBtn.style.cursor = "pointer";
-                nextBtn.disabled = false;
-            }
-        }
+  // Update tombol saat pertama kali load
+  updateButtons();
 
-        // --- PERBAIKAN LOGIKA KLIK ---
-        
-        nextBtn.addEventListener('click', function() {
-            const amount = getScrollAmount();
-            wrapper.scrollBy({ left: amount, behavior: 'smooth' });
-            // Cek tombol SETELAH animasi scroll selesai (tunggu 500ms)
-            setTimeout(updateButtonState, 500); 
-        });
+  // Tangani perubahan teks pada tombol Show/Hide Details
+  const wipSection = document.getElementById('work-in-progress');
+  if (wipSection) {
+    wipSection.addEventListener('shown.bs.collapse', function (event) {
+      const button = document.querySelector(`[data-bs-target="#${event.target.id}"]`);
+      if (button) {
+        button.innerHTML = `Hide details <span class="arrow">&rarr;</span>`;
+      }
+    });
 
-        prevBtn.addEventListener('click', function() {
-            const amount = getScrollAmount();
-            wrapper.scrollBy({ left: -amount, behavior: 'smooth' });
-            // Cek tombol SETELAH animasi scroll selesai (tunggu 500ms)
-            setTimeout(updateButtonState, 500);
-        });
-
-        wrapper.addEventListener('scroll', updateButtonState);
-        window.addEventListener('resize', updateButtonState);
-
-        // Inisialisasi awal
-        updateButtonState();
-    }
-
-    // Tangani perubahan teks pada tombol Show/Hide Details
-    const wipSection = document.getElementById('work-in-progress');
-    if (wipSection) {
-        wipSection.addEventListener('shown.bs.collapse', function (event) {
-            const button = document.querySelector(`[data-bs-target="#${event.target.id}"]`);
-            if (button) {
-                button.innerHTML = `Hide details <span class="arrow">&rarr;</span>`;
-            }
-        });
-
-        wipSection.addEventListener('hidden.bs.collapse', function (event) {
-            const button = document.querySelector(`[data-bs-target="#${event.target.id}"]`);
-            if (button) {
-                button.innerHTML = `Show details <span class="arrow">&rarr;</span>`;
-            }
-        });
-    }
+    wipSection.addEventListener('hidden.bs.collapse', function (event) {
+      const button = document.querySelector(`[data-bs-target="#${event.target.id}"]`);
+      if (button) {
+        button.innerHTML = `Show details <span class="arrow">&rarr;</span>`;
+      }
+    });
+  }
 });
