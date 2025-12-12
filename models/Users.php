@@ -139,4 +139,62 @@ class Users
 
         return false;
     }
+
+    public function updateProfileSP($p_username, $p_member_name, $p_member_email, $p_member_phone, $p_profile_image)
+    {
+        // Menggunakan Stored Procedure update_member_profile
+        // Asumsi: $this->id dan $this->id_member sudah diset.
+
+        $query = "CALL update_member_profile(
+        :user_id, 
+        :member_id, 
+        :username, 
+        :member_name, 
+        :member_email, 
+        :member_phone, 
+        :profile_image
+    )";
+
+        $stmt = $this->conn->prepare($query);
+
+        // Bind object properties (as current state)
+        $stmt->bindParam(':user_id', $this->id, PDO::PARAM_INT);
+        $stmt->bindParam(':member_id', $this->id_member, PDO::PARAM_INT);
+
+        // Bind data dari input form
+        $stmt->bindParam(':username', $p_username);
+        $stmt->bindParam(':member_name', $p_member_name);
+        $stmt->bindParam(':member_email', $p_member_email);
+        $stmt->bindParam(':member_phone', $p_member_phone);
+        $stmt->bindParam(':profile_image', $p_profile_image);
+
+        try {
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            // Log error and return false
+            // error_log("Failed to run update_member_profile: " . $e->getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Stored Procedure: Update user password.
+     */
+    public function updatePasswordSP($new_hashed_password)
+    {
+        // Menggunakan Stored Procedure update_user_password
+        // Asumsi: $this->id sudah diset.
+        $query = "CALL update_user_password(:user_id, :new_hashed_password)";
+
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':user_id', $this->id, PDO::PARAM_INT);
+        $stmt->bindParam(':new_hashed_password', $new_hashed_password);
+
+        try {
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            // error_log("Failed to run update_user_password: " . $e->getMessage());
+            return false;
+        }
+    }
 }

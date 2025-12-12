@@ -27,7 +27,7 @@ $member_name = $_SESSION['username'] ?? 'Member';
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/extensions/sweetalert2/sweetalert2.min.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/mazer/extensions/@fortawesome/fontawesome-free/css/all.min.css">
 
-    <link rel="stylesheet" href="<?php echo ADMIN_URL; ?>assets/css/admin.css">
+    <link rel="stylesheet" href="<?php echo MEMBER_URL; ?>assets/css/member.css">
 
     <?php if (isset($additional_css)) echo $additional_css; ?>
 </head>
@@ -48,28 +48,21 @@ $member_name = $_SESSION['username'] ?? 'Member';
                 
                 <div class="sidebar-menu">
                     <ul class="menu">
-                        <li class="sidebar-title">Menu Member</li>
+                        <li class="sidebar-title">Main Menu</li>
                         
                         <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'dashboard.php') !== false) ? 'active' : ''; ?>">
                             <a href="<?php echo MEMBER_URL; ?>pages/dashboard/dashboard.php" class="sidebar-link">
                                 <i class="bi bi-grid-fill"></i>
-                                <span>Dashboard Saya</span>
+                                <span>Dashboard</span>
                             </a>
                         </li>
 
-                        <li class="sidebar-title">Aktivitas</li>
+                        <li class="sidebar-title">Activities</li>
 
                         <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'absensi') !== false) ? 'active' : ''; ?>">
                             <a href="<?php echo MEMBER_URL; ?>pages/absence/index.php" class="sidebar-link">
                                 <i class="fas fa-user-clock"></i>
-                                <span>Absensi</span>
-                            </a>
-                        </li>
-
-                        <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'project.php') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo MEMBER_URL; ?>pages/project/index.php" class="sidebar-link">
-                                <i class="fas fa-tasks"></i>
-                                <span>Proyek Saya</span>
+                                <span>Absence</span>
                             </a>
                         </li>
 
@@ -87,12 +80,12 @@ $member_name = $_SESSION['username'] ?? 'Member';
                             </a>
                         </li>
 
-                        <li class="sidebar-title">Akun</li>
+                        <li class="sidebar-title">Accout</li>
                         
                         <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'profile') !== false) ? 'active' : ''; ?> ">
                             <a href="<?php echo MEMBER_URL; ?>pages/profile/index.php" class="sidebar-link">
                                 <i class="bi bi-person"></i>
-                                <span>Profil Saya</span>
+                                <span>My Profile</span>
                             </a>
                         </li>
 

@@ -6,8 +6,8 @@
                     <a href="#" class="burger-btn d-block d-xl-none me-2">
                         <i class="bi bi-justify fs-3"></i>
                     </a>
-                    <span id="real-time-clock" class="text-secondary" style="font-weight: 500;">
-                        </span>
+                    <span id="real-time-clock" class="text-secondary navbar-clock-style">
+                    </span>
                 </li>
                
                 <div class="d-flex gap-2 align-items-center">
