@@ -44,7 +44,7 @@ class AuthController
 
                     $this->handleRememberMe($this->user->id, $this->user->role_name);
 
-                    setFlashMessage('success', 'Sign In success!');
+                    setFlashMessage('authSuccess', 'Sign In success!');
 
                     $this->redirectBasedOnRole($this->user->role_name);
                 } else {
