@@ -55,6 +55,57 @@ body {
   background-color: var(--bg-light);
 }
 
+.bi,
+[class^="bi-"],
+[class*=" bi-"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+.bi::before,
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  display: inline-block !important;
+  margin: 0 !important;
+}
+
+.navbar-clock-style {
+    /* Change text color to a dark primary color */
+    color: #2c3e50 !important;
+    
+    /* Make the font bold */
+    font-weight: 700;
+    
+    /* Increase the text size */
+    font-size: 1em;
+    
+    /* Add a little separation from the icon/burger button */
+    margin-left: 5px; 
+    
+    /* Add a subtle background color for emphasis */
+    background-color: #ecf0f1;
+    
+    /* Round the corners of the background */
+    border-radius: 4px;
+    
+    /* Add padding around the time */
+    padding: 2px 6px; 
+    
+    /* Ensure the clock displays as a block/inline-block to respect padding/margin */
+    display: inline-block;
+}
+
+/* Optional: Style the clock specifically for different screen sizes if needed */
+@media (max-width: 992px) {
+    .navbar-clock-style {
+        font-size: 1em; /* Smaller font on mobile */
+        padding: 1px 4px;
+    }
+}
+
 .navbar-top {
   background-color: #fff;
   border-bottom: 1px solid rgba(22, 36, 86, 0.2);
@@ -82,14 +133,14 @@ body {
   border: 2px solid #fff;
 }
 
-.icon-fix::before{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:100%;
-    height:100%;
-    line-height:1;           
-    font-size:1.3rem; 
+.icon-fix::before {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+  font-size: 1.3rem;
 }
 
 .sidebar-wrapper::-webkit-scrollbar {
@@ -201,37 +252,37 @@ span {
 }
 
 .navbar-clock-style {
-    /* Change text color to a dark primary color */
-    color: #2c3e50 !important;
-    
-    /* Make the font bold */
-    font-weight: 700;
-    
-    /* Increase the text size */
-    font-size: 1em;
-    
-    /* Add a little separation from the icon/burger button */
-    margin-left: 5px; 
-    
-    /* Add a subtle background color for emphasis */
-    background-color: #ecf0f1;
-    
-    /* Round the corners of the background */
-    border-radius: 4px;
-    
-    /* Add padding around the time */
-    padding: 2px 6px; 
-    
-    /* Ensure the clock displays as a block/inline-block to respect padding/margin */
-    display: inline-block;
+  /* Change text color to a dark primary color */
+  color: #2c3e50 !important;
+
+  /* Make the font bold */
+  font-weight: 700;
+
+  /* Increase the text size */
+  font-size: 1em;
+
+  /* Add a little separation from the icon/burger button */
+  margin-left: 5px;
+
+  /* Add a subtle background color for emphasis */
+  background-color: #ecf0f1;
+
+  /* Round the corners of the background */
+  border-radius: 4px;
+
+  /* Add padding around the time */
+  padding: 2px 6px;
+
+  /* Ensure the clock displays as a block/inline-block to respect padding/margin */
+  display: inline-block;
 }
 
 /* Optional: Style the clock specifically for different screen sizes if needed */
 @media (max-width: 992px) {
-    .navbar-clock-style {
-        font-size: 1em; /* Smaller font on mobile */
-        padding: 1px 4px;
-    }
+  .navbar-clock-style {
+    font-size: 1em; /* Smaller font on mobile */
+    padding: 1px 4px;
+  }
 }
 
 /* User Profile Dropdown Styling */
