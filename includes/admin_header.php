@@ -386,7 +386,7 @@ $flash = getFlashMessage();
                         </li>
 
                         <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'logout') !== false) ? 'active' : ''; ?>">
-                            <a href="<?php echo ADMIN_URL; ?>pages/auth/logout.php" class="sidebar-link" onclick="return confirm('Yakin ingin logout?')">
+                            <a href="<?php echo ADMIN_URL; ?>pages/auth/logout.php" class="sidebar-link" onclick="return confirm('Are you sure you want to logout?')">
                                 <i class="bi bi-box-arrow-right"></i>
                                 <span>Logout</span>
                             </a>
