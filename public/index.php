@@ -40,6 +40,38 @@ $sql_wip = "SELECT id, project_title, category, start_date, short_description
 $stmt = $db->prepare($sql_wip);
 $stmt->execute();
 $projects_wip = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$ip_address   = $_SERVER['REMOTE_ADDR'];
+$user_agent   = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown';
+$session_id   = session_id(); 
+if (empty($session_id)) {
+    session_start();
+    $session_id = session_id();
+}
+
+// 2. Cek apakah IP ini sudah tercatat HARI INI? (Versi PostgreSQL)
+// Menggunakan ::DATE untuk casting timestamp ke tanggal, dan CURRENT_DATE untuk hari ini
+$check_query = "SELECT id FROM visitors WHERE ip_address = :ip AND visit_time::DATE = CURRENT_DATE LIMIT 1";
+$stmt_check = $db->prepare($check_query);
+$stmt_check->bindParam(':ip', $ip_address);
+$stmt_check->execute();
+
+// 3. Jika belum ada hari ini, Masukkan ke Database
+if ($stmt_check->rowCount() == 0) {
+    // Default country
+    $country_region = 'Unknown'; 
+    
+    // Query INSERT (Gunakan CURRENT_TIMESTAMP untuk waktu sekarang di Postgres)
+    $insert_query = "INSERT INTO visitors (visit_time, ip_address, country_region, user_agent, session_id) 
+                     VALUES (CURRENT_TIMESTAMP, :ip, :country, :agent, :session)";
+    
+    $stmt_insert = $db->prepare($insert_query);
+    $stmt_insert->bindParam(':ip', $ip_address);
+    $stmt_insert->bindParam(':country', $country_region);
+    $stmt_insert->bindParam(':agent', $user_agent);
+    $stmt_insert->bindParam(':session', $session_id);
+    $stmt_insert->execute();
+}
 ?>
 
 <!DOCTYPE html>
