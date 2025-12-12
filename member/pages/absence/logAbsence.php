@@ -50,6 +50,9 @@ include __DIR__ . '/../../../includes/member_header.php';
     $(document).ready(function() {
         var table = $('#table-log').DataTable({
             "processing": true,
+            "responsive": true, 
+            "autoWidth": false,
+            "pageLength": 10,
             "ajax": {
                 "url": "getAll.php",
                 "type": "GET"
