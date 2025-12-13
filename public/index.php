@@ -43,14 +43,13 @@ $projects_wip = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $ip_address   = $_SERVER['REMOTE_ADDR'];
 $user_agent   = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown';
-$session_id   = session_id(); 
+$session_id   = session_id();
 if (empty($session_id)) {
     session_start();
     $session_id = session_id();
 }
 
 // 2. Cek apakah IP ini sudah tercatat HARI INI? (Versi PostgreSQL)
-// Menggunakan ::DATE untuk casting timestamp ke tanggal, dan CURRENT_DATE untuk hari ini
 $check_query = "SELECT id FROM visitors WHERE ip_address = :ip AND visit_time::DATE = CURRENT_DATE LIMIT 1";
 $stmt_check = $db->prepare($check_query);
 $stmt_check->bindParam(':ip', $ip_address);
@@ -59,12 +58,27 @@ $stmt_check->execute();
 // 3. Jika belum ada hari ini, Masukkan ke Database
 if ($stmt_check->rowCount() == 0) {
     // Default country
-    $country_region = 'Unknown'; 
-    
+    $country_region = 'Unknown';
+
+    $api_url = "http://ip-api.com/json/{$ip_address}";
+
+    if ($ip_address !== '::1' && $ip_address !== '127.0.0.1') {
+
+        $json_data = @file_get_contents($api_url);
+
+        if ($json_data !== FALSE) {
+            $data = json_decode($json_data, true);
+
+            if ($data['status'] === 'success' && isset($data['country'])) {
+                $country_region = $data['country'];
+            }
+        }
+    }
+
     // Query INSERT (Gunakan CURRENT_TIMESTAMP untuk waktu sekarang di Postgres)
     $insert_query = "INSERT INTO visitors (visit_time, ip_address, country_region, user_agent, session_id) 
                      VALUES (CURRENT_TIMESTAMP, :ip, :country, :agent, :session)";
-    
+
     $stmt_insert = $db->prepare($insert_query);
     $stmt_insert->bindParam(':ip', $ip_address);
     $stmt_insert->bindParam(':country', $country_region);
@@ -76,6 +90,7 @@ if ($stmt_check->rowCount() == 0) {
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -86,15 +101,16 @@ if ($stmt_check->rowCount() == 0) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 </head>
+
 <body>
     <?php include __DIR__ . '/../includes/navbar.php'; ?>
-    
+
     <?php include __DIR__ . '/content.php'; ?>
-    
+
     <?php include __DIR__ . '/../includes/contactUs.php'; ?>
-    
+
     <?php include __DIR__ . '/../includes/footer.php'; ?>
-    
+
 
     <script>
         const totalStaff = <?php echo $total_staff; ?>;
@@ -103,4 +119,5 @@ if ($stmt_check->rowCount() == 0) {
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="<?php echo BASE_URL ?>assets/js/main.js"></script>
 </body>
+
 </html>

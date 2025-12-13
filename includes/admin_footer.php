@@ -41,6 +41,24 @@
 <script src="<?php echo ADMIN_URL; ?>assets/js/admin.js"></script>
 
 <script>
+    $('#logout-link').on('click', function(e) {
+        e.preventDefault();
+        const href = $(this).attr('href');
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You will be logged out.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, logout!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = href;
+            }
+        });
+    });
+
     const flashAuth = document.getElementById("flash-data");
 
     if (flashAuth) {
@@ -50,12 +68,12 @@
         if (type === "authSuccess") {
             Swal.fire({
                 toast: true,
-                position: "top-end",
+                position: "bottom-end",
                 icon: "success",
                 title: message,
                 showConfirmButton: false,
                 timer: 2000,
-                background: "#1e293b",
+                background: "#1e854d",
                 color: "#fff",
                 timerProgressBar: true,
             });

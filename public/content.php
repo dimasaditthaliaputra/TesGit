@@ -32,8 +32,8 @@
 <section id="research" class="research-section">
     <div class="container text-center">
         <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-box-seam-fill"></i> &nbsp;Lab Products & Equipments</button>
-        <h1 style="font-size: 48px" class="fw-medium mb-2">Smart Research</h1>
-        <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Real Innovation</h1>
+        <h1 class="fw-medium section-title mb-2">Smart Research</h1>
+        <h1 class="fw-medium section-sub-title mb-2 text-primary">Real Innovation</h1>
         <p class="text-muted mb-5">Platforms and applications developed to support modern learning<br>and digital transformation in education</p>
         <div class="row g-4">
             <?php
@@ -152,8 +152,8 @@ if (class_exists('NumberFormatter')) {
                 <i class="bi bi-lightbulb-fill"></i> &nbsp;<?= $totalPillars ?> Main Pillars
             </button>
 
-            <h1 style="font-size: 48px" class="fw-medium mb-2"><?= $countWord ?> Pillars</h1>
-            <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">One Vision of Innovation</h1>
+            <h1 class="fw-medium section-title mb-2"><?= $countWord ?> Pillars</h1>
+            <h1 class="fw-medium section-sub-title mb-2 text-primary">One Vision of Innovation</h1>
 
             <p class="text-muted mb-5">Platforms and applications developed to support modern learning<br>and digital transformation in education</p>
         </div>
@@ -164,10 +164,8 @@ if (class_exists('NumberFormatter')) {
             <?php
             $counter = 0;
             foreach ($features as $feature):
-                // Tentukan class untuk zig-zag layout (gambar kiri/kanan bergantian)
                 $flexClass = ($counter % 2 == 1) ? 'flex-row-reverse' : '';
 
-                // Path gambar icon
                 $iconPath = BASE_URL . 'uploads/pilar/' . htmlspecialchars($feature['icon_image']);
             ?>
                 <div class="pillar-item-wrapper mb-5 pb-3">
@@ -191,7 +189,6 @@ if (class_exists('NumberFormatter')) {
             endforeach;
             ?>
         <?php endif; ?>
-
     </div>
 </section>
 
@@ -199,8 +196,8 @@ if (class_exists('NumberFormatter')) {
     <div class="container">
         <div class="text-center mb-5">
             <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-code-square"></i> Ongoing Development</button>
-            <h1 style="font-size: 48px" class="fw-medium mb-2">Work in Progress</h1>
-            <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Future Innovation</h1>
+            <h1 class="fw-medium section-title mb-2">Work in Progress</h1>
+            <h1 class="fw-medium section-sub-title mb-2 text-primary">Future Innovation</h1>
             <p class="text-muted mb-5">Research and application development projects currently running in our lab.</p>
         </div>
 
@@ -357,8 +354,8 @@ if (class_exists('NumberFormatter')) {
 <section class="collaboration-section py-5">
     <div class="container text-center">
         <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-people-fill"></i> Partnerships</button>
-        <h1 style="font-size: 48px" class="fw-medium mb-2">Powered by Collaboration</h1>
-        <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Designed for Impact</h1>
+        <h1 class="fw-medium section-title mb-2">Powered by Collaboration</h1>
+        <h1 class="fw-medium section-sub-title mb-2 text-primary">Designed for Impact</h1>
         <p class="text-muted mb-5">Building partnerships with leading institutions worldwide</p>
 
         <div class="row g-4 justify-content-center">
@@ -411,8 +408,8 @@ if (class_exists('NumberFormatter')) {
     <div class="container">
         <div class="text-center mb-5">
             <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-newspaper"></i> &nbsp;News</button>
-            <h1 style="font-size: 48px" class="fw-medium mb-2">Stay Updated</h1>
-            <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Latest News</h1>
+            <h1 class="fw-medium section-title mb-2">Stay Updated</h1>
+            <h1 class="fw-medium section-sub-title mb-2 text-primary">Latest News</h1>
             <p class="text-muted mb-5">Recent activities, achievements, and announcements from our research group</p>
         </div>
         <div class="row g-4">
@@ -473,8 +470,8 @@ if (class_exists('NumberFormatter')) {
     <div class="container">
         <div class="text-center mb-5">
             <button class="btn btn-small2 text-primary rounded-pill"><i class="bi bi-people-fill"></i> Meet Our Team</button>
-            <h1 style="font-size: 48px" class="fw-medium mb-2">Our Team</h1>
-            <h1 style="font-size: 48px" class="fw-medium mb-4 text-primary">Researchers & Educators</h1>
+            <h1 class="fw-medium section-title mb-2">Our Team</h1>
+            <h1 class="fw-medium section-sub-title mb-2 text-primary">Researchers & Educators</h1>
             <p class="text-muted mb-5">Meet the talented researchers who drive our research and innovation</p>
         </div>
 
