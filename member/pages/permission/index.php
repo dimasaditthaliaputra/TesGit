@@ -207,7 +207,7 @@ if (isset($_GET['success'])) {
     </div>
 </div>
 
-<section class="section animate-enter" style="animation-delay: 0.1s;">
+<section class="section animate-enter mb-4" style="animation-delay: 0.1s;">
     <div class="modern-card border p-4 p-md-5">
         
         <?php if ($message): ?>
@@ -291,7 +291,50 @@ if (isset($_GET['success'])) {
     </div>
 </section>
 
+<?php ob_start(); ?>
+
 <script>
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.mp3");
+
+    $(document).ready(function() {
+        // 4. Menampilkan notifikasi dari flash message
+        const flashData = $('#flash-data');
+        if (flashData.length) {
+            const type = flashData.data('type');
+            const message = flashData.data('message');
+
+            let iconType = 'info';
+            let titleText = 'Notification';
+
+            if (type === 'success') {
+                iconType = 'success';
+                titleText = 'Success!';
+            } else if (type === 'danger') {
+                iconType = 'error';
+                titleText = 'Gagal!';
+            } else if (type === 'warning') {
+                iconType = 'warning';
+                titleText = 'Peringatan!';
+            }
+
+            // Buat objek audio
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {
+                    console.warn(`Audio blocked by browser (Type: ${type}).`, error);
+                });
+            }
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: message,
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+    });
+    
     const fileInput = document.getElementById('permission_proof');
     const placeholder = document.getElementById('upload-placeholder');
     const imgPreview = document.getElementById('proof-img-preview');
@@ -361,4 +404,7 @@ if (isset($_GET['success'])) {
     });
 </script>
 
-<?php include __DIR__ . '/../../../includes/member_footer.php'; ?>
+<?php
+$additional_js = ob_get_clean();
+include __DIR__ . '/../../../includes/member_footer.php';
+?>
