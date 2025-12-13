@@ -276,6 +276,12 @@ body {
   }
 }
 
+.section-title,
+  .section-sub-title {
+    font-size: 3rem;
+    line-height: 1.2;
+  }
+
 /* =========================
    MOBILE (<= 768px)
    ========================= */
@@ -295,6 +301,12 @@ body {
   /* jaga-jaga: hilangkan tombol contact */
   .btn-contact-us {
     display: none;
+  }
+
+  .section-title,
+  .section-sub-title {
+    font-size: 2.25rem;
+    line-height: 1.1;
   }
 }
 
@@ -638,7 +650,6 @@ body {
   background: var(--bg-light-secondary);
 }
 
-/* Card Utama */
 .pillar-item-wrapper {
   width: 100%;
   margin: 0 auto 50px auto;
@@ -650,23 +661,17 @@ body {
   border-radius: 25px;
   overflow: hidden;
   min-height: 420px;
-
   box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.06), 0 3px 8px -3px rgba(0, 0, 0, 0.03);
-
   border: 1px solid rgba(255, 255, 255, 0.35);
-
   transition: transform 0.4s ease, box-shadow 0.4s ease, border 0.3s ease;
 }
 
 .pillar-card:hover {
   transform: translateY(-5px);
-
   box-shadow: 0 15px 20px -5px rgba(0, 0, 0, 0.1), 0 8px 15px -3px rgba(0, 0, 0, 0.05);
-
   border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
-/* Kolom Teks (sekitar 60%) */
 .pillar-text-col {
   flex: 0 0 65%;
   max-width: 65%;
@@ -676,7 +681,6 @@ body {
   justify-content: center;
 }
 
-/* Kolom Gambar/Placeholder (sekitar 40%) */
 .pillar-image-col {
   flex: 0 0 35%;
   max-width: 35%;
@@ -695,36 +699,29 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-
   position: relative;
   overflow: hidden;
 }
 
-/* 2. Membuat Layer Gloss/Kilauan (Garis Diagonal) */
 .pillar-placeholder-bg::before {
   content: "";
   position: absolute;
   top: -50%;
   left: -50%;
-
   width: 250%;
   height: 250%;
-
   transform: rotate(55deg);
-
   background: linear-gradient(
     to right,
     rgba(255, 255, 255, 0) 40%,
     rgba(255, 255, 255, 0.5) 50%,
     rgba(255, 255, 255, 0) 60%
   );
-
   filter: blur(1px);
   pointer-events: none;
   z-index: 1;
 }
 
-/* Typography */
 .pillar-title {
   font-size: 2.2rem;
   font-weight: 700;
@@ -751,15 +748,10 @@ body {
   z-index: 2;
 }
 
-/* --- Responsive Design --- */
 @media (max-width: 991px) {
   .pillar-card {
-    flex-direction: column; /* Tumpuk vertikal di tablet/mobile */
+    flex-direction: column !important;
     min-height: auto;
-  }
-
-  .pillar-card.flex-row-reverse {
-    flex-direction: column; /* Override flex-row-reverse di mobile */
   }
 
   .pillar-text-col,
@@ -769,18 +761,22 @@ body {
   }
 
   .pillar-text-col {
-    order: 2; /* Teks selalu di bawah gambar di mobile */
+    order: 2;
     padding: 30px 40px;
     text-align: center;
   }
 
+  .pillar-description {
+    text-align: center;
+  }
+
   .pillar-image-col {
-    order: 1; /* Gambar selalu di atas teks di mobile */
+    order: 1;
     padding: 40px 20px 0 20px;
   }
 
   .pillar-placeholder-bg {
-    min-height: 200px;
+    min-height: 250px;
   }
 
   .pillar-title {
@@ -795,6 +791,14 @@ body {
 
   .pillar-text-col {
     padding: 25px 30px;
+  }
+
+  .pillar-image-col {
+    padding: 30px 15px 0 15px;
+  }
+
+  .pillar-placeholder-bg {
+    min-height: 180px;
   }
 
   .pillar-title {
@@ -1037,12 +1041,12 @@ body {
 }
 
 .team-card .card-body {
-    width: 100%;
-    height: 100%;
-    flex-grow: 1; 
-    gap: 15px;
-    padding-top: 20px !important;
-    padding-bottom: 20px !important;
+  width: 100%;
+  height: 100%;
+  flex-grow: 1;
+  gap: 15px;
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
 }
 
 .team-card:hover {
@@ -1088,7 +1092,7 @@ body {
 }
 
 .social-links {
-    margin-top: 15px;
+  margin-top: 15px;
 }
 
 .profile-btn {
@@ -1413,6 +1417,12 @@ body {
   .team-image-wrapper {
     width: 150px;
     height: 150px;
+  }
+
+  .contact-title-main,
+  .contact-title-accent {
+    font-size: 36px;
+    line-height: 1.1;
   }
 }
 

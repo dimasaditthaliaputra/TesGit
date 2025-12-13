@@ -1,4 +1,5 @@
 <?php
+
 /**
  * FILE: member/pages/absence/index.php
  */
@@ -35,7 +36,10 @@ include __DIR__ . '/../../../includes/member_header.php';
         background-color: var(--body-bg);
     }
 
-    h1, h2, h3, h4 {
+    h1,
+    h2,
+    h3,
+    h4 {
         font-family: 'Poppins', sans-serif;
         color: var(--text-main);
     }
@@ -78,21 +82,28 @@ include __DIR__ . '/../../../includes/member_header.php';
     /* --- Buttons --- */
     .btn-action {
         padding: 15px 30px;
-        border-radius: 50px; /* Pill shape */
+        border-radius: 50px;
+        /* Pill shape */
         font-weight: 600;
         font-size: 1rem;
         transition: all 0.3s;
         border: none;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     }
 
     .btn-action:hover {
         transform: scale(1.02);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     }
 
     .btn-check-in {
-        background: linear-gradient(135deg, #435ebe, #3b50a0);
+        background: var(--primary-color);
+        color: white;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-check-in:hover {
+        background: var(--primary-dark);
         color: white;
     }
 
@@ -114,7 +125,7 @@ include __DIR__ . '/../../../includes/member_header.php';
         font-size: 1.5rem;
         margin-bottom: 1rem;
     }
-    
+
     .status-alert {
         background-color: #f8f9fa;
         border: 1px solid #e9ecef;
@@ -157,12 +168,12 @@ include __DIR__ . '/../../../includes/member_header.php';
     </div>
 </div>
 
-<div class="page-content">
+<div class="page-content mb-4">
     <div class="row g-4">
-        
+
         <div class="col-12 col-md-7 col-lg-6">
             <div class="minimal-card  border p-5 text-center d-flex flex-column justify-content-center align-items-center">
-                
+
                 <div class="mb-4">
                     <div class="date-display mb-2"><?php echo date('l, d F Y'); ?></div>
                     <div id="live-clock" class="clock-display">--:--:--</div>
@@ -219,22 +230,67 @@ include __DIR__ . '/../../../includes/member_header.php';
     </div>
 </div>
 
+<?php ob_start(); ?>
+
 <script>
+    var audio = new Audio("<?php echo ADMIN_URL; ?>assets/audio/success.mp3");
+
+    $(document).ready(function() {
+        // 4. Menampilkan notifikasi dari flash message
+        const flashData = $('#flash-data');
+        if (flashData.length) {
+            const type = flashData.data('type');
+            const message = flashData.data('message');
+
+            let iconType = 'info';
+            let titleText = 'Notification';
+
+            if (type === 'success') {
+                iconType = 'success';
+                titleText = 'Success!';
+            } else if (type === 'danger') {
+                iconType = 'error';
+                titleText = 'Gagal!';
+            } else if (type === 'warning') {
+                iconType = 'warning';
+                titleText = 'Peringatan!';
+            }
+
+            // Buat objek audio
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {}).catch(error => {
+                    console.warn(`Audio blocked by browser (Type: ${type}).`, error);
+                });
+            }
+            Swal.fire({
+                icon: iconType,
+                title: titleText,
+                text: message,
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+    });
     // Modern Clock Script
     function updateClock() {
         const now = new Date();
-        const timeString = now.toLocaleTimeString('en-US', { 
-            hour12: false, 
-            hour: '2-digit', 
-            minute: '2-digit', 
-            second: '2-digit' 
+        const timeString = now.toLocaleTimeString('en-US', {
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
         });
         document.getElementById('live-clock').innerText = timeString;
     }
-    
+
     // Update immediately then every second
     updateClock();
     setInterval(updateClock, 1000);
 </script>
 
-<?php include __DIR__ . '/../../../includes/member_footer.php'; ?>
+<?php
+$additional_js = ob_get_clean();
+include __DIR__ . '/../../../includes/member_footer.php';
+?>

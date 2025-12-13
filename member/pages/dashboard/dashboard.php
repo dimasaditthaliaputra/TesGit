@@ -89,7 +89,7 @@ try {
 }
 
 $hour = date('H');
-$greeting = ($hour < 12) ? "Good Morning" : (($hour < 18) ? "Good Afternoon" : "Good Evening");
+$greeting = ($hour < 12) ? "Good Morning" : (($hour < 18) ? "Good Afternoon" : (($hour < 22) ? "Good Evening" : "Good Night"));
 
 include __DIR__ . '/../../../includes/member_header.php';
 ?>
@@ -248,7 +248,7 @@ include __DIR__ . '/../../../includes/member_header.php';
     </div>
 <?php endif; ?>
 
-<div class="page-content">
+<div class="page-content mb-4">
     
     <section class="row g-4 mb-4">
         

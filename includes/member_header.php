@@ -35,6 +35,13 @@ $member_name = $_SESSION['username'] ?? 'Member';
 </head>
 
 <body>
+    <?php if ($flash): ?>
+        <div id="flash-data"
+            data-type="<?php echo $flash['type']; ?>"
+            data-message="<?php echo $flash['message']; ?>">
+        </div>
+    <?php endif; ?>
+
     <div id="app">
         <div id="sidebar">
             <div class="sidebar-wrapper">
@@ -92,8 +99,8 @@ $member_name = $_SESSION['username'] ?? 'Member';
                             </a>
                         </li>
 
-                        <li class="sidebar-item">
-                            <a href="<?php echo ADMIN_URL; ?>pages/auth/logout.php" class="sidebar-link text-danger" onclick="return confirm('Are you sure you want to logout?')">
+                        <li class="sidebar-item <?php echo (strpos($_SERVER['PHP_SELF'], 'logout') !== false) ? 'active' : ''; ?>">
+                            <a href="<?php echo ADMIN_URL; ?>pages/auth/logout.php" id="logout-link" class="sidebar-link">
                                 <i class="bi bi-box-arrow-right"></i>
                                 <span>Logout</span>
                             </a>
@@ -105,12 +112,5 @@ $member_name = $_SESSION['username'] ?? 'Member';
 
         <div id="main">
             <?php include __DIR__ . '/member_navbar.php'; ?>
-
-            <?php if (isset($flash) && $flash): ?>
-                <div class="alert alert-<?php echo $flash['type']; ?> alert-dismissible fade show mb-4" role="alert">
-                    <?php echo $flash['message']; ?>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            <?php endif; ?>
 
             <div class="page-content">

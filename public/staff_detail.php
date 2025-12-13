@@ -159,7 +159,7 @@ $page_title = htmlspecialchars($staff['name'] ?? '') . ' - Lab InLET';
             color: white;
             border-radius: 15px;
             padding: 30px;
-            height: 100%;
+            height: auto;
             box-shadow: var(--shadow);
         }
 
@@ -359,7 +359,7 @@ $page_title = htmlspecialchars($staff['name'] ?? '') . ' - Lab InLET';
                             <div class="info-value"><?php echo !empty($staff['nidn']) ? htmlspecialchars($staff['nidn']) : '-'; ?></div>
                         </div>
                         <div class="mb-4">
-                            <div class="info-label">Jabatan</div>
+                            <div class="info-label">Position</div>
                             <div class="info-value"><?php echo htmlspecialchars($staff['position'] ?? '-'); ?></div>
                         </div>
                     </div>
