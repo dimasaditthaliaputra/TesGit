@@ -41,7 +41,10 @@ $stmt = $db->prepare($sql_wip);
 $stmt->execute();
 $projects_wip = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$ip_address   = $_SERVER['REMOTE_ADDR'];
+$ip_address = $_SERVER['HTTP_X_FORWARDED_FOR']
+    ?? $_SERVER['HTTP_X_REAL_IP']
+    ?? $_SERVER['REMOTE_ADDR'];
+
 $user_agent   = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown';
 $session_id   = session_id();
 if (empty($session_id)) {
