@@ -502,7 +502,7 @@ if (class_exists('NumberFormatter')) {
                                 </h5>
 
                                 <div class="social-links">
-                                    <a href="staff-detail.php?id=<?php echo $staff['id']; ?>" class="profile-btn">
+                                    <a href="staff_detail.php?id=<?php echo $staff['id']; ?>" class="profile-btn">
                                         <i class="bi bi-plus-lg"></i> Show Profile
                                     </a>
                                 </div>
