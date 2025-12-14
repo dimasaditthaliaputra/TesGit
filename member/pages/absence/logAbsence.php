@@ -196,7 +196,7 @@ include __DIR__ . '/../../../includes/member_header.php';
     function parseStatus(status) {
         if (!status) return '';
         // Mengganti underscore dengan spasi dan membuat huruf pertama setiap kata menjadi kapital
-        return status.toLowerCase().split('_').map(word => 
+        return status.toLowerCase().split('_').map(word =>
             word.charAt(0).toUpperCase() + word.slice(1)
         ).join(' ');
     }
@@ -229,10 +229,10 @@ include __DIR__ . '/../../../includes/member_header.php';
                     className: "text-center align-middle",
                     render: function(data, type, row) {
                         // MODIFIKASI: Menggunakan parseStatus() untuk menampilkan teks
-                        if (!data) return ''; 
-                        
+                        if (!data) return '';
+
                         let displayStatus = parseStatus(data); // Konversi status
-                        
+
                         // Mapping status ke warna badge
                         let color = (data === 'ON_TIME') ? 'success' : 'warning';
                         let icon = (data === 'ON_TIME') ? 'bi-check-circle' : 'bi-exclamation-triangle';
@@ -294,10 +294,8 @@ include __DIR__ . '/../../../includes/member_header.php';
                     data: null,
                     className: "text-center align-middle",
                     render: function(data, type, row) {
-                        // Create a link to Google Maps if coords exist
                         if (row.check_in_lat && row.check_in_long) {
-                            // Gunakan tombol dengan ikon bootstrap
-                            return `<a href="http://maps.google.com/maps?q=$${row.check_in_lat},${row.check_in_long}" 
+                            return `<a href="https://www.google.com/maps?q=${row.check_in_lat},${row.check_in_long}" 
                                             target="_blank" class="btn btn-sm btn-outline-info rounded-pill" title="Lihat Lokasi">
                                             <i class="bi bi-geo-alt-fill me-1"></i> Map
                                         </a>`;
@@ -307,9 +305,6 @@ include __DIR__ . '/../../../includes/member_header.php';
                 }
             ],
             "createdRow": function(row, data, dataIndex) {
-                // Requirement 9: Highlight baris jika check-in atau check-out terlambat/missing
-
-                // Cek Check-In Status
                 if (data.check_in_status === 'LATE' || !data.check_in_status) {
                     $(row).addClass('table-warning-highlight');
                 }
