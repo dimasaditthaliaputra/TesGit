@@ -2,7 +2,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 :root {
-  --primary-color: #0046ff;
+  --primary-color: #3967F8;
   --primary-light: #5a7ee0;
   --primary-dark: #001bb7;
   --accent-color: #ff6b35;
@@ -393,14 +393,15 @@ body {
   display: flex;
   align-items: center;
   overflow: visible; /* Ubah dari hidden ke visible */
-  background: url("../logo/herooo.svg");
+  background: url("../logo/hero-bg.svg");
   background-size: cover;
   /* background: var(--primary-color); */
 }
 
 /* Hero Page page default*/
 .page-hero {
-  background: var(--primary-color) !important;
+  background: url("../logo/header-bg.svg") !important;
+  background-size: cover !important;
   color: var(--text-light);
   position: relative;
   min-height: 70vh;
@@ -417,7 +418,7 @@ body {
 /* Badge (Tombol di atas judul) */
 .badge-hero {
   background-color: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  /* border: 1px solid rgba(255, 255, 255, 0.4); */
   padding: 8px 24px;
   border-radius: 50px;
   font-weight: 500;

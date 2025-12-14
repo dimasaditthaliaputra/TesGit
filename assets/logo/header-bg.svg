@@ -1,0 +1,21 @@
+<svg width="1413" height="596" viewBox="0 0 1413 596" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0H1413V596H0V0Z" fill="#3967F8"/>
+<g filter="url(#filter0_f_1140_155)">
+<rect x="479.271" y="482.061" width="466.022" height="17.2867" transform="rotate(-135.304 479.271 482.061)" fill="white"/>
+</g>
+<g filter="url(#filter1_f_1140_155)">
+<rect x="1252.27" y="482.061" width="466.022" height="17.2867" transform="rotate(-135.304 1252.27 482.061)" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_f_1140_155" x="48.8" y="42.8" width="541.83" height="538.461" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="49.6" result="effect1_foregroundBlur_1140_155"/>
+</filter>
+<filter id="filter1_f_1140_155" x="821.8" y="42.8" width="541.83" height="538.461" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="49.6" result="effect1_foregroundBlur_1140_155"/>
+</filter>
+</defs>
+</svg>
