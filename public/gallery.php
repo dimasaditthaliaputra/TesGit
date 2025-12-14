@@ -46,20 +46,7 @@ function getMediaSource($item)
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/style.css">
 
     <style>
-        .gallery-hero {
-            background: var(--primary-color) !important;
-            color: var(--text-light);
-            position: relative;
-            min-height: 70vh;
 
-            padding-top: clamp(110px, 10vw, 160px);
-            padding-bottom: clamp(40px, 6vw, 90px);
-
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            background: none;
-        }
 
         .gallery-item {
             cursor: pointer;
