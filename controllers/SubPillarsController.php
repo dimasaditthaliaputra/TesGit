@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: controllers/SubPillarsController.php
- * FUNCTION: Controller to handle product CRUD operations (Translated to English)
+ * FUNCTION: Controller to handle sub-pillar CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -26,9 +26,9 @@ class SubPillarsController {
             $this->subpilars->name = sanitize($_POST['name']);
 
             if ($this->subpilars->create()) {
-                setFlashMessage('success', 'SubPilars data successfully added!');
+                setFlashMessage('success', 'SubPillar data successfully added!');
             } else {
-                setFlashMessage('danger', 'Failed to add product data!');
+                setFlashMessage('danger', 'Failed to add sub-pillar data!');
             }
 
             redirect('admin/pages/subpilars/index.php');
@@ -42,7 +42,7 @@ class SubPillarsController {
 
             // Get old data
             if (!$this->subpilars->readOne()) {
-                setFlashMessage('danger', 'SubPilars data not found!');
+                setFlashMessage('danger', 'SubPillar data not found!');
                 redirect('admin/pages/subpilars/index.php');
                 return;
             }
@@ -51,9 +51,9 @@ class SubPillarsController {
             $this->subpilars->name = sanitize($_POST['name']);
 
             if ($this->subpilars->update()) {
-                setFlashMessage('success', 'SubPilars data successfully updated!');
+                setFlashMessage('success', 'SubPillar data successfully updated!');
             } else {
-                setFlashMessage('danger', 'Failed to update product data!');
+                setFlashMessage('danger', 'Failed to update sub-pillar data!');
             }
 
             redirect('admin/pages/subpilars/index.php');
@@ -64,9 +64,9 @@ class SubPillarsController {
     public function delete($id) {
         $this->subpilars->id = $id;
         if ($this->subpilars->delete()) {
-            setFlashMessage('success', 'SubPilars data successfully deleted!');
+            setFlashMessage('success', 'SubPillar data successfully deleted!');
         } else {
-            setFlashMessage('danger', 'Failed to delete product data!');
+            setFlashMessage('danger', 'Failed to delete sub-pillar data!');
         }
 
         redirect('admin/pages/subpilars/index.php');

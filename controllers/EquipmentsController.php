@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: controllers/EquipmentsController.php
- * FUNCTION: Controller untuk menangani operasi CRUD equipments
+ * FUNCTION: Controller for handling CRUD operations for equipment
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -26,7 +26,7 @@ class EquipmentsController {
             $this->equipments->description = sanitize($_POST['description']);
             $this->equipments->manufacture_year = sanitize($_POST['manufacture_year']);
             
-            // Mengambil input 'status' dari form (bukan 'condition')
+            // Taking 'status' input from the form (not 'condition')
             $this->equipments->status = sanitize($_POST['status']);
 
             // Handle file upload
@@ -144,7 +144,7 @@ class EquipmentsController {
                 'description' => $this->equipments->description,
                 'image_name' => $this->equipments->image_name,
                 'manufacture_year' => $this->equipments->manufacture_year,
-                'status' => $this->equipments->status // Key 'status' untuk view
+                'status' => $this->equipments->status // Key 'status' for view
             ];
         }
         return null;

@@ -29,10 +29,10 @@ class MemberController {
             $this->member->join_date = sanitize($_POST['join_date']);
             $this->member->status = sanitize($_POST['status']);
             
-            // Ambil data proyek (pastikan projects adalah array)
+            // Get project data (make sure projects is an array)
             $project_ids = isset($_POST['projects']) && is_array($_POST['projects']) ? $_POST['projects'] : []; 
             
-            // --- PERBAIKAN UTAMA: Filter elemen kosong dari hidden input ---
+            // --- MAJOR FIX: Filter empty elements from hidden input ---
             $project_ids = array_filter($project_ids, fn($id) => !empty($id));
 
 
@@ -52,15 +52,15 @@ class MemberController {
             }
 
             if ($this->member->create()) {
-                // Member ID sudah terisi di $this->member->id setelah create()
+                // Member ID is already filled in $this->member->id after create()
                 
-                // Simpan Relasi Proyek
+                // Save Project Relation
                 $save_projects = $this->member->saveMemberProjects($project_ids);
 
                 if ($save_projects) {
                     setFlashMessage('success', 'Member data successfully added!');
                 } else {
-                    // Jika relasi gagal, berikan pesan warning
+                    // If the relation fails, give a warning message
                     setFlashMessage('warning', 'Member data added, but failed to save project relations! Please check logs.');
                 }
             } else {
@@ -91,9 +91,9 @@ class MemberController {
             $this->member->join_date = sanitize($_POST['join_date']);
             $this->member->status = sanitize($_POST['status']);
             
-            // Ambil data proyek
+            // Get project data
             $project_ids = isset($_POST['projects']) && is_array($_POST['projects']) ? $_POST['projects'] : [];
-            // --- PERBAIKAN UTAMA: Filter elemen kosong dari hidden input ---
+            // --- MAJOR FIX: Filter empty elements from hidden input ---
             $project_ids = array_filter($project_ids, fn($id) => !empty($id));
 
 
@@ -118,7 +118,7 @@ class MemberController {
             }
 
             if ($this->member->update()) {
-                // Simpan Relasi Proyek (menghapus yang lama, menyimpan yang baru)
+                // Save Project Relation (deletes the old one, saves the new one)
                 $save_projects = $this->member->saveMemberProjects($project_ids);
 
                 if ($save_projects) {
@@ -134,7 +134,7 @@ class MemberController {
         }
     }
 
-    // Handle Delete (Memanggil Model Delete yang sudah menghapus relasi)
+    // Calling the Delete Model that has already deleted the relation
     public function delete($id) {
         $this->member->id = (int)$id; 
         
@@ -164,9 +164,9 @@ class MemberController {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Get member by ID (Update untuk memasukkan Project data)
+    // Update to include Project data
     public function getById($id) {
-        $this->member->id = (int)$id; // Pastikan ID di-cast
+        $this->member->id = (int)$id; // Make sure the ID is cast
         if ($this->member->readOne()) {
             $member_data = [
                 'id' => $this->member->id,
@@ -176,14 +176,14 @@ class MemberController {
                 'profile_image' => $this->member->profile_image,
                 'join_date' => $this->member->join_date,
                 'status' => $this->member->status,
-                'projects' => $this->member->getMemberProjectIds() // Ambil array ID proyek yang sudah terhubung
+                'projects' => $this->member->getMemberProjectIds() // Get an array of connected project IDs
             ];
             return $member_data;
         }
         return null;
     }
 
-    // Helper: Get all projects (Untuk mengisi checklist di form)
+    // Helper: Get all projects (To fill the checklist in the form)
     public function getAllProjects() {
         return $this->member->getAllProjects();
     }

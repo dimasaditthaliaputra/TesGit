@@ -1,7 +1,7 @@
 <?php
 /**
  * FILE: controllers/ContactController.php
- * FUNGSI: Controller untuk menangani operasi CRUD pesan kontak
+ * FUNCTION: Controller for handling contact message CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -29,9 +29,9 @@ class ContactController {
             $this->contact->message = sanitize($_POST['message']);
 
             if ($this->contact->create()) {
-                setFlashMessage('success', 'Pesan kontak berhasil dikirim!');
+                setFlashMessage('success', 'Contact message sent successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal mengirim pesan kontak!');
+                setFlashMessage('danger', 'Failed to send contact message!');
             }
 
             redirect('contact.php'); // Redirect to contact page after submit
@@ -45,12 +45,12 @@ class ContactController {
         // Get data first to ensure it exists
         if ($this->contact->readOne()) {
             if ($this->contact->delete()) {
-                setFlashMessage('success', 'Pesan kontak berhasil dihapus!');
+                setFlashMessage('success', 'Contact message deleted successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus pesan kontak!');
+                setFlashMessage('danger', 'Failed to delete contact message!');
             }
         } else {
-            setFlashMessage('danger', 'Pesan kontak tidak ditemukan!');
+            setFlashMessage('danger', 'Contact message not found!');
         }
 
         redirect('admin/pages/contact/index.php'); // Redirect to the contact management page

@@ -40,7 +40,7 @@ class ProjectController {
 
             // [REMOVED] Image Upload Logic
 
-            // 2. Panggil Model Create
+            // 2. Call Create Model
             if ($this->project->create()) {
                 setFlashMessage('success', 'Project successfully added!');
             } else {
@@ -72,7 +72,7 @@ class ProjectController {
             $this->project->end_date          = ($this->project->is_present == 1) ? NULL : (!empty($_POST['end_date']) ? sanitize($_POST['end_date']) : NULL);
 
 
-            // Panggil Model Update
+            // Call Update Model
             if ($this->project->update()) {
                 setFlashMessage('success', 'Project successfully updated!');
             } else {
@@ -87,7 +87,7 @@ class ProjectController {
     public function delete($id) {
         $this->project->id = $id;
         
-        // Panggil Model Delete directly
+        // Call Delete Model directly
         if ($this->project->delete()) {
             setFlashMessage('success', 'Project successfully deleted!');
         } else {
@@ -97,13 +97,13 @@ class ProjectController {
         redirect('admin/pages/project/index.php');
     }
 
-    // Get all projects (untuk DataTables)
+    // Get all projects (for DataTables)
     public function getAll() {
         $stmt = $this->project->readAll(); 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // Get project by ID (untuk Form Edit)
+    // Get project by ID (for Edit Form)
     public function getById($id) {
         $this->project->id = $id;
         

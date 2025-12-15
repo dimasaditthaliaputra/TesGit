@@ -2,7 +2,7 @@
 
 /**
  * FILE: controllers/VideoController.php
- * FUNGSI: Controller untuk menangani operasi CRUD Gallery (Video & Foto)
+ * FUNCTION: Controller for handling Gallery (Video & Photo) CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -34,7 +34,7 @@ class VideoController
 
 
             if ($this->gallery->createVideo()) {
-                setFlashMessage('success', 'Video berhasil ditambahkan!');
+                setFlashMessage('success', 'Video added successfully!');
                 redirect('admin/pages/video/index.php');
             } else {
                 if (!empty($this->gallery->image_name)) {
@@ -42,7 +42,7 @@ class VideoController
                     if (file_exists($path)) unlink($path);
                 }
 
-                setFlashMessage('danger', 'Gagal menyimpan data video ke database!');
+                setFlashMessage('danger', 'Failed to save video data to the database!');
                 redirect('admin/pages/video/create.php');
             }
         }
@@ -54,7 +54,7 @@ class VideoController
             $this->gallery->id = $id;
 
             if (!$this->gallery->readOne()) {
-                setFlashMessage('danger', 'Data video tidak ditemukan!');
+                setFlashMessage('danger', 'Video data not found!');
                 redirect('admin/pages/video/index.php');
                 return;
             }
@@ -66,10 +66,10 @@ class VideoController
             $this->gallery->upload_date = date('Y-m-d H:i:s');
 
             if ($this->gallery->update()) {
-                setFlashMessage('success', 'Data video berhasil diupdate!');
+                setFlashMessage('success', 'Video data updated successfully!');
                 redirect('admin/pages/video/index.php');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data video!');
+                setFlashMessage('danger', 'Failed to update video data!');
                 redirect('admin/pages/video/edit.php?id=' . $id);
             }
         }
@@ -81,12 +81,12 @@ class VideoController
 
         if ($this->gallery->readOne()) {
             if ($this->gallery->delete()) {
-                setFlashMessage('success', 'Data gallery berhasil dihapus!');
+                setFlashMessage('success', 'Gallery data deleted successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data database!');
+                setFlashMessage('danger', 'Failed to delete database data!');
             }
         } else {
-            setFlashMessage('danger', 'Data tidak ditemukan!');
+            setFlashMessage('danger', 'Data not found!');
         }
 
         redirect('admin/pages/video/index.php');
