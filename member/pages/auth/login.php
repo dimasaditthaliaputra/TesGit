@@ -1,8 +1,8 @@
 <?php
 
 /**
- * FILE: admin/login.php
- * FUNGSI: Halaman Login Admin
+ * FILE: member/login.php
+ * FUNGSI: Halaman Login Member
  */
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/AuthController.php';
@@ -32,10 +32,10 @@ $flash = getFlashMessage();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In Admin - InLET</title>
+    <title>Sign In Member - InLET</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/mazer/extensions/@fortawesome/fontawesome-free/css/all.min.css">
-    <link rel="stylesheet" href="<?= ADMIN_URL ?>assets/css/admin.css">
+    <link rel="stylesheet" href="<?= MEMBER_URL ?>assets/css/member.css">
 
     <style media="screen">
         *,
