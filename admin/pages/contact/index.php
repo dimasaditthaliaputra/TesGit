@@ -170,7 +170,7 @@ ob_start();
                     render: function(data, type, row) {
                         return `
                             <div class="btn-group" role="group">
-                                <a href="<?php echo ADMIN_URL; ?>pages/partner/delete.php?id=${row.id}" 
+                                <a href="<?php echo ADMIN_URL; ?>pages/contact/delete.php?id=${row.id}" 
                                    class="btn btn-sm btn-danger btn-delete" 
                                    title="Delete">
                                     <i class="bi bi-trash"></i>
