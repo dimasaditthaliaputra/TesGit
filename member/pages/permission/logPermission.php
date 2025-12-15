@@ -102,20 +102,26 @@ include __DIR__ . '/../../../includes/member_header.php';
     $(document).ready(function() {
         var table = $('#table-permission-log').DataTable({
             "processing": true,
+            // DataTables call untuk mengambil SEMUA log
             "ajax": {
-                // Menggunakan getAll.php untuk mendapatkan data log
-                "url": "getDetails.php",
+                "url": "getDetails.php?action=getAll", 
                 "type": "GET"
             },
             "columns": [{
                     data: "permission_date",
                     className: "text-center",
                     render: function(data) {
-                        return new Date(data).toLocaleDateString('en-GB', {
-                            day: '2-digit',
-                            month: 'short',
-                            year: 'numeric'
-                        });
+                        // Memastikan data adalah string tanggal yang valid sebelum diolah
+                        if (data) {
+                            // Mengganti '-' dengan '/' untuk kompatibilitas Safari/iOS
+                            const dateString = data.replace(/-/g, '/');
+                            return new Date(dateString).toLocaleDateString('en-GB', {
+                                day: '2-digit',
+                                month: 'short',
+                                year: 'numeric'
+                            });
+                        }
+                        return '';
                     }
                 },
                 {
@@ -153,11 +159,8 @@ include __DIR__ . '/../../../includes/member_header.php';
         $('#table-permission-log').on('click', '.btn-view-detail', function() {
             const permissionId = $(this).data('id');
             const modal = $('#permissionDetailModal');
+            // Pastikan UPLOAD_URL sudah terdefinisi dan benar di config.php
             const proofBaseUrl = '<?php echo UPLOAD_URL . 'permission_proofs/'; ?>';
-
-            // --- RESET MODAL CONTENT & INITIALIZATION ---
-            // Pastikan ID diset segera
-            $('#detail-id').text(permissionId);
 
             // Reset dan tampilkan loading state
             const loadingText = 'Loading...';
@@ -172,17 +175,21 @@ include __DIR__ . '/../../../includes/member_header.php';
 
             modal.modal('show');
 
+            // AJAX call untuk mengambil SATU detail berdasarkan ID
             $.ajax({
                 url: 'getDetails.php',
                 type: 'GET',
                 data: {
-                    id: permissionId
+                    id: permissionId,
+                    action: 'getOne' // Parameter penting untuk memicu logika pengambilan satu data di getDetails.php
                 },
                 dataType: 'json',
                 success: function(response) {
-                    if (response.success) {
+                    // response.data seharusnya hanya berisi SATU object detail log
+                    if (response.success && response.data && response.data.length > 0) {
                         const data = response.data[0];
 
+                        // Mengganti '-' dengan '/' untuk kompatibilitas Safari/iOS
                         const dateString = data.permission_date.replace(/-/g, '/');
 
                         $('#detail-date').text(new Date(dateString).toLocaleDateString('en-GB', {
@@ -196,10 +203,12 @@ include __DIR__ . '/../../../includes/member_header.php';
                         $('#detail-reason').text(data.permission_reason);
 
                         if (data.permission_proof) {
+                            // data.permission_proof kini seharusnya berisi NAMA FILE YANG BENAR
                             const filePath = proofBaseUrl + data.permission_proof;
-                            const isImage = data.permission_proof.toLowerCase().match(/\.(jpeg|jpg|png)$/);
+                            const proofFilename = data.permission_proof.toLowerCase();
+                            const isImage = proofFilename.match(/\.(jpeg|jpg|png)$/);
 
-                            // Cek apakah file benar-benar ada
+                            // Cek apakah file benar-benar ada di server
                             $.ajax({
                                 url: filePath,
                                 type: 'HEAD',
@@ -211,13 +220,14 @@ include __DIR__ . '/../../../includes/member_header.php';
                                         $('#detail-proof-image').attr('src', filePath).removeClass('d-none');
                                         $('#detail-proof-link').addClass('d-none');
                                     } else {
+                                        // For PDF or other files
                                         $('#detail-proof-link').attr('href', filePath).removeClass('d-none');
                                         $('#detail-proof-image').addClass('d-none');
                                     }
                                 },
                                 error: function() {
                                     // FILE NOT EXISTS
-                                    $('#detail-proof-text').text('Proof file not found on server.').show();
+                                    $('#detail-proof-text').text('Proof file not found on server. Please contact admin.').show();
                                     $('#detail-proof-link').addClass('d-none');
                                     $('#detail-proof-image').addClass('d-none');
                                 }
@@ -225,9 +235,11 @@ include __DIR__ . '/../../../includes/member_header.php';
 
                         } else {
                             $('#detail-proof-text').text('No proof document was provided.').show();
+                            $('#detail-proof-link').addClass('d-none');
+                            $('#detail-proof-image').addClass('d-none');
                         }
                     } else {
-                        alert('Error fetching details: ' + response.message);
+                        alert('Error fetching details: Permission ID not found or server error.');
                         modal.modal('hide');
                     }
                 },
