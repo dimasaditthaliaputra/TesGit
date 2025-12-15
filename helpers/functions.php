@@ -69,7 +69,7 @@ function getFlashMessage() {
 ========================= */
 
 function sanitize($data) {
-    return htmlspecialchars(trim($data), ENT_QUOTES);
+    return htmlspecialchars(trim($data ?? ''), ENT_QUOTES);
 }
 
 /* =========================
