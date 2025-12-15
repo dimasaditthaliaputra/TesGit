@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/AbsenceController.php';
 
 // Simulate Logged In Member ID
-$member_id = $_SESSION['member_id'] ?? 1;
+$member_id = $_SESSION['member_id'] ?? null;
 
 $page_title = 'Attendance';
 $controller = new AbsenceController();

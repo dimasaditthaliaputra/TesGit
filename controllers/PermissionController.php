@@ -39,6 +39,7 @@ class PermissionController {
             }
 
             $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+            // File naming is correct: {memberId}_{timestamp}.{ext}
             $fileName = $memberId . '_' . date('YmdHis') . '.' . $extension;
             $target_file = $target_dir . $fileName;
 
@@ -83,19 +84,21 @@ class PermissionController {
     /**
      * Get all permission records for a member to display in a DataTable.
      */
-    public function getAllPermissionsForLog($memberId) {
-        $stmt = $this->model->getAllByMember($memberId);
-        $data = [];
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $data[] = $row;
-        }
-        return $data;
+    public function getAllPermissionsByMemberId($memberId) {
+        // Calls the model method to get all records for a member
+        return $this->model->getAllByMember($memberId);
     }
 
     /**
-     * Get single permission detail.
+     * Get single permission detail by ID, while ensuring it belongs to the member.
      */
-    public function getPermissionDetails($memberId) {
-        return $this->model->getAllByMember($memberId);
+    public function getSinglePermissionDetails($permissionId, $memberId) {
+        $details = $this->model->getById($permissionId);
+
+        // Security check: Ensure the requested permission belongs to the logged-in member
+        if ($details && $details['lab_member_id'] == $memberId) {
+            return $details;
+        }
+        return false;
     }
 }

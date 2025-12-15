@@ -5,7 +5,7 @@
 require_once __DIR__ . '/../../../includes/config.php';
 require_once __DIR__ . '/../../../controllers/AbsenceController.php';
 
-$member_id = $_SESSION['member_id'] ?? 1;
+$member_id = $_SESSION['member_id'] ?? null;
 $type = $_GET['type'] ?? '';
 
 // Validation
