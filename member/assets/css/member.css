@@ -1,0 +1,347 @@
+/* FILE: member/assets/css/member.css */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* Custom CSS untuk Member Panel */
+
+/**
+ * FILE: assets/css/member-style.css
+ * FUNGSI: Custom styling untuk member panel Lab InLET dengan tema primary
+ */
+
+/* ========================================
+   CSS Variables - Color Theme
+======================================== */
+:root {
+  /* Primary Colors */
+  --primary-color: #0046ff;
+  --primary-light: #5a7ee0;
+  --primary-dark: #001bb7;
+
+  /* Accent Colors */
+  --accent-color: #ff6b35;
+  --accent-light: #ff8c5e;
+  --accent-dark: #e65529;
+
+  /* Text Colors */
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-light: #f5f7fa;
+  --text-muted: #9ca3af;
+
+  /* Background Colors */
+  --bg-light: #f5f7fa;
+  --bg-white: #ffffff;
+  --bg-dark: #1a1a1a;
+
+  /* Border & Shadow */
+  --border-color: #3967f880;
+  --border-light: #e5e7eb;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+
+  /* Gradient */
+  --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  --text-gradient: linear-gradient(to bottom, #ffffff 0%, #cfe0ff 55%, #6f8fff 100%);
+
+  /* Transitions */
+  --transition-base: all 0.3s ease;
+  --transition-fast: all 0.15s ease;
+}
+
+body {
+  font-family: "Poppins", sans-serif !important;
+  color: var(--text-primary);
+  background-color: var(--bg-light);
+}
+
+.bi,
+[class^="bi-"],
+[class*=" bi-"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+.bi::before,
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  display: inline-block !important;
+  margin: 0 !important;
+}
+
+.navbar-clock-style {
+    /* Change text color to a dark primary color */
+    color: #2c3e50 !important;
+    
+    /* Make the font bold */
+    font-weight: 700;
+    
+    /* Increase the text size */
+    font-size: 1em;
+    
+    /* Add a little separation from the icon/burger button */
+    margin-left: 5px; 
+    
+    /* Add a subtle background color for emphasis */
+    background-color: #ecf0f1;
+    
+    /* Round the corners of the background */
+    border-radius: 4px;
+    
+    /* Add padding around the time */
+    padding: 2px 6px; 
+    
+    /* Ensure the clock displays as a block/inline-block to respect padding/margin */
+    display: inline-block;
+}
+
+/* Optional: Style the clock specifically for different screen sizes if needed */
+@media (max-width: 992px) {
+    .navbar-clock-style {
+        font-size: 1em; /* Smaller font on mobile */
+        padding: 1px 4px;
+    }
+}
+
+.navbar-top {
+  background-color: #fff;
+  border-bottom: 1px solid rgba(22, 36, 86, 0.2);
+  padding: 1rem 1.5rem;
+  margin-top: -3rem;
+  margin-left: -2rem;
+  margin-right: -2rem;
+  margin-bottom: 3rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  position: sticky !important;
+  top: 0rem !important;
+  z-index: 1 !important;
+}
+
+.notif-badge {
+  position: absolute;
+  top: 15%;
+  right: 7%;
+  width: 9px;
+  height: 9px;
+  background: #dc3545;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+.icon-fix::before {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+  font-size: 1.3rem;
+}
+
+.sidebar-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-wrapper {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sidebar-header {
+  padding-bottom: 24px !important;
+  position: relative;
+}
+
+.sidebar-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  bottom: 0;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-menu {
+  margin-top: 0;
+}
+
+.sidebar-menu .menu {
+  margin-top: 0;
+  padding-top: 1.5rem;
+}
+
+.sidebar-title:first-child {
+  margin-top: 0 !important;
+}
+
+.sidebar-wrapper {
+  background-color: var(--primary-color);
+}
+
+.sidebar-title {
+  font-size: small !important;
+  color: var(--text-light) !important;
+}
+
+.sidebar-item > a > i,
+span {
+  color: var(--text-light) !important;
+}
+
+#sidebar .sidebar-link:hover {
+  background: var(--primary-dark) !important;
+}
+
+#sidebar .sidebar-link:hover span {
+  color: var(--text-light) !important;
+}
+
+#sidebar .sidebar-link:hover i,
+#sidebar .sidebar-link:hover .icon-white {
+  color: var(--text-light) !important;
+}
+
+#sidebar .submenu-link:hover {
+  background-color: var(--primary-dark) !important;
+}
+
+#sidebar .submenu-link:hover span {
+  color: var(--text-light) !important;
+}
+
+#sidebar .submenu-link:hover i,
+#sidebar .submenu-link:hover .icon-white {
+  color: var(--text-light) !important;
+}
+
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link {
+  background-color: var(--primary-dark) !important;
+}
+
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link span {
+  color: var(--text-light) !important;
+}
+
+#sidebar .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link i,
+#sidebar .sidebar-wrapper .menu .sidebar-item.active > .sidebar-link .icon-white {
+  color: var(--text-light) !important;
+}
+
+.sidebar-item.has-sub > .sidebar-link:after {
+  content: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9' style='fill:none;stroke:white;stroke-width:1'></polyline></svg>");
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  display: block;
+}
+
+/* Mazer Sidebar/Navbar Adjustments */
+/* Pastikan top header rata tengah vertikal */
+#main .header.mb-3 {
+  padding: 1.5rem 0; /* Memberi padding yang konsisten */
+  border-bottom: 1px solid #e8e8e8; /* Opsional: Garis bawah navbar */
+}
+
+.navbar-clock-style {
+  /* Change text color to a dark primary color */
+  color: #2c3e50 !important;
+
+  /* Make the font bold */
+  font-weight: 700;
+
+  /* Increase the text size */
+  font-size: 1em;
+
+  /* Add a little separation from the icon/burger button */
+  margin-left: 5px;
+
+  /* Add a subtle background color for emphasis */
+  background-color: #ecf0f1;
+
+  /* Round the corners of the background */
+  border-radius: 4px;
+
+  /* Add padding around the time */
+  padding: 2px 6px;
+
+  /* Ensure the clock displays as a block/inline-block to respect padding/margin */
+  display: inline-block;
+}
+
+/* Optional: Style the clock specifically for different screen sizes if needed */
+@media (max-width: 992px) {
+  .navbar-clock-style {
+    font-size: 1em; /* Smaller font on mobile */
+    padding: 1px 4px;
+  }
+}
+
+/* User Profile Dropdown Styling */
+.user-menu .user-img {
+  /* Meningkatkan kontras dan memastikan alignment */
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s;
+}
+
+.user-menu .user-img:hover {
+  background-color: rgba(0, 0, 0, 0.05); /* Efek hover ringan */
+}
+
+/* Penyesuaian gambar avatar di navbar */
+.avatar.avatar-md img {
+  /* Pastikan gambar profil selalu bulat dan tidak terdistorsi */
+  width: 3rem !important;
+  height: 3rem !important;
+  object-fit: cover;
+}
+
+/* Penyesuaian untuk burger button di mobile */
+.burger-btn {
+  line-height: 1;
+}
+
+.dropdown-header {
+  font-size: 0.85rem;
+  color: var(--bs-gray-600);
+}
+
+.note-dropdown-menu.note-check.dropdown-fontname .note-dropdown-item,
+.note-current-fontname,
+.note-current-fontsize,
+.note-icon-caret,
+.note-dropdown-menu.note-check.dropdown-fontname .note-dropdown-item span,
+.note-dropdown-menu.note-check.dropdown-fontname .note-dropdown-item i {
+  color: var(--text-primary) !important;
+}
+
+.note-editable {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-white);
+}
+.note-editable p,
+.note-editable div,
+.note-editable span {
+  color: var(--text-primary) !important;
+}
+
+.note-toolbar {
+  background-color: var(--bg-white) !important;
+}
+
+.note-fontname {
+  color: var(--text-primary) !important;
+}
+
+@media (max-width: 991px) {
+  .navbar-top {
+    padding: 0.75rem 1rem;
+  }
+}
