@@ -158,8 +158,9 @@ ob_start();
                                     <i class="bi bi-pencil-square"></i>
                                 </a>
                                 <a href="<?php echo ADMIN_URL; ?>pages/article_member/delete.php?id=${row.id}" 
-                                   class="btn btn-sm btn-danger btn-delete" 
-                                   title="Delete">
+                                   class="btn btn-sm btn-danger" 
+                                   title="Delete"
+                                   onclick="return confirm('Are you sure you want to delete this article member record?')">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
