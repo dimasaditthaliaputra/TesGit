@@ -1,11 +1,11 @@
-/* FILE: admin/assets/css/admin.css */
+/* FILE: member/assets/css/member.css */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
-/* Custom CSS untuk Admin Panel */
+/* Custom CSS untuk Member Panel */
 
 /**
- * FILE: assets/css/admin-style.css
- * FUNGSI: Custom styling untuk admin panel Lab InLET dengan tema primary
+ * FILE: assets/css/member-style.css
+ * FUNGSI: Custom styling untuk member panel Lab InLET dengan tema primary
  */
 
 /* ========================================
@@ -241,8 +241,6 @@ span {
   top: 12px;
   display: block;
 }
-
-/* admin/assets/css/admin.css */
 
 /* Mazer Sidebar/Navbar Adjustments */
 /* Pastikan top header rata tengah vertikal */
