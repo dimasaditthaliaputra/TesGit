@@ -28,15 +28,15 @@ class NewsController
 
             $this->news->title = sanitize($_POST['title']);
 
-            // 3. PENTING: Ambil Content APA ADANYA (Raw HTML untuk Summernote)
-            // JANGAN dipakaikan sanitize() atau strip_tags() disini
+            // 3. IMPORTANT: Get Content AS IS (Raw HTML for Summernote)
+            // DO NOT use sanitize() or strip_tags() here
             $this->news->content = $_POST['content'];
 
-            // 4. PENTING: Tanggal dibuat otomatis
+            // 4. IMPORTANT: Date created automatically
             $this->news->publish_date = date('Y-m-d H:i:s');
             $this->news->is_publish = isset($_POST['is_publish']) ? 1 : 0;
 
-            // 4. Ambil ID Penulis dari SESSION (Bukan dari Form POST)
+            // 4. Get Author ID from SESSION (Not from POST Form)
             $this->news->created_by = $_SESSION['id'];
 
             // Handle file upload
@@ -54,10 +54,10 @@ class NewsController
             }
 
             if ($this->news->create()) {
-                setFlashMessage('success', 'Berita berhasil ditambahkan!');
+                setFlashMessage('success', 'News added successfully!');
                 header("Location: " . ADMIN_URL . "pages/news/index.php");
             } else {
-                setFlashMessage('danger', 'Gagal menyimpan ke database! Cek Model.');
+                setFlashMessage('danger', 'Failed to save to database! Check the Model.');
                 header("Location: " . ADMIN_URL . "pages/news/create.php");
             }
             exit;
@@ -75,7 +75,7 @@ class NewsController
             }
 
             if (!$this->news->readOne()) {
-                setFlashMessage('danger', 'Data news tidak ditemukan!');
+                setFlashMessage('danger', 'News data not found!');
                 header("Location: " . ADMIN_URL . "pages/news/index.php");
                 return;
             }
@@ -84,7 +84,7 @@ class NewsController
 
             $this->news->title = sanitize($_POST['title']);
 
-            // 5. PENTING: Content Update juga jangan disanitize
+            // 5. IMPORTANT: Do not sanitize Content Update either
             $this->news->content = $_POST['content'];
 
             $this->news->publish_date = date('Y-m-d H:i:s');
@@ -108,9 +108,9 @@ class NewsController
             }
 
             if ($this->news->update()) {
-                setFlashMessage('success', 'Berita berhasil diupdate!');
+                setFlashMessage('success', 'News updated successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate news!');
+                setFlashMessage('danger', 'Failed to update news!');
             }
 
             header("Location: " . ADMIN_URL . "pages/news/index.php");
@@ -118,7 +118,7 @@ class NewsController
         }
     }
 
-    // ... (Fungsi delete, getAll, dll biarkan sama seperti file lama) ...
+    // ... (The delete, getAll, etc. functions remain the same as the old file) ...
     public function delete($id)
     {
         $this->news->id = $id;
@@ -126,9 +126,9 @@ class NewsController
             $foto = $this->news->image_name;
             if ($this->news->delete()) {
                 if ($foto) deleteFile($foto, 'news');
-                setFlashMessage('success', 'Berita berhasil dihapus!');
+                setFlashMessage('success', 'News deleted successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus news!');
+                setFlashMessage('danger', 'Failed to delete news!');
             }
         }
         header("Location: " . ADMIN_URL . "pages/news/index.php");
@@ -146,7 +146,7 @@ class NewsController
     {
         $this->news->id = $id;
         if ($this->news->readOne()) {
-            // Return sebagai OBJECT (bukan array) agar sesuai dengan view edit.php Anda
+            // Return as OBJECT (not array) to match your edit.php view
             return $this->news;
         }
         return null;

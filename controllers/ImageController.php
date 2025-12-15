@@ -2,8 +2,8 @@
 
 /**
  * FILE: controllers/ImageController.php
- * FUNGSI: Controller untuk menangani operasi CRUD Gallery (Foto)
- * NOTE: Menggunakan pola uploadFile dan deleteFile helper
+ * FUNCTION: Controller for handling Gallery (Photo) CRUD operations
+ * NOTE: Uses uploadFile and deleteFile helper pattern
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -43,17 +43,17 @@ class ImageController
                     return;
                 }
             } else {
-                setFlashMessage('danger', 'File gambar wajib diupload!');
+                setFlashMessage('danger', 'Image file must be uploaded!');
                 header("Location: " . ADMIN_URL . "pages/image/create.php");
                 return;
             }
 
             if ($this->gallery->createPhoto()) {
-                setFlashMessage('success', 'Foto berhasil ditambahkan!');
+                setFlashMessage('success', 'Photo added successfully!');
                 header("Location: " . ADMIN_URL . "pages/image/index.php");
             } else {
                 deleteFile($this->gallery->image_name, 'gallery');
-                setFlashMessage('danger', 'Gagal menyimpan data ke database!');
+                setFlashMessage('danger', 'Failed to save data to the database!');
                 header("Location: " . ADMIN_URL . "pages/image/create.php");
             }
             exit;
@@ -65,7 +65,7 @@ class ImageController
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->gallery->id = $id;
             if (!$this->gallery->readOne()) {
-                setFlashMessage('danger', 'Data tidak ditemukan!');
+                setFlashMessage('danger', 'Data not found!');
                 header("Location: " . ADMIN_URL . "pages/image/index.php");
                 return;
             }
@@ -94,10 +94,10 @@ class ImageController
             }
 
             if ($this->gallery->updatePhoto()) {
-                setFlashMessage('success', 'Data foto berhasil diupdate!');
+                setFlashMessage('success', 'Photo data updated successfully!');
                 header("Location: " . ADMIN_URL . "pages/image/index.php");
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data database!');
+                setFlashMessage('danger', 'Failed to update database data!');
                 header("Location: " . ADMIN_URL . "pages/image/edit.php?id=" . $id);
             }
             exit;
@@ -114,12 +114,12 @@ class ImageController
                 if ($foto) {
                     deleteFile($foto, 'gallery'); 
                 }
-                setFlashMessage('success', 'Data gallery berhasil dihapus!');
+                setFlashMessage('success', 'Gallery data deleted successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data database!');
+                setFlashMessage('danger', 'Failed to delete database data!');
             }
         } else {
-            setFlashMessage('danger', 'Data tidak ditemukan!');
+            setFlashMessage('danger', 'Data not found!');
         }
 
         header("Location: " . ADMIN_URL . "pages/image/index.php");

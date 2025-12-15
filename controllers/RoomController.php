@@ -1,8 +1,8 @@
 <?php
 
 /**
- * FILE: controllers/StaffController.php
- * FUNGSI: Controller untuk menangani operasi CRUD ruang
+ * FILE: controllers/RoomController.php
+ * FUNCTION: Controller for handling room CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -49,9 +49,9 @@ class RoomController
             }
 
             if ($this->ruang->create()) {
-                setFlashMessage('success', 'Data ruang berhasil ditambahkan!');
+                setFlashMessage('success', 'Room data added successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan data ruang!');
+                setFlashMessage('danger', 'Failed to add room data!');
             }
 
             redirect('admin/pages/room/index.php');
@@ -66,7 +66,7 @@ class RoomController
 
             // Get old data
             if (!$this->ruang->readOne()) {
-                setFlashMessage('danger', 'Data ruang tidak ditemukan!');
+                setFlashMessage('danger', 'Room data not found!');
                 redirect('admin/pages/room/index.php');
                 return;
             }
@@ -101,9 +101,9 @@ class RoomController
             }
 
             if ($this->ruang->update()) {
-                setFlashMessage('success', 'Data ruang berhasil diupdate!');
+                setFlashMessage('success', 'Room data updated successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data ruang!');
+                setFlashMessage('danger', 'Failed to update room data!');
             }
 
             redirect('admin/pages/room/index.php');
@@ -124,12 +124,12 @@ class RoomController
                 if ($foto) {
                     deleteFile($foto, 'ruang');
                 }
-                setFlashMessage('success', 'Data ruang berhasil dihapus!');
+                setFlashMessage('success', 'Room data deleted successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data ruang!');
+                setFlashMessage('danger', 'Failed to delete room data!');
             }
         } else {
-            setFlashMessage('danger', 'Data ruang tidak ditemukan!');
+            setFlashMessage('danger', 'Room data not found!');
         }
 
         redirect('admin/pages/room/index.php');

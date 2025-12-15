@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: controllers/RolesController.php
- * FUNCTION: Controller to handle product CRUD operations (Translated to English)
+ * FILE: controllers/RoleController.php
+ * FUNCTION: Controller to handle role CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -25,9 +25,9 @@ class RoleController {
             $this->roles->role_name = sanitize($_POST['role_name']);
 
             if ($this->roles->create()) {
-                setFlashMessage('success', 'Roles data successfully added!');
+                setFlashMessage('success', 'Role data successfully added!');
             } else {
-                setFlashMessage('danger', 'Failed to add product data!');
+                setFlashMessage('danger', 'Failed to add role data!');
             }
 
             redirect('admin/pages/roles/index.php');
@@ -41,7 +41,7 @@ class RoleController {
             
             // Get old data
             if (!$this->roles->readOne()) {
-                setFlashMessage('danger', 'Roles data not found!');
+                setFlashMessage('danger', 'Role data not found!');
                 redirect('admin/pages/roles/index.php');
                 return;
             }
@@ -49,9 +49,9 @@ class RoleController {
             $this->roles->role_name = sanitize($_POST['role_name']);
 
             if ($this->roles->update()) {
-                setFlashMessage('success', 'Roles data successfully updated!');
+                setFlashMessage('success', 'Role data successfully updated!');
             } else {
-                setFlashMessage('danger', 'Failed to update product data!');
+                setFlashMessage('danger', 'Failed to update role data!');
             }
 
             redirect('admin/pages/roles/index.php');
@@ -62,9 +62,9 @@ class RoleController {
     public function delete($id) {
         $this->roles->id = $id;
         if ($this->roles->delete()) {
-            setFlashMessage('success', 'Roles data successfully deleted!');
+            setFlashMessage('success', 'Role data successfully deleted!');
         } else {
-            setFlashMessage('danger', 'Failed to delete product data!');
+            setFlashMessage('danger', 'Failed to delete role data!');
         }
 
         redirect('admin/pages/roles/index.php');

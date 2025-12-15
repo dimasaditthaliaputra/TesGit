@@ -14,7 +14,7 @@ class InstitutionController
     private $db;
     private $institution; 
     
-    // Konstanta Batasan Ukuran File: 500 KB (512 * 1024 bytes)
+    // File Size Limit Constant: 500 KB (512 * 1024 bytes)
     const MAX_FILE_SIZE_BYTES = 512000; 
 
     public function __construct()
@@ -24,7 +24,7 @@ class InstitutionController
         }
         
         if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
-            setFlashMessage('danger', 'Anda tidak memiliki akses ke halaman Admin.');
+            setFlashMessage('danger', 'You do not have access to the Admin page.');
             header('Location: ' . BASE_URL . 'index.php');
             exit;
         }
@@ -46,7 +46,7 @@ class InstitutionController
             }
 
             if (!$this->institution->readOne()) {
-                setFlashMessage('danger', 'Data Profile Institusi tidak ditemukan!');
+                setFlashMessage('danger', 'Institution Profile data not found!');
                 header("Location: " . ADMIN_URL . "pages/institution/index.php");
                 return;
             }
@@ -64,7 +64,7 @@ class InstitutionController
 
             // Handle file upload
             if (isset($_FILES['logo_image_path']) && $_FILES['logo_image_path']['error'] === 0) {
-                // Memanggil uploadFile dengan batas 500 KB
+                // Calling uploadFile with a 500 KB limit
                 $upload = uploadFile($_FILES['logo_image_path'], 'institution', ['jpg', 'jpeg', 'png'], self::MAX_FILE_SIZE_BYTES);
                 
                 if ($upload['success']) {
@@ -80,9 +80,9 @@ class InstitutionController
             }
 
             if ($this->institution->update()) {
-                setFlashMessage('success', 'Profile Institusi berhasil diupdate!');
+                setFlashMessage('success', 'Institution Profile updated successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate Profile Institusi!');
+                setFlashMessage('danger', 'Failed to update Institution Profile!');
             }
 
             header("Location: " . ADMIN_URL . "pages/institution/index.php");
@@ -90,7 +90,7 @@ class InstitutionController
         }
     }
 
-    // ... (Metode delete, getPaginated, getById, dan getAll tidak diubah) ...
+    // The delete, getPaginated, getById, and getAll methods are unchanged
     public function delete($id_profile)
     {
         $this->institution->id_profile = $id_profile;
@@ -98,12 +98,12 @@ class InstitutionController
             $logo = $this->institution->logo_image_path;
             if ($this->institution->delete()) {
                 if ($logo) deleteFile($logo, 'institution');
-                setFlashMessage('success', 'Profile Institusi berhasil dihapus!');
+                setFlashMessage('success', 'Institution Profile deleted successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus Profile Institusi!');
+                setFlashMessage('danger', 'Failed to delete Institution Profile!');
             }
         } else {
-            setFlashMessage('danger', 'Profile Institusi tidak ditemukan!');
+            setFlashMessage('danger', 'Institution Profile not found!');
         }
         header("Location: " . ADMIN_URL . "pages/institution/index.php");
         exit;

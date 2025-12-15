@@ -114,11 +114,6 @@ if ($stmt_check->rowCount() == 0) {
 
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 
-
-    <script>
-        const totalStaff = <?php echo $total_staff; ?>;
-    </script>
-
     <script src="<?php echo BASE_URL; ?>assets/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="<?php echo BASE_URL ?>assets/js/main.js"></script>
 </body>

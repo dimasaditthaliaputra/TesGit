@@ -2,7 +2,7 @@
 
 /**
  * FILE: includes/admin_footer.php
- * FUNGSI: Footer template untuk halaman admin
+ * FUNCTION: Footer template for admin pages
  */
 ?>
 </div> <!-- End page-content -->
@@ -20,11 +20,11 @@
 </div> <!-- End main -->
 </div> <!-- End app -->
 
-<!-- jQuery HARUS PERTAMA -->
+<!-- jQuery MUST BE FIRST -->
 <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/jquery/jquery.min.js"></script>
 <script src="<?php echo BASE_URL; ?>assets/mazer/compiled/js/app.js"></script>
 
-<!-- DataTables - hanya load jika dibutuhkan -->
+<!-- DataTables - only load if needed -->
 <?php if (isset($use_datatables) && $use_datatables): ?>
     <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/datatables.net/js/jquery.dataTables.min.js"></script>
     <script src="<?php echo BASE_URL; ?>assets/mazer/extensions/datatables.net-bs5/js/dataTables.bootstrap5.min.js"></script>

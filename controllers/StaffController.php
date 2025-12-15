@@ -2,7 +2,7 @@
 
 /**
  * FILE: controllers/StaffController.php
- * FUNGSI: Controller untuk menangani operasi CRUD staff
+ * FUNCTION: Controller for handling staff CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -47,13 +47,13 @@ class StaffController
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $staff_id = $_POST['staff_id'];
-            // Ambil array checkbox (jika tidak ada yang dicentang, default array kosong)
+            // Get checkbox array (if none are checked, default to an empty array)
             $pilar_ids = $_POST['pilar_ids'] ?? [];
 
             if ($this->staffPilar->updatePilars($staff_id, $pilar_ids)) {
-                setFlashMessage('success', 'Pilar keilmuan berhasil diperbarui!');
+                setFlashMessage('success', 'Scientific pillars updated successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal memperbarui pilar.');
+                setFlashMessage('danger', 'Failed to update pillars.');
             }
             redirect('admin/pages/staff/edit.php?id=' . $staff_id);
         }
@@ -63,7 +63,7 @@ class StaffController
     public function create()
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // --- 1. Ambil Data Dasar Staff ---
+            // --- 1. Get Basic Staff Data ---
             $this->staff->name = sanitize($_POST['name']);
             $this->staff->position = sanitize($_POST['position']);
             $this->staff->email = sanitize($_POST['email']);
@@ -72,7 +72,7 @@ class StaffController
             $this->staff->nidn = sanitize($_POST['nidn']);
             $this->staff->profile_image = ''; // Default
 
-            // --- 2. Ambil Data Array/Multiple Inputs ---
+            // --- 2. Get Array/Multiple Inputs Data ---
             $staff_pilars_ids = $_POST['pillars'] ?? [];
             $staff_socials_urls = $_POST['social_url'] ?? [];
             $staff_certifications = $_POST['certifications'] ?? [];
@@ -80,9 +80,9 @@ class StaffController
             $staff_courses_raw = $_POST['courses'] ?? [];
             $staff_publications = $_POST['publications'] ?? [];
 
-            // --- 3. Normalisasi Data ke Format JSONB ---
+            // --- 3. Normalize Data to JSONB Format ---
 
-            // a. Pilars
+            // a. Pillars
             $pilars_jsonb = [];
             foreach ($staff_pilars_ids as $pilar_id) {
                 $pilars_jsonb[] = ['id' => (int)$pilar_id];
@@ -132,9 +132,9 @@ class StaffController
 
             if ($this->staff->create($pilars_jsonb, $socials_jsonb, $certs_jsonb, $edus_jsonb, $courses_jsonb, $pubs_jsonb)) {
                 $staff_id = $this->staff->id;
-                setFlashMessage('success', "Data staff dan semua detailnya berhasil ditambahkan!");
+                setFlashMessage('success', "Staff data and all details added successfully!");
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan data staff dan detailnya!');
+                setFlashMessage('danger', 'Failed to add staff data and details!');
             }
 
             redirect('admin/pages/staff/index.php');
@@ -148,7 +148,7 @@ class StaffController
             $this->staff->id = $id;
 
             if (!$this->staff->getDataId()) {
-                setFlashMessage('danger', 'Data staff tidak ditemukan!');
+                setFlashMessage('danger', 'Staff data not found!');
                 redirect('admin/pages/staff/index.php');
                 return;
             }
@@ -193,14 +193,14 @@ class StaffController
                 return !empty($edu['major']) && !empty($edu['degree']);
             });
 
-            // Mulai Perbaikan Urutan Array Education
+            // Start of Education Array Order Fix
             $degree_order = array_flip(['S1', 'S2', 'S3']);
             usort($staff_educations_clean, function ($a, $b) use ($degree_order) {
                 $orderA = $degree_order[$a['degree']] ?? 99;
                 $orderB = $degree_order[$b['degree']] ?? 99;
                 return $orderA <=> $orderB;
             });
-            // Akhir Perbaikan Urutan Array Education
+            // End of Education Array Order Fix
 
             $edus_jsonb = json_encode(array_values(array_map('array_map', array_fill(0, count($staff_educations_clean), 'sanitize'), $staff_educations_clean)));
 
@@ -243,9 +243,9 @@ class StaffController
             }
 
             if ($this->staff->update($pilars_jsonb, $socials_jsonb, $certs_jsonb, $edus_jsonb, $courses_jsonb, $pubs_jsonb)) {
-                setFlashMessage('success', 'Data staff dan semua detailnya berhasil diupdate!');
+                setFlashMessage('success', 'Staff data and all details updated successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data staff dan detailnya!');
+                setFlashMessage('danger', 'Failed to update staff data and details!');
             }
 
             redirect('admin/pages/staff/index.php');
@@ -260,22 +260,22 @@ class StaffController
             $this->social_media->url = sanitize($_POST['url']);
 
             if ($this->social_media->create()) {
-                setFlashMessage('success', 'Sosial Media berhasil ditambahkan!');
+                setFlashMessage('success', 'Social Media added successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan Sosial.');
+                setFlashMessage('danger', 'Failed to add Social Media.');
             }
-            // Redirect kembali ke halaman edit staff yang sama
+            // Redirect back to the same staff edit page
             redirect('admin/pages/staff/edit.php?id=' . $_POST['staff_id']);
         }
     }
 
-    // METHOD BARU: Hapus Sertifikat
+    // NEW METHOD: Delete Certificate
     public function deleteSosmed($id, $staff_id)
     {
         if ($this->social_media->delete($id)) {
-            setFlashMessage('success', 'Sosial Media dihapus.');
+            setFlashMessage('success', 'Social Media deleted.');
         } else {
-            setFlashMessage('danger', 'Gagal menghapus sosial media.');
+            setFlashMessage('danger', 'Failed to delete social media.');
         }
         redirect('admin/pages/staff/edit.php?id=' . $staff_id);
     }
@@ -290,22 +290,22 @@ class StaffController
             $this->publication->url = sanitize($_POST['url']);
 
             if ($this->publication->create()) {
-                setFlashMessage('success', 'Pendidikan berhasil ditambahkan!');
+                setFlashMessage('success', 'Education added successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan Pendidikan.');
+                setFlashMessage('danger', 'Failed to add Education.');
             }
-            // Redirect kembali ke halaman edit staff yang sama
+            // Redirect back to the same staff edit page
             redirect('admin/pages/staff/edit.php?id=' . $_POST['staff_id']);
         }
     }
 
-    // METHOD BARU: Hapus Sertifikat
+    // NEW METHOD: Delete Certificate
     public function deletePublication($id, $staff_id)
     {
         if ($this->publication->delete($id)) {
-            setFlashMessage('success', 'Publikasi dihapus.');
+            setFlashMessage('success', 'Publication deleted.');
         } else {
-            setFlashMessage('danger', 'Gagal menghapus publikasi.');
+            setFlashMessage('danger', 'Failed to delete publication.');
         }
         redirect('admin/pages/staff/edit.php?id=' . $staff_id);
     }
@@ -321,22 +321,22 @@ class StaffController
             $this->education->year_end = sanitize($_POST['year_end']);
 
             if ($this->education->create()) {
-                setFlashMessage('success', 'Pendidikan berhasil ditambahkan!');
+                setFlashMessage('success', 'Education added successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan Pendidikan.');
+                setFlashMessage('danger', 'Failed to add Education.');
             }
-            // Redirect kembali ke halaman edit staff yang sama
+            // Redirect back to the same staff edit page
             redirect('admin/pages/staff/edit.php?id=' . $_POST['staff_id']);
         }
     }
 
-    // METHOD BARU: Hapus Sertifikat
+    // NEW METHOD: Delete Certificate
     public function deleteEducation($id, $staff_id)
     {
         if ($this->education->delete($id)) {
-            setFlashMessage('success', 'Pendidikan dihapus.');
+            setFlashMessage('success', 'Education deleted.');
         } else {
-            setFlashMessage('danger', 'Gagal menghapus pendidikan.');
+            setFlashMessage('danger', 'Failed to delete education.');
         }
         redirect('admin/pages/staff/edit.php?id=' . $staff_id);
     }
@@ -349,22 +349,22 @@ class StaffController
             $this->course->course_name = sanitize($_POST['course_name']);
 
             if ($this->course->create()) {
-                setFlashMessage('success', 'Pembelajaran berhasil ditambahkan!');
+                setFlashMessage('success', 'Course added successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan pembelajaran.');
+                setFlashMessage('danger', 'Failed to add course.');
             }
-            // Redirect kembali ke halaman edit staff yang sama
+            // Redirect back to the same staff edit page
             redirect('admin/pages/staff/edit.php?id=' . $_POST['staff_id']);
         }
     }
 
-    // METHOD BARU: Hapus Sertifikat
+    // NEW METHOD: Delete Certificate
     public function deleteCourse($id, $staff_id)
     {
         if ($this->course->delete($id)) {
-            setFlashMessage('success', 'Pembelajaran dihapus.');
+            setFlashMessage('success', 'Course deleted.');
         } else {
-            setFlashMessage('danger', 'Gagal menghapus pembelajaran.');
+            setFlashMessage('danger', 'Failed to delete course.');
         }
         redirect('admin/pages/staff/edit.php?id=' . $staff_id);
     }
@@ -378,22 +378,22 @@ class StaffController
             $this->certification->year = sanitize($_POST['year']);
 
             if ($this->certification->create()) {
-                setFlashMessage('success', 'Sertifikat berhasil ditambahkan!');
+                setFlashMessage('success', 'Certificate added successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan sertifikat.');
+                setFlashMessage('danger', 'Failed to add certificate.');
             }
-            // Redirect kembali ke halaman edit staff yang sama
+            // Redirect back to the same staff edit page
             redirect('admin/pages/staff/edit.php?id=' . $_POST['staff_id']);
         }
     }
 
-    // METHOD BARU: Hapus Sertifikat
+    // NEW METHOD: Delete Certificate
     public function deleteCertification($id, $staff_id)
     {
         if ($this->certification->delete($id)) {
-            setFlashMessage('success', 'Sertifikat dihapus.');
+            setFlashMessage('success', 'Certificate deleted.');
         } else {
-            setFlashMessage('danger', 'Gagal menghapus sertifikat.');
+            setFlashMessage('danger', 'Failed to delete certificate.');
         }
         redirect('admin/pages/staff/edit.php?id=' . $staff_id);
     }
@@ -412,12 +412,12 @@ class StaffController
                 if ($foto) {
                     deleteFile($foto, 'staff');
                 }
-                setFlashMessage('success', 'Data staff berhasil dihapus!');
+                setFlashMessage('success', 'Staff data deleted successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data staff!');
+                setFlashMessage('danger', 'Failed to delete staff data!');
             }
         } else {
-            setFlashMessage('danger', 'Data staff tidak ditemukan!');
+            setFlashMessage('danger', 'Staff data not found!');
         }
 
         redirect('admin/pages/staff/index.php');
@@ -432,30 +432,30 @@ class StaffController
     // Get staff by ID
     // FILE: controllers/StaffController.php (getById method)
 
-    // ... (dekat baris 373) ...
+    // ... (near line 373) ...
 
     // Get staff by ID
     public function getById($id)
     {
-        // 1. SET ID di model agar Staff::readOne() bisa mengikat parameter :id
+        // 1. SET ID in the model so Staff::readOne() can bind the :id parameter
         $this->staff->id = $id;
 
-        // 2. Panggil model readOne()
+        // 2. Call the readOne() model
         $stmt = $this->staff->readOne();
 
-        // 3. Cek apakah hasil eksekusi sukses dan ada data yang dikembalikan
-        if ($stmt && $stmt->rowCount() > 0) { // <--- $stmt sekarang dijamin bukan boolean
+        // 3. Check if the execution was successful and if data was returned
+        if ($stmt && $stmt->rowCount() > 0) { // <--- $stmt is now guaranteed not to be a boolean
             $staffData = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            // --- Proses Deserialisasi JSONB ---
-            // ... (Semua logika deserialisasi JSONB tetap di sini) ...
+            // --- JSONB Deserialization Process ---
+            // ... (All JSONB deserialization logic remains here) ...
             $staffData['pilars']         = (!empty($staffData['pilars']))         ? json_decode($staffData['pilars'], true)         : [];
             $staffData['socials']        = (!empty($staffData['socials']))        ? json_decode($staffData['socials'], true)        : [];
             $staffData['certifications'] = (!empty($staffData['certifications'])) ? json_decode($staffData['certifications'], true) : [];
             $staffData['educations']     = (!empty($staffData['educations']))     ? json_decode($staffData['educations'], true)     : [];
             $staffData['publications']   = (!empty($staffData['publications']))   ? json_decode($staffData['publications'], true)   : [];
 
-            // Memisahkan Courses ke Ganjil/Genap
+            // Separating Courses into Odd/Even
             $staffData['courses_raw'] = (!empty($staffData['courses'])) ? json_decode($staffData['courses'], true) : [];
             $staffData['courses'] = ['Ganjil' => [], 'Genap' => []];
             if (is_array($staffData['courses_raw'])) {
@@ -466,7 +466,7 @@ class StaffController
             }
             unset($staffData['courses_raw']);
 
-            // Ambil semua daftar Pilar dan Social Media untuk form select/checkbox
+            // Get all Pillar and Social Media lists for select/checkbox forms
             $pillarsModel = new StaffPilars($this->db);
             $socialsModel = new StaffSosmed($this->db);
 

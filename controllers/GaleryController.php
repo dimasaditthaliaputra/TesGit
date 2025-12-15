@@ -1,7 +1,7 @@
 <?php
 /**
- * FILE: controllers/StaffController.php
- * FUNGSI: Controller untuk menangani operasi CRUD galery
+ * FILE: controllers/GalleryController.php
+ * FUNCTION: Controller for handling gallery CRUD operations
  */
 
 require_once __DIR__ . '/../includes/config.php';
@@ -44,9 +44,9 @@ class GaleryController {
             }
 
             if ($this->galery->create()) {
-                setFlashMessage('success', 'Data galery berhasil ditambahkan!');
+                setFlashMessage('success', 'Gallery data added successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menambahkan data galery!');
+                setFlashMessage('danger', 'Failed to add gallery data!');
             }
 
             redirect('admin/pages/galery/index.php');
@@ -60,7 +60,7 @@ class GaleryController {
             
             // Get old data
             if (!$this->galery->readOne()) {
-                setFlashMessage('danger', 'Data galery tidak ditemukan!');
+                setFlashMessage('danger', 'Gallery data not found!');
                 redirect('admin/pages/galery/index.php');
                 return;
             }
@@ -94,9 +94,9 @@ class GaleryController {
             }
 
             if ($this->galery->update()) {
-                setFlashMessage('success', 'Data galery berhasil diupdate!');
+                setFlashMessage('success', 'Gallery data updated successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal mengupdate data galery!');
+                setFlashMessage('danger', 'Failed to update gallery data!');
             }
 
             redirect('admin/pages/galery/index.php');
@@ -116,12 +116,12 @@ class GaleryController {
                 if ($foto) {
                     deleteFile($foto, 'galery');
                 }
-                setFlashMessage('success', 'Data galery berhasil dihapus!');
+                setFlashMessage('success', 'Gallery data deleted successfully!');
             } else {
-                setFlashMessage('danger', 'Gagal menghapus data galery!');
+                setFlashMessage('danger', 'Failed to delete gallery data!');
             }
         } else {
-            setFlashMessage('danger', 'Data galery tidak ditemukan!');
+            setFlashMessage('danger', 'Gallery data not found!');
         }
 
         redirect('admin/pages/galery/index.php');

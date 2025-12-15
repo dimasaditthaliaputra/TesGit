@@ -6,7 +6,7 @@
 
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/database.php';
-require_once __DIR__ . '/../models/PublishArticles.php'; // Pastikan file model sudah ada
+require_once __DIR__ . '/../models/PublishArticles.php'; // Make sure the model file already exists
 require_once __DIR__ . '/../helpers/functions.php';
 
 class PublishArticlesController {
@@ -22,7 +22,7 @@ class PublishArticlesController {
     // Handle Create
     public function create() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Ambil input dari form dan sanitize
+            // Get input from form and sanitize
             $this->publishArticles->project_id = sanitize($_POST['project_id']);
             $this->publishArticles->title      = sanitize($_POST['title']);
             $this->publishArticles->year       = sanitize($_POST['year']);
@@ -33,7 +33,7 @@ class PublishArticlesController {
                 setFlashMessage('danger', 'Failed to add article data!');
             }
 
-            // Redirect kembali ke halaman index publish_articles
+            // Redirect back to the publish_articles index page
             redirect('admin/pages/publisharticles/index.php');
         }
     }
@@ -43,14 +43,14 @@ class PublishArticlesController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->publishArticles->id = $id;
 
-            // Cek apakah data lama ada
+            // Check if old data exists
             if (!$this->publishArticles->readOne()) {
                 setFlashMessage('danger', 'Article data not found!');
                 redirect('admin/pages/publisharticles/index.php');
                 return;
             }
 
-            // Update property dengan data baru
+            // Update property with new data
             $this->publishArticles->project_id = sanitize($_POST['project_id']);
             $this->publishArticles->title      = sanitize($_POST['title']);
             $this->publishArticles->year       = sanitize($_POST['year']);
@@ -78,12 +78,12 @@ class PublishArticlesController {
         redirect('admin/pages/publisharticles/index.php');
     }
 
-    // Get all articles (biasanya untuk DataTables / getAll.php)
+    // Get all articles (usually for DataTables / getAll.php)
     public function getAll() {
         return $this->publishArticles->getAll();
     }
 
-    // Get article by ID (biasanya untuk form Edit)
+    // Get article by ID (usually for Edit form)
     public function getById($id) {
         $this->publishArticles->id = $id;
         
