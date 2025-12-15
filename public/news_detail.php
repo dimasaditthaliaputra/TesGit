@@ -117,12 +117,7 @@ $page_title = htmlspecialchars($news['title']) . " - Lab InLET";
     <section class="py-5 bg-white">
         <div class="container" style="max-width: 900px;">
             
-            <?php if (!empty($news['image_name'])): ?>
-            <div class="news-image-wrapper">
-                <img src="<?php echo BASE_URL . 'uploads/news/' . $news['image_name']; ?>" 
-                     alt="<?php echo htmlspecialchars($news['title']); ?>">
-            </div>
-            <?php endif; ?>
+            
 
             <div class="news-content mb-5">
                 <?php echo nl2br($news['content']); ?>
